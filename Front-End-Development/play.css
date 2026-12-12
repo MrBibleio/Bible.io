@@ -752,6 +752,7 @@ form input::placeholder {
     align-items: center;
     flex-direction: column;
     border: 6px solid rgba(0, 0, 0, 0.5);
+    box-shadow: white 0px 0px 30px;
 }
 
 .custom-alert-box h1 {

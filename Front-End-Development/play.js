@@ -74,6 +74,9 @@ window.addEventListener("load", () => {
 var i_am_a_boy = true;
 var i_am_a_girl = false;
 
+// if you get more than this amount wrong in a game, you become a spectator
+const max_questions_wrong_in_game = 3;
+
 const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
 var i_am_a_developer = false;
@@ -190,7 +193,7 @@ const my_game = {
     /** makes the bar graph move, makes it less choppy and more lively (animation wise) */
     everyone_animate_bar_x: [0, 0, 0, 0],
     /** questions_wrong, let's us know how many questions each player in the game has gotten wrong
-     * if you get 5 questions wrong, you automatically become a spectator, and it will show on your
+     * if you get more than max_questions_wrong_in_game, you automatically become a spectator, and it will show on your
      * box as well
      */
     /* first element always represents me, however on the server it isn't, but because I know my 
@@ -696,21 +699,36 @@ function format_colors_properly_for_history_game_logs() {
         }
         if (index % cells_in_each_row == 5) {
             // # questions I got wrong
+            // if (td.textContent == 0) {
+            //     td.style.backgroundColor = 'rgb(0, 255, 13)';
+            // } else if (td.textContent == 1) {
+            //     td.style.backgroundColor = 'rgb(119, 255, 0)';
+            // }
+            // else if (td.textContent == 2) {
+            //     td.style.backgroundColor = 'rgb(255, 255, 0)';
+            // }
+            // else if (td.textContent == 3) {
+            //     td.style.backgroundColor = 'rgb(255, 221, 0)';
+            // }
+            // else if (td.textContent == 4) {
+            //     td.style.backgroundColor = 'rgb(255, 145, 0)';
+            // }
+            // else if (td.textContent == 5) {
+            //     td.style.backgroundColor = 'rgb(255, 0, 0)';
+            // }
+
             if (td.textContent == 0) {
                 td.style.backgroundColor = 'rgb(0, 255, 13)';
             } else if (td.textContent == 1) {
-                td.style.backgroundColor = 'rgb(119, 255, 0)';
+                td.style.backgroundColor = 'rgb(242, 255, 0)';
             }
             else if (td.textContent == 2) {
-                td.style.backgroundColor = 'rgb(255, 255, 0)';
+                td.style.backgroundColor = 'rgb(255, 200, 0)';
             }
             else if (td.textContent == 3) {
-                td.style.backgroundColor = 'rgb(255, 221, 0)';
-            }
-            else if (td.textContent == 4) {
-                td.style.backgroundColor = 'rgb(255, 145, 0)';
-            }
-            else if (td.textContent == 5) {
+                td.style.backgroundColor = 'rgb(255, 0, 0)';
+            } else {
+                // obsolete but just in case
                 td.style.backgroundColor = 'rgb(255, 0, 0)';
             }
         }
@@ -3157,8 +3175,8 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('sermon-on-the-mount').style.display = "none";
         
     } else if (home_page == 3) {
-        if (my_game.questions_wrong[0] >= 5 || game_finished == true || ((time_alloted_for_each_game - timer) > 60)) {
-            // only if I haven't gotten more than 5 questions wrong then allow me to keep submitting answers
+        if (my_game.questions_wrong[0] >= max_questions_wrong_in_game || game_finished == true || ((time_alloted_for_each_game - timer) > 60)) {
+            // only if I haven't gotten more than max_questions_wrong_in_game questions wrong then allow me to keep submitting answers
             form.style.display = "none";
             question.style.display = "none";
             answer1.style.display = "none";
@@ -4565,7 +4583,8 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         var y_ending_point = (y_starting_point + height_of_bar);
 
         function dead_bar_graph () {
-            /** Once a player gets 5 questions wrong and they become a spectator, their
+            /** Once a player gets more than max_questions_wrong_in_game questions wrong 
+             * in a game, they become a spectator, their
              * bar graph which displays their points become grey, it kind of looks like 
              * the life has been sucked out of their bar. As well as it also helps other players
              * or onlookers to know that this player or another player has lost with just a 
@@ -4579,7 +4598,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         // real bar graph color
         if (i == 0) {
             var gradient = ctx.createLinearGradient(0, y_starting_point, 0, y_ending_point);
-            if (my_game.questions_wrong[i] < 5) {
+            if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
                 gradient.addColorStop(0, 'rgb(109, 0, 0)');
                 gradient.addColorStop(0.5, 'rgb(255, 0, 0)');
                 gradient.addColorStop(1, 'rgb(255, 86, 86)');
@@ -4590,7 +4609,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             // ctx.fillStyle = 'rgb(197, 11, 11)';
         } else if (i == 1) {
             var gradient = ctx.createLinearGradient(0, y_starting_point, 0, y_ending_point);
-            if (my_game.questions_wrong[i] < 5) {
+            if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
                 gradient.addColorStop(0, 'rgb(78, 0, 117)');
                 gradient.addColorStop(0.5, 'rgb(170, 0, 255)');
                 gradient.addColorStop(1, 'rgb(201, 94, 255)');
@@ -4601,7 +4620,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             // ctx.fillStyle = 'rgb(135, 11, 197)';
         } else if (i == 2) {
             var gradient = ctx.createLinearGradient(0, y_starting_point, 0, y_ending_point);
-            if (my_game.questions_wrong[i] < 5) {
+            if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
                 gradient.addColorStop(0, 'rgb(125, 127, 0)');
                 gradient.addColorStop(0.5, 'rgb(251, 255, 0)');
                 gradient.addColorStop(1, 'rgb(253, 255, 146)');
@@ -4612,7 +4631,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             // ctx.fillStyle = 'rgb(224, 249, 2)';
         } else if (i == 3) {
             var gradient = ctx.createLinearGradient(0, y_starting_point, 0, y_ending_point);
-            if (my_game.questions_wrong[i] < 5) {
+            if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
                 gradient.addColorStop(0, 'rgb(0, 102, 14)');
                 gradient.addColorStop(0.5, 'rgb(0, 255, 34)');
                 gradient.addColorStop(1, 'rgb(126, 255, 143)');
@@ -4658,7 +4677,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             // only write down the player's points if it is greater than 0
             ctx.fillStyle = 'rgb(8, 8, 8)';
             ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar, y_baseline + 55 + (i * y_bibletars_box_spacing));
-            if (my_game.questions_wrong[i] < 5) {
+            if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
                 ctx.fillStyle = 'rgb(255, 255, 255)';
             } else {
                 ctx.fillStyle = 'rgb(251, 5, 5)';
@@ -6883,7 +6902,7 @@ function check_if_answer_is_correct(my_answer_html) {
        // double spaced between each questions that is wrong
        questions_wrong_text.textContent += "  \n\n";
        my_game.questions_wrong[0] += 1;
-       if (my_game.questions_wrong[0] >= 5) {
+       if (my_game.questions_wrong[0] >= max_questions_wrong_in_game) {
            kick_me_out_of_the_game();
 
            // play incorrect sound
@@ -6974,7 +6993,7 @@ function spectatorMode() {
     answer3.innerText = ``;
     answer4.innerText = ``;
 
-    const kicked_out_messages = ['5 questions WRONG.', '5 questions WRONG..', '5 questions WRONG...', 'Spectating Race.', 'Spectating Race..', 'Spectating Race...']
+    const kicked_out_messages = [`${max_questions_wrong_in_game} questions WRONG.`, `${max_questions_wrong_in_game} questions WRONG..`, `${max_questions_wrong_in_game} questions WRONG...`, 'Spectating Race.', 'Spectating Race..', 'Spectating Race...']
     var kicked_out_message_1 = kicked_out_messages[(Math.abs(timer)) % kicked_out_messages.length];
     // var kicked_out_message_2 = "You have been kicked out of the RACE, you are now a SPECTATOR";
     const kicked_out_message_x = 100;
