@@ -689,7 +689,9 @@ form input::placeholder {
     cursor: pointer;
     transition: 0.3s;
     background-color:#09c736;
-    color: #000000;
+    color: white;
+    text-shadow: black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px;
 
 }
 
@@ -736,24 +738,44 @@ form input::placeholder {
     position: fixed;
     z-index: 2;
     display: none;
-    background-color: rgba(252, 251, 251, 0.9);
+    /* background-color: rgba(252, 251, 251, 0.9); */
+    background: linear-gradient(rgba(141, 141, 141, 0.99), rgba(255, 254, 254, 0.85));
     box-sizing: border-box;
     border-radius: 40px 40px 40px 40px;
     max-width: 500px;
     left: 500px;
-    top: 250px;
+    top: 240px;
     /* top right bottom left */
     padding: 40px 40px 60px 40px;
     display: none;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    border: 6px solid #090909;
+    border: 6px solid rgba(0, 0, 0, 0.5);
+}
+
+.custom-alert-box h1 {
+    font-size: 50px;
+    margin: 0;
+    padding-bottom: 10px;
+    color: rgb(28, 172, 255);
+    font-weight: bold;
+    text-shadow: rgb(255, 255, 255) 0px 0px 3px,
+                    rgb(255, 255, 255) 0px 0px 3px;
+    text-decoration: underline;
+}
+
+#alert-box-text {
+    color: rgb(255, 255, 255);
 }
 
 .custom-alert-box p {
     font-size: 30px;
     font-weight:bold;
+    color: white;
+    /* stacking shadows makes it look bolder */
+    text-shadow: black 0.5px 0.5px 3px,
+                 black 0.5px 0.5px 3px;
 }
 
 .custom-alert-box button {
@@ -767,6 +789,7 @@ form input::placeholder {
     /* right or left, down or up, blur radius, color, - shadow */
     text-shadow: 2px 2px 2px rgb(6, 6, 6);
     right: 50%;
+    border: 7px solid rgba(0, 0, 0, 0.3);
     /* margin: 0 auto; */
 }
 

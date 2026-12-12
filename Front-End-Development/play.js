@@ -6844,7 +6844,7 @@ function show_results() {
     ctx.fillStyle = 'rgb(0,0,0)';
 
     if (i_got_first_place == true && show_accomplishment == true) {
-        alert("Congrats, you got 1st place and you earned a bonus of $" + bonus_money + " dollars");
+        alert("You got 1st place and earned $" + bonus_money + " dollars");
         show_accomplishment = false;
         // ctx.fillText("Congrats, you got 1st place and you earned a bonus of $ " + bonus_money + " dollars", 212, 602);
     }
@@ -6865,6 +6865,7 @@ function show_results() {
 
     // results_information();
 }
+
 
 
 function check_if_answer_is_correct(my_answer_html) {
