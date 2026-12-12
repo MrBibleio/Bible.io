@@ -4284,11 +4284,11 @@ function display_Game_Time (time_alloted_for_each_game) {
 
     // black shadow add
     ctx.shadowColor = 'rgba(255, 255, 255, 0.7)';
-    ctx.shadowBlur = 10;
+    ctx.shadowBlur = 20;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
-    var bolden_text = 6;
+    var bolden_text = 3;
     for (let i = 0; i < bolden_text; i++) {
         ctx.drawImage(img_clock, x_baseline - 25, y_baseline -75, 115, 115);
     }
