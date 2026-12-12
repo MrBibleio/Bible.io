@@ -282,9 +282,9 @@ var img_world_map = new Image();
 img_world_map.src = "./images/world_map.svg"; // Set source URL
 img_world_map.alt = "world map image";
 
-var clock = new Image();
-clock.src = "./images/clock.svg"
-clock.alt = "clock"
+var img_clock = new Image();
+img_clock.src = "./images/clock.svg"
+img_clock.alt = "clock"
 
 var img_country = new Image();
 img_country.src = "./images/country_America.svg"; // Sets default source url
@@ -414,8 +414,8 @@ function you_did_not_enter_a_value () {
         return;
     }
      // black shadow add
-    ctx.shadowColor = "black";
-    ctx.shadowBlur = 2;
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 4;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
@@ -423,7 +423,7 @@ function you_did_not_enter_a_value () {
     const submission_message = "ENTER A VALUE!";
 
     ctx.font = "30px Arial";
-    var bolden_text = 2;
+    var bolden_text = 6;
     for (let i = 0; i < bolden_text; i++) {
         ctx.strokeStyle = submission_color;
         ctx.strokeText(submission_message, 1230, 500);
@@ -4282,7 +4282,22 @@ function display_Game_Time (time_alloted_for_each_game) {
         x_over += 17.5;
     }
 
-    ctx.drawImage(clock, x_baseline - 25, y_baseline -75, 115, 115);
+    // black shadow add
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.7)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    var bolden_text = 6;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.drawImage(img_clock, x_baseline - 25, y_baseline -75, 115, 115);
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
 
     const clock_ticker_x_pos = 1281;
     const clock_ticker_y_pos = 47.5;
@@ -6494,8 +6509,9 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
     ctx.shadowOffsetY = 2;
     
 
+    const messages_end_game_processing_dots = ['.', '..', '...'];
     var end_game_message = "Time's Up, Game Over!!!";
-    var end_game_message2 = "Give us a moment, scores are being finalized..."
+    var end_game_message2 = "Give us a moment, scores are being finalized" + messages_end_game_processing_dots[Math.abs(timer) % messages_end_game_processing_dots.length];
     var egm_pos_y = 570;
 
     var bolden_text = 2;
@@ -6506,7 +6522,7 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
     
         ctx.font = "40px Arial";
         ctx.fillStyle = 'rgb(255, 255, 255)';
-        ctx.fillText("Your results will soon be displayed on the next page", 100, egm_pos_y + 60);
+        ctx.fillText(end_game_message2, 100, egm_pos_y + 60);
     }
         
     // black shadow remove
