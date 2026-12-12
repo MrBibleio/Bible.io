@@ -6550,89 +6550,6 @@ alertButton.addEventListener("click", function() {
 var show_accomplishment = true;
 var bonus_money = 0;
 
-function results_information() {
-
-    var my_rank = 0;
-    var my_place = "";
-
-    for (let i = 1; i < my_game.online; i++) {
-        if (my_game.everyones_points[0] > my_game.everyones_points[i]) {
-            my_rank += 1;
-        }
-    }
-
-    if (my_rank == 0) {
-        my_place = "Last Place"
-    }
-    if (my_rank == 1) {
-        my_place = "Third Place"
-    }
-    if (my_rank == 2) {
-        my_place = "Second Place"
-    }
-    if (my_rank == 3) {
-        my_place = "First Place"
-    }
-
-
-    // background layer for box
-    ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillRect(495, 267, 402, 202);
-
-    // boxed results | Supposed to kind of look like a blackboard | Or chalk board (green)
-    var gradient = ctx.createLinearGradient(0, 268 + 40, 0, 268 + 200);
-    gradient.addColorStop(0, 'rgb(24, 116, 13)');     // Start color (0%)
-    gradient.addColorStop(0.5, 'rgb(14, 124, 6)');
-    gradient.addColorStop(1, 'rgb(6, 110, 28)');    // End color (100%)
-    ctx.fillStyle = gradient;
-    ctx.fillRect(496, 268, 400, 200);
-
-    var gradient = ctx.createLinearGradient(0, 268, 0, 268 + 40);
-    gradient.addColorStop(0, 'rgb(143, 94, 8)');     // Start color (0%)
-    gradient.addColorStop(0.5, 'rgb(194, 166, 6)');
-    gradient.addColorStop(1, 'rgb(200, 151, 3)');   
-    ctx.fillStyle = gradient;
-    // ctx.fillStyle = 'rgb(14, 161, 246)';
-    ctx.fillRect(496, 268, 400, 40);
-
-    // black shadow add
-    ctx.shadowColor = 'rgb(6, 6, 6)';
-    ctx.shadowBlur = 1;
-    ctx.shadowOffsetX = 1;
-    ctx.shadowOffsetY = 1;
-    
-    ctx.font = "30px Arial";
-    ctx.fillStyle = 'rgb(255, 255, 255)';
-    ctx.fillText("ME: ", 520, 300);
-
-    // black shadow remove
-    ctx.shadowColor = "white";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
-
-    // white shadow add
-    ctx.shadowColor = 'rgb(255, 255, 255)';
-    ctx.shadowBlur = 1;
-    ctx.shadowOffsetX = 0.5;
-    ctx.shadowOffsetY = 0.5;
-
-    var shift_y_results = 10;
-    ctx.font = "25px Arial"
-    ctx.fillStyle = 'rgb(255, 255, 255)';
-    ctx.fillText(my_place, 520, 330 + shift_y_results);
-    ctx.fillText("Level: " + level, 520, 360 + shift_y_results);
-    ctx.fillText("My Score: " + my_game.everyones_points[0], 520, 390 + shift_y_results);
-    ctx.fillText("My Highscore: " + my_highscores[level - 1], 520, 420 + shift_y_results);
-    
-    // white shadow remove
-    ctx.shadowColor = "white";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
-
-}
-
 // variables need global scope
 var results_shift_x = 0;
 var results_shift_y = 0;
@@ -6843,7 +6760,7 @@ function show_results() {
         
         ctx.font = "40px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText("Level: " + level, 400, 50);
+        ctx.fillText("Level: " + level, 400, 52);
         ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
         
     }
@@ -6881,8 +6798,6 @@ function show_results() {
     ctx.font = "15px Arial";
     ctx.fillStyle = 'rgb(0, 0, 0)';
     ctx.fillText(year + " Bibleio | Bible.io Corporation", 1050, corporation_text_y_pos);
-
-    // results_information();
 }
 
 
