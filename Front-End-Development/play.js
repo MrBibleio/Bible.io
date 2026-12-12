@@ -7097,7 +7097,7 @@ function choose_Random_Question () {
 
     const amount_of_question_in_level_1 = 63;
     const amount_of_question_in_level_2 = 121;
-    const amount_of_question_in_level_3 = 59;
+    const amount_of_question_in_level_3 = 61;
     const amount_of_question_in_level_4 = 54;
 
 
@@ -9068,6 +9068,22 @@ function level_3_Questions () {
         answer3.innerText += `32 `;
         answer4.innerText += `35 `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 60) {
+        question.innerText = `How many verses are in Exodus 9? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `31 `;
+        answer3.innerText += `33 `;
+        answer4.innerText += `35 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 61) {
+        question.innerText = `How many verses are in Exodus 10? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `32 `;
+        answer3.innerText += `35 `;
+        answer4.innerText += `38 `;
+        correct_answer = 1;
     }
 }
 
