@@ -2011,6 +2011,72 @@ function displayMouseX_and_MouseY (x, y) {
 
 }
 
+function displayStorageQuantity() {
+    if (i_am_a_developer == false) {
+        return;
+    }
+    function getSessionStorageSizeInMB() { 
+        let totalBytes = 0; 
+        for (let i = 0; i < sessionStorage.length; i++) { 
+            // gets the name of the session storage item
+            const key = sessionStorage.key(i); 
+            // gets the value of the session store item
+            const value = sessionStorage.getItem(key); 
+            // JavaScript strings use UTF-16 encoding (2 bytes per character) 
+            totalBytes += (key.length + value.length) * 2; 
+        } 
+        /* Convert bytes to megabytes (1 MB = 1024 * 1024 bytes in binary/base-2 |
+        1 MB = 1000 * 1000 bytes in decimal/base-10) */ 
+        const totalMB = totalBytes / (1024 * 1024); 
+        /* formats a number so that it has exactly 4 digits after the decimal point, if there 0 digits it adds 4 digits
+        and if there is 8 digits it rounds it off to 4 digits and returns the result as a string */
+        return Number(totalMB.toFixed(2)); 
+        /* Returns a number rounded to 4 decimal places, but since JavaScipt does not store trailing zeros for integers you might not see 4 digits */ 
+    } 
+    function getLocalStorageSizeInMB() { 
+        let totalBytes = 0; 
+        for (let i = 0; i < localStorage.length; i++) { 
+            // gets the name of the session storage item
+            const key = localStorage.key(i); 
+            // gets the value of the session store item
+            const value = localStorage.getItem(key); 
+            // JavaScript strings use UTF-16 encoding (2 bytes per character) 
+            totalBytes += (key.length + value.length) * 2; 
+        } 
+        /* Convert bytes to megabytes (1 MB = 1024 * 1024 bytes in binary/base-2 |
+        1 MB = 1000 * 1000 bytes in decimal/base-10) */ 
+        const totalMB = totalBytes / (1024 * 1024); 
+        /* formats a number so that it has exactly 4 digits after the decimal point, if there 0 digits it adds 4 digits
+        and if there is 8 digits it rounds it off to 4 digits and returns the result as a string */
+        return Number(totalMB.toFixed(2)); 
+        /* Returns a number rounded to 4 decimal places, but since JavaScipt does not store trailing zeros for integers you might not see 4 digits */ 
+    } 
+
+    const both_storage_info_x_pos = 472;
+    const both_storage_info_y_pos = 620;
+
+    ctx.shadowColor = "black";
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    ctx.font = "20px Arial";
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.fillText(`Session Storage: ${getSessionStorageSizeInMB()} MB`, both_storage_info_x_pos, both_storage_info_y_pos);
+        ctx.fillText(`Local Storage: ${getLocalStorageSizeInMB()} MB`, both_storage_info_x_pos, both_storage_info_y_pos + 25);
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+}
+
 
 function drawGame() {
     // blue background
@@ -2029,7 +2095,8 @@ function drawGame() {
     show_my_country();
     displayTextInfo();
     displayMouseX_and_MouseY(10, 30);
-    display_update_and_development_info()
+    display_update_and_development_info();
+    displayStorageQuantity();
 
     animated_rotation();
 
