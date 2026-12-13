@@ -9,7 +9,7 @@ test('test browser', async ({ page }) => {
 
   // keep browser open
   await page.pause()
-})
+});
 
 /*  
 

@@ -38,11 +38,24 @@ const http = require('http');
 
 const PORT = 3000;
 
-/** More Notes:
+/* More Notes:
  * Because I've now installed nodemon for node.js, which automatically restarts my server everytime I save a change
  * instead of me manually doing that which is time consuming, instead of typing "npm start" in the terminal, now
  * in order to start it up I type "npx nodemon start". Now everything will restart automatically whenever I press ctrl+s
  * but I still have to press F5 or press the refresh button on localhost:3000 or whatever the port number is, cool right?
+ * 
+ * SO WHAT'S REALLY HAPPENING WHEN WE WRITE NPX NODEMON START OR NPX NODEMON SERVER?
+ * 
+ * if you write npx nodemon server, Node and nodemon will automatically resolve file extensions. 
+ * Nodemon will look for server.js, server.mjs, or server.cjs in your current directory and execute node server.js.
+ * 
+ * however if you write npx nodemon start nodemon will look for a file named start.js, if it can't find one, it 
+ * will fall back to your package.json settings:
+	1. If your package.json has "main": "server.js", nodemon will run node server.js and pass "start" as a command-line 
+  argument to your app.
+	2. If "main" isn't set, nodemon will check for scripts.start (e.g., "start": "node server.js") and extracts the command from
+   there. 
+   
  */
 
 const around_the_world = {
