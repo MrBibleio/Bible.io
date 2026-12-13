@@ -8,7 +8,7 @@ test('test browser', async ({ page }) => {
   await page.goto('http://127.0.0.1:5500/');
 
   // keep browser open
-  await page.pause()
+  await page.pause();
 });
 
 /*  
