@@ -15,12 +15,15 @@ test('test browser', async ({ page }) => {
 
 I will usually never have to run the ones for chrome or firefox because I have a windows computer and 
 I can easily just download firefox, and chrome is my default browser, however, I will need to sometimes
-run safari because I have a windows computer and I can actually download safari, that would be a security
-risk, so I can simulate safari on my computer using playwright, which I have already downloaded with
-npm install
+run safari because I have a windows computer which means that I can NOT actually download safari, that
+would be a serious security risk, so the best I can do is simulate safari on my computer using 
+playwright, which I have already downloaded with npm install
 
 npm run test:chrome
 npm run test:firefox
 npm run test:safari
+
+IMPORTANT NOTE:
+always remember to run your LIVE SERVER before running the test:safari, or else it won't work
 
 */
