@@ -365,9 +365,21 @@ function wipeOutEntireScreen() {
     // }
 }
 function save_Data_to_Local_or_Session_Storage() {
-    localStorage.setItem('old_bibletar', JSON.stringify(old_bibletar));
-    localStorage.setItem('acquired_stuff_closet', JSON.stringify(acquired_stuff_closet));
-    localStorage.setItem('not_acquired_stuff_shop', JSON.stringify(not_acquired_stuff_shop));
+    try {
+        localStorage.setItem('old_bibletar', JSON.stringify(old_bibletar));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
+    try {
+        localStorage.setItem('acquired_stuff_closet', JSON.stringify(acquired_stuff_closet));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
+    try {
+        localStorage.setItem('not_acquired_stuff_shop', JSON.stringify(not_acquired_stuff_shop));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 
@@ -461,7 +473,11 @@ function update_bibletar_svg_numbers() {
 
     // once I update it, I must save it
     // console.log(my_bibletar_svg[8]);
-    localStorage.setItem('my_bibletar_svg', JSON.stringify(my_bibletar_svg));
+    try {
+        localStorage.setItem('my_bibletar_svg', JSON.stringify(my_bibletar_svg));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 

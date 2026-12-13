@@ -162,7 +162,7 @@ form.addEventListener('submit', (e) => {
         error_message.innerText = errors.join(". ")
     }
     
-})
+});
 
 var accounts_creation_underway_message = "Account registration is temporarily disabled while Bible.io is under active development. In the meantime, you are welcome to explore and play Bible.io using a Guest Account.";
 

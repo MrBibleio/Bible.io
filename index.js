@@ -65,105 +65,461 @@ function store_big_books_sessionally () {
      * in order to not have too many lines of code that is in fact just plain text
      */
 
+    /* I talked with my good friend remixkid7171 and he told me that my website was not working 
+    on his iPad, we all know that Safari which uses the Webkit Engine is notorious for 
+    completely breaking websites and not being able to run them at all, but it seems that
+    the problem here is just because I am trying to store too much data in session storage
+    and safari caps it at 5 MB, so I am going to have to use the try and catch block
+    to prevent it from crashing the site, I really need to work on writing cleaner code that 
+    any system can handle */
+
     // 66 books from the Bible
-    sessionStorage.setItem('book_of_genesis', JSON.stringify(book_of_genesis))
-    sessionStorage.setItem('book_of_exodus', JSON.stringify(book_of_exodus))
-    sessionStorage.setItem('book_of_leviticus', JSON.stringify(book_of_leviticus))
-    sessionStorage.setItem('book_of_numbers', JSON.stringify(book_of_numbers))
-    sessionStorage.setItem('book_of_deuteronomy', JSON.stringify(book_of_deuteronomy))
-    sessionStorage.setItem('book_of_joshua', JSON.stringify(book_of_joshua))
-    sessionStorage.setItem('book_of_judges', JSON.stringify(book_of_judges))
-    sessionStorage.setItem('book_of_ruth', JSON.stringify(book_of_ruth))
-    sessionStorage.setItem('book_of_1samuel', JSON.stringify(book_of_1samuel))
-    sessionStorage.setItem('book_of_2samuel', JSON.stringify(book_of_2samuel))
-    sessionStorage.setItem('book_of_1kings', JSON.stringify(book_of_1kings))
-    sessionStorage.setItem('book_of_2kings', JSON.stringify(book_of_2kings))
-    sessionStorage.setItem('book_of_1chronicles', JSON.stringify(book_of_1chronicles))
-    sessionStorage.setItem('book_of_2chronicles', JSON.stringify(book_of_2chronicles))
-    sessionStorage.setItem('book_of_ezra', JSON.stringify(book_of_ezra))
-    sessionStorage.setItem('book_of_nehemiah', JSON.stringify(book_of_nehemiah))
-    sessionStorage.setItem('book_of_esther', JSON.stringify(book_of_esther))
-    sessionStorage.setItem('book_of_job', JSON.stringify(book_of_job))
-    sessionStorage.setItem('book_of_psalms', JSON.stringify(book_of_psalms))
-    sessionStorage.setItem('book_of_proverbs', JSON.stringify(book_of_proverbs))
-    sessionStorage.setItem('book_of_ecclesiastes', JSON.stringify(book_of_ecclesiastes))
-    sessionStorage.setItem('book_of_song_of_solomon', JSON.stringify(book_of_song_of_solomon))
-    sessionStorage.setItem('book_of_isaiah', JSON.stringify(book_of_isaiah))
-    sessionStorage.setItem('book_of_jeremiah', JSON.stringify(book_of_jeremiah))
-    sessionStorage.setItem('book_of_lamentations', JSON.stringify(book_of_lamentations))
-    sessionStorage.setItem('book_of_ezekiel', JSON.stringify(book_of_ezekiel))
-    sessionStorage.setItem('book_of_daniel', JSON.stringify(book_of_daniel))
-    sessionStorage.setItem('book_of_hosea', JSON.stringify(book_of_hosea))
-    sessionStorage.setItem('book_of_joel', JSON.stringify(book_of_joel))
-    sessionStorage.setItem('book_of_amos', JSON.stringify(book_of_amos))
-    sessionStorage.setItem('book_of_obadiah', JSON.stringify(book_of_obadiah))
-    sessionStorage.setItem('book_of_jonah', JSON.stringify(book_of_jonah))
-    sessionStorage.setItem('book_of_micah', JSON.stringify(book_of_micah))
-    sessionStorage.setItem('book_of_nahum', JSON.stringify(book_of_nahum))
-    sessionStorage.setItem('book_of_habakkuk', JSON.stringify(book_of_habakkuk))
-    sessionStorage.setItem('book_of_zephaniah', JSON.stringify(book_of_zephaniah))
-    sessionStorage.setItem('book_of_haggai', JSON.stringify(book_of_haggai))
-    sessionStorage.setItem('book_of_zechariah', JSON.stringify(book_of_zechariah))
-    sessionStorage.setItem('book_of_malachi', JSON.stringify(book_of_malachi))
-    sessionStorage.setItem('book_of_matthew', JSON.stringify(book_of_matthew))
-    sessionStorage.setItem('book_of_mark', JSON.stringify(book_of_mark))
-    sessionStorage.setItem('book_of_luke', JSON.stringify(book_of_luke))
-    sessionStorage.setItem('book_of_john', JSON.stringify(book_of_john))
-    sessionStorage.setItem('book_of_acts', JSON.stringify(book_of_acts))
-    sessionStorage.setItem('book_of_romans', JSON.stringify(book_of_romans))
-    sessionStorage.setItem('book_of_1corinthians', JSON.stringify(book_of_1corinthians))
-    sessionStorage.setItem('book_of_2corinthians', JSON.stringify(book_of_2corinthians))
-    sessionStorage.setItem('book_of_galatians', JSON.stringify(book_of_galatians))
-    sessionStorage.setItem('book_of_ephesians', JSON.stringify(book_of_ephesians))
-    sessionStorage.setItem('book_of_philippians', JSON.stringify(book_of_philippians))
-    sessionStorage.setItem('book_of_colossians', JSON.stringify(book_of_colossians))
-    sessionStorage.setItem('book_of_1thessalonians', JSON.stringify(book_of_1thessalonians))
-    sessionStorage.setItem('book_of_2thessalonians', JSON.stringify(book_of_2thessalonians)) 
-    sessionStorage.setItem('book_of_1timothy', JSON.stringify(book_of_1timothy))
-    sessionStorage.setItem('book_of_2timothy', JSON.stringify(book_of_2timothy))
-    sessionStorage.setItem('book_of_titus', JSON.stringify(book_of_titus))
-    sessionStorage.setItem('book_of_philemon', JSON.stringify(book_of_philemon))
-    sessionStorage.setItem('book_of_hebrews', JSON.stringify(book_of_hebrews))
-    sessionStorage.setItem('book_of_james', JSON.stringify(book_of_james))
-    sessionStorage.setItem('book_of_1peter', JSON.stringify(book_of_1peter))
-    sessionStorage.setItem('book_of_2peter', JSON.stringify(book_of_2peter))
-    sessionStorage.setItem('book_of_1john', JSON.stringify(book_of_1john))
-    sessionStorage.setItem('book_of_2john', JSON.stringify(book_of_2john))
-    sessionStorage.setItem('book_of_3john', JSON.stringify(book_of_3john))
-    sessionStorage.setItem('book_of_jude', JSON.stringify(book_of_jude))
-    sessionStorage.setItem('book_of_revelation', JSON.stringify(book_of_revelation))
+    try {
+        sessionStorage.setItem('book_of_genesis', JSON.stringify(book_of_genesis));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_exodus', JSON.stringify(book_of_exodus));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_leviticus', JSON.stringify(book_of_leviticus));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_numbers', JSON.stringify(book_of_numbers));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_deuteronomy', JSON.stringify(book_of_deuteronomy));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_joshua', JSON.stringify(book_of_joshua));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_judges', JSON.stringify(book_of_judges));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_ruth', JSON.stringify(book_of_ruth));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1samuel', JSON.stringify(book_of_1samuel));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2samuel', JSON.stringify(book_of_2samuel));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1kings', JSON.stringify(book_of_1kings));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2kings', JSON.stringify(book_of_2kings));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1chronicles', JSON.stringify(book_of_1chronicles));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2chronicles', JSON.stringify(book_of_2chronicles));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_ezra', JSON.stringify(book_of_ezra));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_nehemiah', JSON.stringify(book_of_nehemiah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_esther', JSON.stringify(book_of_esther));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_job', JSON.stringify(book_of_job));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_psalms', JSON.stringify(book_of_psalms));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_proverbs', JSON.stringify(book_of_proverbs));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_ecclesiastes', JSON.stringify(book_of_ecclesiastes));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_song_of_solomon', JSON.stringify(book_of_song_of_solomon));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_isaiah', JSON.stringify(book_of_isaiah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_jeremiah', JSON.stringify(book_of_jeremiah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_lamentations', JSON.stringify(book_of_lamentations));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_ezekiel', JSON.stringify(book_of_ezekiel));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_daniel', JSON.stringify(book_of_daniel));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_hosea', JSON.stringify(book_of_hosea));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_joel', JSON.stringify(book_of_joel));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_amos', JSON.stringify(book_of_amos));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_obadiah', JSON.stringify(book_of_obadiah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_jonah', JSON.stringify(book_of_jonah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_micah', JSON.stringify(book_of_micah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_nahum', JSON.stringify(book_of_nahum));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_habakkuk', JSON.stringify(book_of_habakkuk));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_zephaniah', JSON.stringify(book_of_zephaniah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_haggai', JSON.stringify(book_of_haggai));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_zechariah', JSON.stringify(book_of_zechariah));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_malachi', JSON.stringify(book_of_malachi));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_matthew', JSON.stringify(book_of_matthew));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_mark', JSON.stringify(book_of_mark));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_luke', JSON.stringify(book_of_luke));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_john', JSON.stringify(book_of_john));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_acts', JSON.stringify(book_of_acts));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_romans', JSON.stringify(book_of_romans));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1corinthians', JSON.stringify(book_of_1corinthians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2corinthians', JSON.stringify(book_of_2corinthians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_galatians', JSON.stringify(book_of_galatians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_ephesians', JSON.stringify(book_of_ephesians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_philippians', JSON.stringify(book_of_philippians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_colossians', JSON.stringify(book_of_colossians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1thessalonians', JSON.stringify(book_of_1thessalonians));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2thessalonians', JSON.stringify(book_of_2thessalonians)); 
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1timothy', JSON.stringify(book_of_1timothy));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2timothy', JSON.stringify(book_of_2timothy));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_titus', JSON.stringify(book_of_titus));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_philemon', JSON.stringify(book_of_philemon));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_hebrews', JSON.stringify(book_of_hebrews));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_james', JSON.stringify(book_of_james));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1peter', JSON.stringify(book_of_1peter));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2peter', JSON.stringify(book_of_2peter));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_1john', JSON.stringify(book_of_1john));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_2john', JSON.stringify(book_of_2john));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_3john', JSON.stringify(book_of_3john));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_jude', JSON.stringify(book_of_jude));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('book_of_revelation', JSON.stringify(book_of_revelation));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
     // end of books from the Bible
 
 
     // amazing christians from history
-    sessionStorage.setItem('christians_billy_graham', JSON.stringify(christians_billy_graham));
-    sessionStorage.setItem('christians_john_wesley', JSON.stringify(christians_john_wesley));
-    sessionStorage.setItem('christians_john_knox', JSON.stringify(christians_john_knox));
-    sessionStorage.setItem('christians_adeboye', JSON.stringify(christians_adeboye));
-    sessionStorage.setItem('christians_mary_slessor', JSON.stringify(christians_mary_slessor));
+    try {
+        sessionStorage.setItem('christians_billy_graham', JSON.stringify(christians_billy_graham));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('christians_john_wesley', JSON.stringify(christians_john_wesley));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('christians_john_knox', JSON.stringify(christians_john_knox));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('christians_adeboye', JSON.stringify(christians_adeboye));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('christians_mary_slessor', JSON.stringify(christians_mary_slessor));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
 
 
     // articles
-    sessionStorage.setItem('articles_does_science_uphold_the_bible', JSON.stringify(articles_does_science_uphold_the_bible));
-    sessionStorage.setItem('articles_why_God_hates_divorce', JSON.stringify(articles_why_God_hates_divorce));
-    sessionStorage.setItem('articles_heaven_and_hell', JSON.stringify(articles_heaven_and_hell));
-    sessionStorage.setItem('articles_the_most_important_thing', JSON.stringify(articles_the_most_important_thing));
-    sessionStorage.setItem('articles_the_abomination_of_desolation', JSON.stringify(articles_the_abomination_of_desolation));
-    sessionStorage.setItem('articles_the_perils_of_super_intelligence', JSON.stringify(articles_the_perils_of_super_intelligence));
+    try {
+        sessionStorage.setItem('articles_does_science_uphold_the_bible', JSON.stringify(articles_does_science_uphold_the_bible));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('articles_why_God_hates_divorce', JSON.stringify(articles_why_God_hates_divorce));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('articles_heaven_and_hell', JSON.stringify(articles_heaven_and_hell));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('articles_the_most_important_thing', JSON.stringify(articles_the_most_important_thing));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('articles_the_abomination_of_desolation', JSON.stringify(articles_the_abomination_of_desolation));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('articles_the_perils_of_super_intelligence', JSON.stringify(articles_the_perils_of_super_intelligence));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
 
     // novels and short stories
-    sessionStorage.setItem('stories_lawless_one_is_comin', JSON.stringify(stories_lawless_one_is_comin));
-    sessionStorage.setItem('stories_bibletar_wordiness_a_word_or_not', JSON.stringify(stories_bibletar_wordiness_a_word_or_not))
-    sessionStorage.setItem('stories_pilgrims_progress', JSON.stringify(stories_pilgrims_progress))
+    try {
+        sessionStorage.setItem('stories_lawless_one_is_comin', JSON.stringify(stories_lawless_one_is_comin));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('stories_bibletar_wordiness_a_word_or_not', JSON.stringify(stories_bibletar_wordiness_a_word_or_not));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('stories_pilgrims_progress', JSON.stringify(stories_pilgrims_progress));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
 
     // poems
-    sessionStorage.setItem('poems_let_evil_cease', JSON.stringify(poems_let_evil_cease));
-    sessionStorage.setItem('poems_caedmons_hymn', JSON.stringify(poems_caedmons_hymn));
-    sessionStorage.setItem('poems_the_temple', JSON.stringify(poems_the_temple));
-    sessionStorage.setItem('poems_none_other_lamb', JSON.stringify(poems_none_other_lamb));
-    sessionStorage.setItem('poems_my_light_with_yours', JSON.stringify(poems_my_light_with_yours));
-    sessionStorage.setItem('poems_love', JSON.stringify(poems_love));
-    sessionStorage.setItem('poems_loves_apotheosis', JSON.stringify(poems_loves_apotheosis));
+    try {
+        sessionStorage.setItem('poems_let_evil_cease', JSON.stringify(poems_let_evil_cease));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('poems_caedmons_hymn', JSON.stringify(poems_caedmons_hymn));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('poems_the_temple', JSON.stringify(poems_the_temple));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('poems_none_other_lamb', JSON.stringify(poems_none_other_lamb));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('poems_my_light_with_yours', JSON.stringify(poems_my_light_with_yours));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('poems_love', JSON.stringify(poems_love));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        sessionStorage.setItem('poems_loves_apotheosis', JSON.stringify(poems_loves_apotheosis));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
 
     
 }

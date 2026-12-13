@@ -951,7 +951,11 @@ function allowed_to_increment_online_if_the_user_is_not_spamming() {
      */
     makePost_or_Patch_Request_online();
     spamming_online = 1;
-    sessionStorage.setItem('spamming_online', JSON.stringify(spamming_online));
+    try {
+        sessionStorage.setItem('spamming_online', JSON.stringify(spamming_online));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
 }
 
 function reset_spamming_online_to_false () {
@@ -960,7 +964,11 @@ function reset_spamming_online_to_false () {
      * because whenever the server shutdown or is down, the online number gets set back to 0 by default
      */
     spamming_online = 0;
-    sessionStorage.setItem('spamming_online', JSON.stringify(spamming_online));
+    try {
+        sessionStorage.setItem('spamming_online', JSON.stringify(spamming_online));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
 }
 
 var spamming_online = JSON.parse(sessionStorage.getItem('spamming_online'));
@@ -1373,11 +1381,31 @@ function save_Data_to_Local_or_Session_Storage() {
     setCookieUntilEndOfDay("my_highscores", encodeURIComponent(JSON.stringify(my_highscores)));
 
     
-    localStorage.setItem('games_played', JSON.stringify(games_played));
-    localStorage.setItem('store_recent_games_played', JSON.stringify(store_recent_games_played));
-    localStorage.setItem('store_recent_games_won', JSON.stringify(store_recent_games_won));
-    localStorage.setItem('my_history', JSON.stringify(my_history));
-    localStorage.setItem('my_cash', JSON.stringify(my_cash));
+    try {
+        localStorage.setItem('games_played', JSON.stringify(games_played));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        localStorage.setItem('store_recent_games_played', JSON.stringify(store_recent_games_played));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        localStorage.setItem('store_recent_games_won', JSON.stringify(store_recent_games_won));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        localStorage.setItem('my_history', JSON.stringify(my_history));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+    try {
+        localStorage.setItem('my_cash', JSON.stringify(my_cash));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
     
 
 }

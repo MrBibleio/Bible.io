@@ -398,7 +398,12 @@ function decorrupt_country_name() {
     // you can only trim it if it exists, otherwise JavaScript will throw an error
     potential_corrupted_country_name = potential_corrupted_country_name.trim();
     potential_corrupted_country_name = format_countries_according_to_bibleio_protocols(potential_corrupted_country_name);
-    localStorage.setItem('my_country', potential_corrupted_country_name);
+
+    try {
+        localStorage.setItem('my_country', potential_corrupted_country_name);
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 
@@ -411,7 +416,12 @@ function saveCountry() {
      */
     countryInputValue = format_countries_according_to_bibleio_protocols(countryInputValue);
     console.log(countryInputValue);
-    localStorage.setItem('my_country', countryInputValue);
+
+    try {
+        localStorage.setItem('my_country', countryInputValue);
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 }
 
 function saveName() {
@@ -420,7 +430,11 @@ function saveName() {
 
     // save the input value to local Storage
     // the first item is the name of the variable for the local Storage
-    localStorage.setItem('my_name', nameInputValue);
+    try {
+        localStorage.setItem('my_name', nameInputValue);
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 
 
@@ -475,7 +489,11 @@ function save_Data_to_Local_or_Session_Storage () {
         localstorage again making the intial deletion futile and worthless!! */
         return;
     }
-    localStorage.setItem('my_history', JSON.stringify(my_history));
+    try {
+        localStorage.setItem('my_history', JSON.stringify(my_history));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 

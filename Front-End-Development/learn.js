@@ -376,8 +376,16 @@ function save_Data_to_Local_or_Session_Storage() {
     setCookieUntilEndOfDay("my_points", encodeURIComponent(JSON.stringify(my_points)));
 
 
-    localStorage.setItem('my_cash', JSON.stringify(my_cash));
-    localStorage.setItem('my_history', JSON.stringify(my_history));
+    try {
+        localStorage.setItem('my_cash', JSON.stringify(my_cash));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
+    try {
+        localStorage.setItem('my_history', JSON.stringify(my_history));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 }
 
 localStorageAndSessionStorageData();
