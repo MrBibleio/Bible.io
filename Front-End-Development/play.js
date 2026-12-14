@@ -629,15 +629,35 @@ function check_if_I_got_first_place () {
 }
 
 function store_data_for_games_history () {
-    var history_data;
+    var history_data = "";
     var history_parts_names = [];
     var history_parts_points = [];
     for (let i = 0; i < global_scope_players_places_organized.length; i++) {
         history_parts_names.push(my_game.everyones_names[global_scope_players_places_organized[i]]);
         history_parts_points.push(Math.round(my_game.everyones_points[global_scope_players_places_organized[i]]));
     }
-    history_data = history_parts_names[0] + ": " +  history_parts_points[0] + ",  " + history_parts_names[1] + ": " +  history_parts_points[1] + ",  " + history_parts_names[2] + ": " +  history_parts_points[2] + ",  " + history_parts_names[3] + ": " +  history_parts_points[3];
-    return history_data;
+
+    var history_num_of_names_displayed;
+    if (my_game.num_of_people_in_room <= 1 || my_game.num_of_people_in_room == undefined) {
+        history_num_of_names_displayed = 4;
+    } else {
+        history_num_of_names_displayed = my_game.num_of_people_in_room;
+    }
+    // just in case, although shouldn't be a problem though
+    history_num_of_names_displayed = Math.min(history_parts_names.length, history_num_of_names_displayed);
+
+    // only displays people who were present in match, won't display "Unknown Player: 0"
+    for (let i = 0; i < history_num_of_names_displayed; i++) {
+        history_data += history_parts_names[i] + ": " + history_parts_points[i];
+        // if it's not the last piece of data to add then add the comma at the end
+        if (i !== (history_num_of_names_displayed - 1)) {
+            history_data += ", ";
+        }
+    }
+    /* old version
+     history_data = history_parts_names[0] + ": " +  history_parts_points[0] + ",  " + history_parts_names[1] + ": " +  history_parts_points[1] + ",  " + history_parts_names[2] + ": " +  history_parts_points[2] + ",  " + history_parts_names[3] + ": " +  history_parts_points[3];
+    */
+     return history_data;
 }
 
 function put_game_history_data_into_table (index) {
