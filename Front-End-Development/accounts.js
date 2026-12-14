@@ -655,7 +655,7 @@ function reset_all_data_in_backup_history() {
         }
     }
     if (my_history.day_minutes_online_changed_log !== undefined) {
-        my_history.day_minutes_online_changed_log = 0;
+        my_history.day_minutes_online_changed_log = -30;
     }
 }
 

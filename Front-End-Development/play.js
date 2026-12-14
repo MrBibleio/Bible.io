@@ -1006,7 +1006,7 @@ function check_minutes_logs_for_sophisticated_spamming_check () {
     /* if 30 minutes has gone between now and the last time you changed online, then the user is probably NOT spamming */
     const qualified_minutes_difference = 30;
 
-    if (current_day_minutes_log > (my_history.day_minutes_online_changed_log + qualified_minutes_difference)) {
+    if (current_day_minutes_log >= (my_history.day_minutes_online_changed_log + qualified_minutes_difference)) {
         // the user is NOT spamming
         spamming_online = 0;
     } else {
@@ -1623,7 +1623,7 @@ function reset_all_data_in_backup_history() {
         }
     }
     if (my_history.day_minutes_online_changed_log !== undefined) {
-        my_history.day_minutes_online_changed_log = 0;
+        my_history.day_minutes_online_changed_log = -30;
     }
 }
 
@@ -9128,6 +9128,14 @@ function level_3_Questions () {
         answer3.innerText += `35 `;
         answer4.innerText += `38 `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 62) {
+        question.innerText = `How many verses are in Exodus 11? `;
+        answer1.innerText += `7 `;
+        answer2.innerText += `10 `;
+        answer3.innerText += `13 `;
+        answer4.innerText += `16 `;
+        correct_answer = 2;
     }
 }
 
