@@ -7141,7 +7141,7 @@ function choose_Random_Question () {
 
     const amount_of_question_in_level_1 = 63;
     const amount_of_question_in_level_2 = 121;
-    const amount_of_question_in_level_3 = 63;
+    const amount_of_question_in_level_3 = 64;
     const amount_of_question_in_level_4 = 54;
 
 
@@ -9144,6 +9144,14 @@ function level_3_Questions () {
         answer3.innerText += `51 `;
         answer4.innerText += `54 `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 64) {
+        question.innerText = `How many verses are in Exodus 13? `;
+        answer1.innerText += `13 `;
+        answer2.innerText += `16 `;
+        answer3.innerText += `19 `;
+        answer4.innerText += `22 `;
+        correct_answer = 4;
     }
 }
 
