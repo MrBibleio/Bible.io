@@ -76,6 +76,7 @@ var i_am_a_girl = false;
 
 // if you get more than this amount wrong in a game, you become a spectator
 const max_questions_wrong_in_game = 3;
+var spamming_online = JSON.parse(sessionStorage.getItem('spamming_online'));
 
 const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
@@ -115,7 +116,7 @@ var store_recent_games_won = [0];
 made in play.js and now everytime I update it, I must update it in learn.js and account.js, I tried
 to prevent that from happening, but alas, I can't, or else, the program will crash in unexpected
 cases, remember to update reset_all_data_in_backup_history function() and the 
-use_score_backups_from_history_if_needed() function in learn.js and account.js, 
+use_backups_from_history_if_needed() function in learn.js and account.js, 
 those are most vital, probably the only function that will need updating when functions
  related to my_history are updated in play.js */
 let my_history = {
@@ -126,6 +127,9 @@ let my_history = {
     // backups for points and highscores in case the site doesn't support cookies or blocks cookies
     my_points: 0,
     my_highscores: [0, 0, 0, 0],
+    /* 24 hour minutes log for last time online number was changed 0-1439, this helps with preventing
+    a user from spamming online and making it inaccurate */
+    day_minutes_online_changed_log: 0,
 };
 
 /** Home page is important, because it tells us whether, we are in the main page of play, or the searching for opponents
@@ -950,6 +954,7 @@ function allowed_to_increment_online_if_the_user_is_not_spamming() {
      * my job is to prevent that from happening
      */
     makePost_or_Patch_Request_online();
+    convert_minutes_log_to_day_minutes_and_store_in_my_history();
     spamming_online = 1;
     try {
         sessionStorage.setItem('spamming_online', JSON.stringify(spamming_online));
@@ -971,12 +976,11 @@ function reset_spamming_online_to_false () {
     }
 }
 
-var spamming_online = JSON.parse(sessionStorage.getItem('spamming_online'));
-makeA_Patch_Request_figure_out_how_many_people_are_online();
+
 function online_measures_and_rules () {
-    if (spamming_online) {
+    check_minutes_logs_for_sophisticated_spamming_check();
+    if (spamming_online !== undefined) {
         // if the variable has a value
-        console.log(online);
         if (online > 0) {
             if (spamming_online == 0 || spamming_online < 0) {
                 allowed_to_increment_online_if_the_user_is_not_spamming();
@@ -989,6 +993,50 @@ function online_measures_and_rules () {
     } else {
         allowed_to_increment_online_if_the_user_is_not_spamming();
     }
+}
+
+function check_minutes_logs_for_sophisticated_spamming_check () {
+    // this helps to keep the online display as accurate as possible
+    const date = new Date();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const current_day_minutes_log = ((hours * 60) + (minutes));
+
+
+    /* if 30 minutes has gone between now and the last time you changed online, then the user is probably NOT spamming */
+    const qualified_minutes_difference = 30;
+
+    if (current_day_minutes_log > (my_history.day_minutes_online_changed_log + qualified_minutes_difference)) {
+        // the user is NOT spamming
+        spamming_online = 0;
+    } else {
+        // the user is spamming
+        spamming_online = 1;
+    }
+
+    try {
+        sessionStorage.setItem('spamming_online', JSON.stringify(spamming_online));
+    } catch (error) {
+        console.error("Failed to save this text to sessionStorage:", error);
+    }
+}
+function convert_minutes_log_to_day_minutes_and_store_in_my_history () {
+    if (data_has_been_retrieved_from_local_and_session_storage == false) {
+        /* this function can only run once all the data from local storage has been retrieved otherwise the
+        data in local storage will become corrupted since we are saving data from our variables to local storage in this
+        function even though the correct data in those variable has not yet been retrieved, meaning that we will be 
+        saving incorrect data to local storage */
+        return;
+    }
+    // this should only happen when the user sends a requests to the server to change the online count
+    const date = new Date();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    if (my_history.day_minutes_online_changed_log !== undefined) {
+        my_history.day_minutes_online_changed_log = ((hours * 60) + (minutes));
+    }
+
+    save_Data_to_Local_or_Session_Storage();
 }
 
 
@@ -1409,8 +1457,12 @@ function save_Data_to_Local_or_Session_Storage() {
     
 
 }
-localStorageAndSessionStorageData();
 
+var data_has_been_retrieved_from_local_and_session_storage = false;
+localStorageAndSessionStorageData();
+/* this function is ONLY used in play.js and should only be called after all data has been retrieved from local & session
+storage */
+makeA_Patch_Request_figure_out_how_many_people_are_online();
 function localStorageAndSessionStorageData () {
 
     /* If you don't know what these 4 lines of code, here's a reference
@@ -1522,10 +1574,12 @@ function localStorageAndSessionStorageData () {
             delete_my_history();
         }
         check_if_data_in_backup_history_needs_to_be_reset();
-        use_score_backups_from_history_if_needed();
+        use_backups_from_history_if_needed();
     } else {
         // do nothing, has already been created and set to default
     }
+
+    data_has_been_retrieved_from_local_and_session_storage = true;
 }
 
 function check_if_data_in_backup_history_needs_to_be_reset() {
@@ -1568,6 +1622,9 @@ function reset_all_data_in_backup_history() {
             my_history.my_highscores[i] = 0;
         }
     }
+    if (my_history.day_minutes_online_changed_log !== undefined) {
+        my_history.day_minutes_online_changed_log = 0;
+    }
 }
 
 var corrupted_data = false;
@@ -1583,12 +1640,13 @@ function delete_my_history() {
     localStorage.removeItem('my_history');
     corrupted_data = true;
 }
-function use_score_backups_from_history_if_needed () {
+function use_backups_from_history_if_needed () {
     /* It is possible that these values might not exist, always check if they exist before
     setting a different variable to it's value */
     if (my_points == 0) {
-        /** If my_points equals 0 then we need to use our BACKUPS, remember that this is
-         * the MOST EFFECTIVE WAY to know whether back ups are need, if your points equals 0
+        /** If my_points equals 0 then we need to use our BACKUPS for points and highscores, remember that this is
+         * the MOST EFFECTIVE WAY to know whether backups specifically for points and highscores are needed, which is
+         * if your points equals 0
          */
         // cookies failed because site is blocking cookies, use data from back ups
         if (my_history.my_points !== undefined) {
@@ -1607,6 +1665,12 @@ function use_score_backups_from_history_if_needed () {
         }
     } else {
         // cookies worked
+    }
+
+    if (my_history.day_minutes_online_changed_log !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
     }
 
     /* save data, this happens after all the user's data has been loaded, and since cookies aren't
@@ -6518,7 +6582,9 @@ var add_you_got_nothing_wrong = true;
 var audience_already_clapped = false;
 
 function broadcast_game_is_over (time_alloted_for_each_game) {
-    reset_spamming_online_to_false();
+    if (online < 1) {
+        reset_spamming_online_to_false();
+    }
 
     if(question_I_got_wrong.length == 0 && add_you_got_nothing_wrong == true) {
         questions_wrong_text.textContent += `Congrats! You got nothing wrong! Psalms 107:20 says, "He sent his word, and healed them, and delivered them from their destructions." `;

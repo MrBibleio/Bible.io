@@ -103,7 +103,7 @@ var different_second = 0;
 made in play.js and now everytime I update it, I must update it in learn.js and account.js, I tried
 to prevent that from happening, but alas, I can't, or else, the program will crash in unexpected
 cases, remember to update reset_all_data_in_backup_history function() and the 
-use_score_backups_from_history_if_needed() function in learn.js and account.js, 
+use_backups_from_history_if_needed() function in learn.js and account.js, 
 those are most vital, probably the only function that will need updating when functions
  related to my_history are updated in play.js */
 let my_history = {
@@ -114,6 +114,9 @@ let my_history = {
     // backups for points and highscores in case the site doesn't support cookies or blocks cookies
     my_points: 0,
     my_highscores: [0, 0, 0, 0],
+    /* 24 hour minutes log for last time online number was changed 0-1439, this helps with preventing
+    a user from spamming online and making it inaccurate */
+    day_minutes_online_changed_log: 0,
 };
 
 var my_points = 0;
@@ -464,7 +467,7 @@ function localStorageAndSessionStorageData () {
             delete_my_history();
         }
         check_if_data_in_backup_history_needs_to_be_reset();
-        use_score_backups_from_history_if_needed();
+        use_backups_from_history_if_needed();
     } else {
         // do nothing, has already been created and set to default
     }
@@ -511,6 +514,9 @@ function reset_all_data_in_backup_history() {
             my_history.my_highscores[i] = 0;
         }
     }
+    if (my_history.day_minutes_online_changed_log !== undefined) {
+        my_history.day_minutes_online_changed_log = 0;
+    }
 }
 
 var corrupted_data = false;
@@ -526,12 +532,13 @@ function delete_my_history() {
     localStorage.removeItem('my_history');
     corrupted_data = true;
 }
-function use_score_backups_from_history_if_needed () {
+function use_backups_from_history_if_needed () {
     /* It is possible that these values might not exist, always check if they exist before
     setting a different variable to it's value */
     if (my_points == 0) {
-        /** If my_points equals 0 then we need to use our BACKUPS, remember that this is
-         * the MOST EFFECTIVE WAY to know whether back ups are need, if your points equals 0
+        /** If my_points equals 0 then we need to use our BACKUPS for points and highscores, remember that this is
+         * the MOST EFFECTIVE WAY to know whether backups specifically for points and highscores are needed, which is
+         * if your points equals 0
          */
         // cookies failed because site is blocking cookies, use data from back ups
         if (my_history.my_points !== undefined) {
@@ -543,14 +550,19 @@ function use_score_backups_from_history_if_needed () {
         if (my_history.my_highscores !== undefined) {
             // if it exists
             for (let i = 0; i < my_highscores.length; i++) {
-                // highscores doesn't exist in learn.js
-                // my_highscores[i] = my_history.my_highscores[i];
+                my_highscores[i] = my_history.my_highscores[i];
             }
         } else {
             delete_my_history();
         }
     } else {
         // cookies worked
+    }
+
+    if (my_history.day_minutes_online_changed_log !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
     }
 
     /* save data, this happens after all the user's data has been loaded, and since cookies aren't
