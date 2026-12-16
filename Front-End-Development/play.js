@@ -844,7 +844,10 @@ function update_Data_And_Continue_Game() {
 async function makePost_or_Patch_Request_hall_of_fame() {
     /** Upon finishing the game, if save & continue is pressed this will Send the Bible.io Server data
      *  for the hall of fame including my points, name
-     * country, and bibletar, now I might be on the hall of fame */
+     * country, and bibletar, now I might be on the hall of fame
+     * 
+     * as well as the user's digital foot print for the Bible.io data broker, we do NOT actually sell
+     * anyone's information, it's just to help the friends board work properly */
     
     /** MORE IMPORTANT NOTES:
      * Don't ever place this in requestanimationframe loop, this will overwhelm the server, you can call this,
@@ -857,7 +860,7 @@ async function makePost_or_Patch_Request_hall_of_fame() {
     you can have as many elements as you want that are necessary, but remember if you are not changing the amount
     of people online or requesting to clean up the room, player's room must come first, then player's spot, 
     and then all other additional information, */
-    const req_data = ["hall_of_fame", my_country, my_name, my_points, my_bibletar_svg];
+    const req_data = ["hall_of_fame", my_country, my_name, my_points, my_bibletar_svg, my_unique_code];
     
     try {
         const response = await fetch(url, {

@@ -512,6 +512,37 @@ const server = http.createServer((req, res) => {
             var players_name = parsed_chunk[2];
             var players_points = parsed_chunk[3];
             var players_bibletar = parsed_chunk[4];
+            var players_unique_code = parsed_chunk[5];
+
+            // Bible.io DATA BROKER
+            // if we're tracking too many people it wastes too much server energy, network bandwidth, and overhead
+            const maximum_amount_of_people_we_will_track = 10;
+            if (around_the_world.data_brokers.length >= maximum_amount_of_people_we_will_track) {
+              // delete one users digital footprint from the start of the array
+              around_the_world.data_brokers.splice(0, 1);
+            }
+            var users_digital_footprint = [players_country, players_name, players_points, players_bibletar, players_unique_code];
+            var their_digital_footprint_is_tracked = false;
+            var their_digital_footprint_index = 0;
+            for (let i = 0; i < around_the_world.data_brokers.length; i++) {
+              /* we track users based on their unique code which is their ID not their name, because some people might 
+              have the same name */
+              if (players_unique_code == around_the_world.data_brokers[i][4]) {
+                their_digital_footprint_is_tracked = true;
+                their_digital_footprint_index = i;
+                break;
+              }
+            }
+            const update_info_here = around_the_world.data_brokers[their_digital_footprint_index];
+            if (their_digital_footprint_is_tracked == true) {
+              // update and replace information - We're already TRACKING THEM
+              for (let i = 0; i < users_digital_footprint.length; i++) {
+                update_info_here[i] = users_digital_footprint[i];
+              }
+            } else {
+              // add information - NOT TRACKED YET
+              around_the_world.data_brokers.push(users_digital_footprint);
+            }
 
             /** Loop through the all the hall of fame data, and check if there name already exists
              * if it does, if their points is lower discard it, if it's higher than replace it, the
@@ -849,7 +880,7 @@ const server = http.createServer((req, res) => {
           } else if (global_parsed_chunk[0] == "get_online") {
               const around_the_world_reduced_bandwidth = {
                 online: around_the_world.online,   
-                data_brokers: data_brokers,           
+                data_brokers: around_the_world.data_brokers,           
               };
               res.end(JSON.stringify(around_the_world_reduced_bandwidth)); // Convert JS object to JSON string
 
