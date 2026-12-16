@@ -10024,6 +10024,7 @@ var friends_points_organized = [];
 // do this at the start, that way script doesn't crash because there are no values in friends_places_organized
 for (let i = 0; i < friends.points.length; i++) { friends_places_organized.push(i); }
 function organize_friends_places_based_off_of_points () {
+    /* Friends Board is only organized if the user is connected to the Bible.io Server */
     // sets the length of the array equal to 0 and deletes the old data
     friends_places_organized.length = 0;
     friends_points_organized.length = 0;
