@@ -1968,6 +1968,67 @@ function friendsBoard() {
         }
     }
 
+    // friends scroll bar back layer
+    ctx.fillStyle = 'rgba(143, 143, 143, 0.2)';
+    ctx.fillRect(240, 0, 20, canvas.height);
+
+    // friends scroll bar
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+    // ensures that no matter how many friends you have, the friends scroll bar display never goes below or above the screen
+    const reduce_movement = friends.scroll_y * (friends.name.length * friends_y_spacing)/(canvas.height + 150);
+    ctx.fillRect(240, (reduce_movement - 80) * -1, 20, 40);
+
+
+    // scroll bar arrows
+    function draw_scroll_bars_arrows () {
+        const arrows_x_pos = 150;
+        const arrow1_y_pos = 100;
+        const arrow2_y_pos = 650;
+        const arrow_width = 40;
+        const arrow_height = 30;
+        
+        // arrows back rectangle
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow1_y_pos - (arrow_height/4), arrow_width * 3, arrow_height * 1.5);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow2_y_pos - (arrow_height/4)*5, arrow_width * 3, arrow_height * 1.5);
+        
+        // arrow 1
+        ctx.beginPath();
+        ctx.moveTo(arrows_x_pos, arrow1_y_pos);   // Top point (x1, y1)
+        ctx.lineTo(arrows_x_pos - (arrow_width/2), arrow1_y_pos + arrow_height);   // Bottom-left point (x2, y2)
+        ctx.lineTo(arrows_x_pos + (arrow_width/2), arrow1_y_pos + arrow_height);  // Bottom-right point (x3, y3)
+        ctx.closePath();       // Connects back to the top point
+    
+        // Fill with color
+        ctx.fillStyle = "#3498db";
+        ctx.fill();
+    
+        // arrow 2
+        ctx.beginPath();
+        ctx.moveTo(arrows_x_pos, arrow2_y_pos);   // Top point (x1, y1)
+        ctx.lineTo(arrows_x_pos - (arrow_width/2), arrow2_y_pos - arrow_height);   // Bottom-left point (x2, y2)
+        ctx.lineTo(arrows_x_pos + (arrow_width/2), arrow2_y_pos - arrow_height);  // Bottom-right point (x3, y3)
+        ctx.closePath();       // Connects back to the top point
+    
+        // Fill with color
+        ctx.fillStyle = "#3498db";
+        ctx.fill();
+    }
+
+    if (mouseX < 256) {
+        draw_scroll_bars_arrows();
+        if (mouseY < 133) {
+            // go up
+            friends.scroll_y += 6;
+        } else {
+            if (mouseY > 607) {
+                // go down
+                friends.scroll_y -= 6;
+            }
+        }
+    }
+    
 
     /**Shows my friends, should be at the bottom
      * this helps to block display for friends holder when the scroll happens
@@ -2037,7 +2098,6 @@ function friendsBoard() {
     ctx.shadowBlur = 0;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
-    
 
 }
 
@@ -10099,7 +10159,7 @@ function drawGame(time_alloted_for_each_game) {
     if (home_page == 4) {
         displayMouseX_and_MouseY(1000, 35);
     } else {
-        displayMouseX_and_MouseY(20, canvas.height - 20);
+        displayMouseX_and_MouseY(280, canvas.height - 20);
     }
 
     show_or_hide_html_elements(60);
