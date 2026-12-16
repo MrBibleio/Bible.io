@@ -1600,9 +1600,9 @@ function localStorageAndSessionStorageData () {
 
     if (saved_friends) {
         friends = saved_friends;
-        // set scroll initially to a default of 0
+        // set scroll initially to a default of 0 | only do this in play.js
         if (friends.scroll_y !== undefined) { friends.scroll_y = 0; }
-        // set friends online status to offline until proven other wise with data brokers
+        // set friends online status to offline until proven other wise with data brokers | only do this in play.js
         if (friends.online !== undefined) { for (let i = 0; i < friends.online.length; i++) { friends.online[i] = "Offline"; }}
     } else {
         // do nothing, has already been created and set to default
@@ -1676,6 +1676,10 @@ function reset_all_data_in_backup_history() {
     }
     if (my_history.day_minutes_online_changed_log !== undefined) {
         my_history.day_minutes_online_changed_log = -30;
+    }
+    // resets your friends points to 0
+    for (let i = 0; i < friends.points.length; i++) {
+        friends.points[i] = 0;
     }
 }
 

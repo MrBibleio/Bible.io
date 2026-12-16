@@ -746,6 +746,10 @@ function reset_all_data_in_backup_history() {
     if (my_history.day_minutes_online_changed_log !== undefined) {
         my_history.day_minutes_online_changed_log = -30;
     }
+    // resets your friends points to 0
+    for (let i = 0; i < friends.points.length; i++) {
+        friends.points[i] = 0;
+    }
 }
 
 var corrupted_data = false;

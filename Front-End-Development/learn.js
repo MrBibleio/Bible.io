@@ -119,6 +119,26 @@ let my_history = {
     day_minutes_online_changed_log: 0,
 };
 
+var friends = {
+    /** It is kind of cool to think that most game data can be managed just from the object, just waiting
+     * till the day that I get my own servers and we can start pulling that information into here. A real
+     * connected, online, massive, multiplayer, Christian video game!!!
+     */
+    name: [],
+    bibletar: [
+    ],
+    scroll_y: 0,
+    // tells me if they are online are offline
+    online: [],
+    countries: [],
+    points: [],
+    // every Bible.io user has a unique code number, it's their Bible.io ID essentially
+    unique_code: [],
+};
+/* Number.MAX_SAFE_INTEGER is a static property in JavaScript that represents the largest integer that can be reliably 
+stored and compared without losing precision. Its value is 9,007,199,254,740,991 (2⁵³ - 1). */
+var my_unique_code = (Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1);
+
 var my_points = 0;
 /* While it is true that my_highscores is not actually really used in learn.js, I'm just keeping it here
 just in case I accidentally forget to comment out declarations for it, to prevent the entire script
@@ -389,6 +409,11 @@ function save_Data_to_Local_or_Session_Storage() {
     } catch (error) {
         console.error("Failed to save this text to localStorage:", error);
     }
+    try {
+        localStorage.setItem('my_unique_code', JSON.stringify(my_unique_code));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 }
 
 localStorageAndSessionStorageData();
@@ -417,6 +442,7 @@ function localStorageAndSessionStorageData () {
     const saved_bibletar_svg = JSON.parse(localStorage.getItem('my_bibletar_svg'));
     const saved_cash = JSON.parse(localStorage.getItem('my_cash'));
     const saved_country = localStorage.getItem('my_country');
+    const saved_my_unique_code = JSON.parse(localStorage.getItem('my_unique_code'));
     const saved_games_history = JSON.parse(localStorage.getItem('my_history'));
     const developer_tools = JSON.parse(localStorage.getItem('i_am_a_developer'));
 
@@ -451,6 +477,12 @@ function localStorageAndSessionStorageData () {
     }
     if (saved_country) {
         my_country = saved_country;
+    } else {
+        // do nothing, has already been created and set to default
+    }
+
+    if (saved_my_unique_code) {
+        my_unique_code = saved_my_unique_code;
     } else {
         // do nothing, has already been created and set to default
     }
@@ -516,6 +548,10 @@ function reset_all_data_in_backup_history() {
     }
     if (my_history.day_minutes_online_changed_log !== undefined) {
         my_history.day_minutes_online_changed_log = -30;
+    }
+    // resets your friends points to 0
+    for (let i = 0; i < friends.points.length; i++) {
+        friends.points[i] = 0;
     }
 }
 
