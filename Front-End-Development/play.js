@@ -151,7 +151,7 @@ var friends = {
     online: [],
     countries: [],
     points: [],
-    // every Bible.io user has a unique code number
+    // every Bible.io user has a unique code number, it's their Bible.io ID essentially
     unique_code: [],
 };
 /* Number.MAX_SAFE_INTEGER is a static property in JavaScript that represents the largest integer that can be reliably 
@@ -916,7 +916,8 @@ async function makeA_Patch_Request_figure_out_how_many_people_are_online() {
     console.log("Date Received: " , data);
     online = data.online;
     data_brokers = data.data_brokers;
-    // need to everyone's digital footprint
+    update_friends_data_using_data_broker_data();
+    // need to save everyone's digital footprint
     save_Data_to_Local_or_Session_Storage();
     /** I have to put this function in here, that way I am actually waiting until I get the online number
      * before I proceed with the measures and calculations, that's what await means, it pauses any other 
@@ -1476,6 +1477,11 @@ function save_Data_to_Local_or_Session_Storage() {
     }
     try {
         localStorage.setItem('friends', JSON.stringify(friends));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
+    try {
+        localStorage.setItem('my_unique_code', JSON.stringify(my_unique_code));
     } catch (error) {
         console.error("Failed to save this text to localStorage:", error);
     }
@@ -9856,6 +9862,7 @@ async function makeA_Patch_Request_updating_online_frequently() {
     console.log("Date Received: " , data);
     online = data.online;
     data_brokers = data.data_brokers;
+    update_friends_data_using_data_broker_data();
     // need to save everyone's digital footprint
     save_Data_to_Local_or_Session_Storage();
   } catch (error) {
@@ -9896,6 +9903,50 @@ function calculate_screen_fps () {
 
     fps += 1;
     stop_watch += 1;
+
+}
+function update_friends_data_using_data_broker_data () {
+    // should happen before data is saved locally or sessionally
+    if (data_brokers == undefined) {
+        // nothing here, we're probably offline or nobody's data is being tracked yet
+        return;
+    }
+    for (let i = 0; i < friends.name.length; i++) {
+        var tracking_them_based_off_of_their_unique_code = false;
+        if (friends.unique_code < 0) {
+            // we don't know their unique code yet - Track them based off of their name
+            tracking_them_based_off_of_their_unique_code = false;
+        } else {
+            // Track them based off of their unique code
+            tracking_them_based_off_of_their_unique_code = true;
+        }
+
+        for (let j = 0; j < data_brokers.length; j++) {
+            const their_digital_footprint = data_brokers[j];
+            if (tracking_them_based_off_of_their_unique_code == true) {
+                if (friends.unique_code[i] == their_digital_footprint[4]) {
+                    friends.countries[i] = their_digital_footprint[0];
+                    // updates their name if it has changed
+                    friends.name[i] = their_digital_footprint[1];
+
+                    friends.points[i] = their_digital_footprint[2]
+                    friends.bibletar[i] = their_digital_footprint[3];
+                    // don't update their unique code
+                    break;
+                }
+            }  else {
+                if (friends.name[i] == their_digital_footprint[1]) {
+                    friends.countries[i] = their_digital_footprint[0];
+                    // don't update their name
+                    friends.points[i] = their_digital_footprint[2]
+                    friends.bibletar[i] = their_digital_footprint[3];
+                    // updates their unique code
+                    friends.unique_code = their_digital_footprint[4];
+                    break;
+                }
+            }
+        }
+    }
 
 }
 

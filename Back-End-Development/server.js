@@ -514,7 +514,7 @@ const server = http.createServer((req, res) => {
             var players_bibletar = parsed_chunk[4];
             var players_unique_code = parsed_chunk[5];
 
-            // Bible.io DATA BROKER
+            // Bible.io DATA BROKER & Digital Footprint
             // if we're tracking too many people it wastes too much server energy, network bandwidth, and overhead
             const maximum_amount_of_people_we_will_track = 10;
             if (around_the_world.data_brokers.length >= maximum_amount_of_people_we_will_track) {
@@ -543,6 +543,8 @@ const server = http.createServer((req, res) => {
               // add information - NOT TRACKED YET
               around_the_world.data_brokers.push(users_digital_footprint);
             }
+
+            // END of Data Brokers - START OF HALL OF FAME TRACKING
 
             /** Loop through the all the hall of fame data, and check if there name already exists
              * if it does, if their points is lower discard it, if it's higher than replace it, the
