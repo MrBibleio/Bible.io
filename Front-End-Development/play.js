@@ -9847,9 +9847,12 @@ function calculate_screen_fps () {
     if (seconds !== different_second2) {
         // only needs to be done on home_page = 1
         if (fps > 10 && home_page == 1 && seconds == 0 && stop_watch > 0) {
-            /* if the fps is less than 10, it either means the user has switched a tab, the device is
+            /* if the fps is less than 10, it either means the user has switched a tab therefore I don't
+            want to update the online count, that's would just be a waste of server energy, or the device is
              struggling to connect, or they have an old device that's just really slow,
-             updates online every 60 seconds apart from the initial loading of the screen */
+            
+             -  updates online every 60 seconds apart from the initial loading of the screen */
+             
             makeA_Patch_Request_updating_online_frequently();
             console.log("Updated Online Count");
         }
