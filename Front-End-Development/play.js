@@ -1974,25 +1974,52 @@ function friendsBoard() {
 
     // friends scroll bar
     ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-    // ensures that no matter how many friends you have, the friends scroll bar display never goes below or above the screen
-    const reduce_movement = friends.scroll_y * (friends.name.length * friends_y_spacing)/(canvas.height + 150);
+    /* ensures that no matter how many friends you have, the friends scroll bar display never goes below or above the screen 
+    I know it looks like it doesn't work, but it does, it's just because you don't have a lot of friends, that's why 
+    */
+    const reduce_movement = friends.scroll_y * ((canvas.height)/(friends.name.length * friends_y_spacing));
     ctx.fillRect(240, (reduce_movement - 80) * -1, 20, 40);
 
 
     // scroll bar arrows
     function draw_scroll_bars_arrows () {
-        const arrows_x_pos = 150;
+        const arrows_x_pos = 130;
         const arrow1_y_pos = 100;
         const arrow2_y_pos = 650;
         const arrow_width = 40;
         const arrow_height = 30;
         
-        // arrows back rectangle
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow1_y_pos - (arrow_height/4), arrow_width * 3, arrow_height * 1.5);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow2_y_pos - (arrow_height/4)*5, arrow_width * 3, arrow_height * 1.5);
+        // black shadow add
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+
+        var bolden_text = 5;
+        for (let i = 0; i < bolden_text; i++) {
+            // arrows back rectangle
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow1_y_pos - (arrow_height/4), arrow_width * 3, arrow_height * 1.5);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow2_y_pos - (arrow_height/4)*5, arrow_width * 3, arrow_height * 1.5);
+
+        }
         
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.beginPath();
+        ctx.roundRect(20, 682, 225, 25, 30);
+        ctx.fill();
+        ctx.fillStyle = 'rgb(255, 0, 0)';
+        ctx.fillText("Scroll to see more friends", 30, 700);
+        
+        
+
         // arrow 1
         ctx.beginPath();
         ctx.moveTo(arrows_x_pos, arrow1_y_pos);   // Top point (x1, y1)
