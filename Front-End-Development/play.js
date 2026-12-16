@@ -1892,7 +1892,7 @@ function friendsBoard() {
         ctx.drawImage(img_countries_sources_friends[i], 120 + friends_info_x_alignment, (i*friends_y_spacing) + 155 + friends.scroll_y, 60, 30);
         // ctx.drawImage(img_countries, 130, 100, 100, 50);
         
-        draw_players_bibletars(i, 0);
+        draw_players_bibletars(friends_places_organized[i], i);
         
         // behind friend's name box, slightly transparent
         var move_names_up = -2;
@@ -6743,7 +6743,7 @@ function show_results() {
             all_p_points_recreated.push(my_game.everyones_points[i]);
         }
     
-        // use selection sort to organize the data
+        // use swap sort to organize the data
         var temp_place = 0;
         var temp_p_recreated = 0;
         for (let i = 0; i < my_game.online; i++) {
@@ -9917,6 +9917,7 @@ function calculate_screen_fps () {
 
 }
 function update_friends_data_using_data_broker_data () {
+    organize_friends_places_based_off_of_points();
     // ensures that countries and bibletar display is always accurate everytime information is updated
     delete_countries_and_bibletars();
     // should happen before data is saved locally or sessionally
@@ -9965,6 +9966,35 @@ function update_friends_data_using_data_broker_data () {
 
 }
 
+var friends_places_organized = [];
+var friends_points_organized = [];
+// do this at the start, that way script doesn't crash because there are no values in friends_places_organized
+for (let i = 0; i < friends.points.length; i++) { friends_places_organized.push(i); }
+function organize_friends_places_based_off_of_points () {
+    // sets the length of the array equal to 0 and deletes the old data
+    friends_places_organized.length = 0;
+    friends_points_organized.length = 0;
+    for (let i = 0; i < friends.points.length; i++) { 
+        friends_places_organized.push(i); 
+        friends_points_organized.push(friends.points[i]); 
+    }
+
+    // swap sort
+    for (let i = 0; i < friends_points_organized.length; i++) {
+        for (let j = (i+1); j < friends_points_organized.length; j++) {
+            if (friends_points_organized[i] < friends_points_organized[j]) {
+                // swap them
+                var temp_points = friends_points_organized[i];
+                friends_points_organized[i] = friends_points_organized[j];
+                friends_points_organized[j] = temp_points;
+
+                var temp_places = friends_places_organized[i];
+                friends_places_organized[i] = friends_places_organized[j];
+                friends_places_organized[j] = temp_places;
+            }
+        }
+    }
+}
 
 
 function drawGame(time_alloted_for_each_game) {
