@@ -2011,6 +2011,8 @@ function friendsBoard() {
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
         
+        ctx.font = "18px Arial";
+        
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.beginPath();
         ctx.roundRect(20, 682, 225, 25, 30);
