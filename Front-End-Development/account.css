@@ -421,6 +421,11 @@ form div.incorrect input {
     background-color: var(--text-color);
 }
 
+.how-friends-work {
+    background-color: white;
+    color: black;
+}
+
 /* I hate default scroll bars, they look ugly and are to skinny, so I made my own custom scroll bars */
 ::-webkit-scrollbar {
     /* This way the scrollbar never becomes too small unlike all those new stupid modern scrollbars that are a single

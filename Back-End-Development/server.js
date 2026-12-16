@@ -446,6 +446,12 @@ const around_the_world = {
       ["America", "Unknown Player", 0, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
       ["America", "Unknown Player", 0, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
     ],
+
+    /* everyone's online information will at some point end up here, see it sort of as your digital footprint
+    that's how we're able to update everyone's friends information/data */
+    data_brokers: [
+
+    ],
 };
 
 const server = http.createServer((req, res) => {
@@ -842,7 +848,8 @@ const server = http.createServer((req, res) => {
 
           } else if (global_parsed_chunk[0] == "get_online") {
               const around_the_world_reduced_bandwidth = {
-                online: around_the_world.online,              
+                online: around_the_world.online,   
+                data_brokers: data_brokers,           
               };
               res.end(JSON.stringify(around_the_world_reduced_bandwidth)); // Convert JS object to JSON string
 

@@ -147,11 +147,17 @@ var friends = {
     bibletar: [
     ],
     scroll_y: 0,
+    // tells me if they are online are offline
     online: [],
     countries: [],
     points: [],
+    // every Bible.io user has a unique code number
+    unique_code: [],
 };
-
+/* Number.MAX_SAFE_INTEGER is a static property in JavaScript that represents the largest integer that can be reliably 
+stored and compared without losing precision. Its value is 9,007,199,254,740,991 (2⁵³ - 1). */
+var my_unique_code = (Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1);
+var data_brokers;
 
 
 var my_cash = 0;
@@ -906,6 +912,9 @@ async function makeA_Patch_Request_figure_out_how_many_people_are_online() {
     // console.log('Data received:', data.bibletar);
     console.log("Date Received: " , data);
     online = data.online;
+    data_brokers = data.data_brokers;
+    // need to everyone's digital footprint
+    save_Data_to_Local_or_Session_Storage();
     /** I have to put this function in here, that way I am actually waiting until I get the online number
      * before I proceed with the measures and calculations, that's what await means, it pauses any other 
      * code inside the function until it receives a response that is what response.ok does, I mean apart
@@ -1467,6 +1476,11 @@ function save_Data_to_Local_or_Session_Storage() {
     } catch (error) {
         console.error("Failed to save this text to localStorage:", error);
     }
+    try {
+        localStorage.setItem('data_brokers', JSON.stringify(data_brokers));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 
@@ -1510,6 +1524,7 @@ function localStorageAndSessionStorageData () {
     const saved_recent_games_played = JSON.parse(localStorage.getItem('store_recent_games_played'));
     const saved_recent_games_won = JSON.parse(localStorage.getItem('store_recent_games_won'));
     const saved_friends = JSON.parse(localStorage.getItem('friends'));
+    const saved_my_unique_code = JSON.parse(localStorage.getItem('my_unique_code'));
     const saved_games_history = JSON.parse(localStorage.getItem('my_history'));
     const developer_tools = JSON.parse(localStorage.getItem('i_am_a_developer'));
 
@@ -1576,6 +1591,13 @@ function localStorageAndSessionStorageData () {
 
     if (saved_friends) {
         friends = saved_friends;
+        if (friends.scroll_y !== undefined) { friends.scroll_y = 0; }
+    } else {
+        // do nothing, has already been created and set to default
+    }
+
+    if (saved_my_unique_code) {
+        my_unique_code = saved_my_unique_code;
     } else {
         // do nothing, has already been created and set to default
     }
@@ -9830,6 +9852,9 @@ async function makeA_Patch_Request_updating_online_frequently() {
     const data = await response.json();
     console.log("Date Received: " , data);
     online = data.online;
+    data_brokers = data.data_brokers;
+    // need to save everyone's digital footprint
+    save_Data_to_Local_or_Session_Storage();
   } catch (error) {
     console.error('Error making GET request:', error);
   }
@@ -9840,6 +9865,13 @@ var fps = 0;
 var different_second2 = 0;
 var stop_watch = 0;
 function calculate_screen_fps () {
+    if (data_has_been_retrieved_from_local_and_session_storage == false) {
+        /* this function can only start running once all data has been loaded from local storage into our variables
+        because since as a result of this function, every 60 seconds data is saved locally, if the data has
+        not yet loaded into our variables, then we will be saving inaccurate data locally, causing the data
+        to become corrupted */
+        return;
+    }
     const date = new Date();
     const seconds = date.getSeconds();
 

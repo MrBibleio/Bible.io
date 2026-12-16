@@ -75,13 +75,19 @@ var friends = {
     bibletar: [
     ],
     scroll_y: 0,
+    // tells me if they are online are offline
     online: [],
     countries: [],
     points: [],
+    // every Bible.io user has a unique code number
+    unique_code: [],
 
 }
 const default_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const default_country = "America";
+/* Number.MAX_SAFE_INTEGER is a static property in JavaScript that represents the largest integer that can be reliably 
+stored and compared without losing precision. Its value is 9,007,199,254,740,991 (2⁵³ - 1). */
+var my_unique_code = (Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1);
 
 
 const username_input = document.getElementById('username-input');
@@ -136,6 +142,7 @@ form3.addEventListener('submit', (e) => {
         friends.name.push(add_this_form);
         friends.points.push(0);
         friends.online.push("Offline");
+        friends.unique_code.push(-1);
     } else {
         // deleting friend
         for (let i = 0; i < friends.name.length; i++) {
@@ -145,6 +152,7 @@ form3.addEventListener('submit', (e) => {
                 friends.name.splice(i, 1);
                 friends.points.splice(i, 1);
                 friends.online.splice(i, 1);
+                friends.unique_code.splice(i, 1);
                 return;
             }
         }
@@ -560,6 +568,11 @@ function save_Data_to_Local_or_Session_Storage () {
     } catch (error) {
         console.error("Failed to save this text to localStorage:", error);
     }
+    try {
+        localStorage.setItem('my_unique_code', JSON.stringify(my_unique_code));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 
@@ -599,6 +612,7 @@ function localStorageAndSessionStorageData () {
     const saved_recent_games_won = JSON.parse(localStorage.getItem('store_recent_games_won'));
     const saved_games_history = JSON.parse(localStorage.getItem('my_history'));
     const saved_friends = JSON.parse(localStorage.getItem('friends'));
+    const saved_my_unique_code = JSON.parse(localStorage.getItem('my_unique_code'));
     const developer_tools = JSON.parse(localStorage.getItem('i_am_a_developer'));
     
     if (developer_tools) {
@@ -666,6 +680,11 @@ function localStorageAndSessionStorageData () {
         // do nothing, has already been created and set to default
     }
 
+    if (saved_my_unique_code) {
+        my_unique_code = saved_my_unique_code;
+    } else {
+        // do nothing, has already been created and set to default
+    }
 
     /* this stuff should happen at the end, nothing should go below this inside this function 
     WARNING!!!! putting anything under this could reset people's data that they've worked
