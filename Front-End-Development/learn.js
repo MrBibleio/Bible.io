@@ -317,7 +317,7 @@ const url = server_source;
 you can have as many elements as you want that are necessary, but remember if you are not changing the amount
 of people online or requesting to clean up the room, player's room must come first, then player's spot, 
 and then all other additional information, */
-const req_data = ["hall_of_fame", my_country, my_name, my_points, my_bibletar_svg];
+const req_data = ["hall_of_fame", my_country, my_name, my_points, my_bibletar_svg, my_unique_code];
 
 try {
     const response = await fetch(url, {
