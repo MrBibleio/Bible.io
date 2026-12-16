@@ -1838,7 +1838,6 @@ function friendsBoard() {
     }
     
     var board_x_size = 260;
-
     // board back black overlay
     ctx.fillStyle = 'rgb(0, 0, 0)';
     ctx.fillRect(0, 0, board_x_size + 1, canvas.height);
@@ -1862,7 +1861,7 @@ function friendsBoard() {
         ctx.fillRect(10, (i*friends_y_spacing) + 95 + friends.scroll_y, 100, 90);
         
         var online_y_baseline = -20;
-        if (friends.online[i] == "Online" || friends.online[i] == "online") {
+        if (friends.online[friends_places_organized[i]] == "Online" || friends.online[friends_places_organized[i]] == "online") {
             ctx.fillStyle = 'rgb(78, 244, 97)'
         } else {
             ctx.fillStyle = 'rgb(244, 68, 68)'
@@ -1872,12 +1871,12 @@ function friendsBoard() {
         // online or offline text display
         ctx.font = "18px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText(friends.online[i], 140 + friends_info_x_alignment, (i*friends_y_spacing) + 145 + friends.scroll_y + online_y_baseline - 10);
+        ctx.fillText(friends.online[friends_places_organized[i]], 140 + friends_info_x_alignment, (i*friends_y_spacing) + 145 + friends.scroll_y + online_y_baseline - 10);
 
         // points text display
         ctx.font = "18px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText("Points: " + friends.points[i], 120 + friends_info_x_alignment, (i * friends_y_spacing) + 163 + friends.scroll_y + online_y_baseline);
+        ctx.fillText("Points: " + friends.points[friends_places_organized[i]], 120 + friends_info_x_alignment, (i * friends_y_spacing) + 163 + friends.scroll_y + online_y_baseline);
 
         // friends countries display
         function loadCountryData() {
@@ -1889,7 +1888,7 @@ function friendsBoard() {
         if(img_countries_sources_friends[i] == null) {
             img_countries_sources_friends[i] = loadCountryData();
         }
-        ctx.drawImage(img_countries_sources_friends[i], 120 + friends_info_x_alignment, (i*friends_y_spacing) + 155 + friends.scroll_y, 60, 30);
+        ctx.drawImage(img_countries_sources_friends[friends_places_organized[i]], 120 + friends_info_x_alignment, (i*friends_y_spacing) + 155 + friends.scroll_y, 60, 30);
         // ctx.drawImage(img_countries, 130, 100, 100, 50);
         
         draw_players_bibletars(friends_places_organized[i], i);
@@ -1910,7 +1909,7 @@ function friendsBoard() {
         // name of friends
         ctx.font = "18px Arial";
         ctx.fillStyle = 'rgb(247, 245, 245)';
-        ctx.fillText(friends.name[i], 20, (i*friends_y_spacing) + 90 + friends.scroll_y + move_names_up);
+        ctx.fillText(friends.name[friends_places_organized[i]], 20, (i*friends_y_spacing) + 90 + friends.scroll_y + move_names_up);
     
         // black shadow remove
         ctx.shadowColor = "white";
