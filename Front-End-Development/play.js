@@ -9889,7 +9889,11 @@ function calculate_screen_fps () {
     const seconds = date.getSeconds();
 
     if (seconds !== different_second2) {
-        // only needs to be done on home_page = 1
+        /* before it was only being done on home_page = 1 but now we're doing it on all pages because
+        the patch request that's happening here in this if statement doesn't just update online count, but
+        also updates your friends digital profile based off of Bible.io data broker networking, and to 
+        ensure that people's friends board is as accurate as possible, we're going to be updating it
+        on all pages */
         if (fps > 10 && home_page == 1 && seconds == 0 && stop_watch > 0) {
             /* if the fps is less than 10, it either means the user has switched a tab therefore I don't
             want to update the online count, that's would just be a waste of server energy, or the device is
@@ -9909,6 +9913,8 @@ function calculate_screen_fps () {
 
 }
 function update_friends_data_using_data_broker_data () {
+    // ensures that countries and bibletar display is always accurate everytime information is updated
+    delete_countries_and_bibletars();
     // should happen before data is saved locally or sessionally
     if (data_brokers == undefined) {
         // nothing here, we're probably offline or nobody's data is being tracked yet
@@ -9916,7 +9922,7 @@ function update_friends_data_using_data_broker_data () {
     }
     for (let i = 0; i < friends.name.length; i++) {
         var tracking_them_based_off_of_their_unique_code = false;
-        if (friends.unique_code < 0) {
+        if (friends.unique_code[i] < 0) {
             // we don't know their unique code yet - Track them based off of their name
             tracking_them_based_off_of_their_unique_code = false;
         } else {
@@ -9946,7 +9952,7 @@ function update_friends_data_using_data_broker_data () {
                     friends.points[i] = their_digital_footprint[2]
                     friends.bibletar[i] = their_digital_footprint[3];
                     // updates their unique code
-                    friends.unique_code = their_digital_footprint[4];
+                    friends.unique_code[i] = their_digital_footprint[4];
                     break;
                 }
             }
