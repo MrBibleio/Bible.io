@@ -1387,7 +1387,7 @@ function startGame() {
 
 function wipeOutEntireScreen() {
     ctx.clearRect(0,0, canvas.width, canvas.height);
-    if (home_page != 1) {
+    if (home_page !== 1) {
         // When I keep erasing and rewriting it, I can't copy and paste the text
         big_text.innerText = '';
     }
@@ -4064,7 +4064,7 @@ async function makePost_or_Patch_Request_in_game_data_edits() {
     // set counter to 1 so it's not changing my score
     var counter = 1;
     for (let i = 0; i < 4; i++) {
-        if (i != my_spot) {
+        if (i !== my_spot) {
             /* copy everyone's points and amount of questions wrong except my score and my # questions wrong 
             into our game object           
             */
@@ -4128,7 +4128,7 @@ async function makeA_Patch_Request_to_see_waiting_room_data_frequently() {
         get over written */
         /* This pulls in everyone's data from the server and writes it into our room */
         for (let i = 0; i < 4; i++) {
-            if (i != my_spot) {
+            if (i !== my_spot) {
                 // fill in everyone's data into our game object
                 my_game.questions_wrong[counter] = data.questions_wrong[i];
                 my_game.everyones_points[counter] = data.points[i];
@@ -4201,7 +4201,7 @@ function start_timer() {
     const minutes = date.getMinutes();
     const seconds = date.getSeconds();
     // console.log(seconds);
-    if (seconds != different_second) {
+    if (seconds !== different_second) {
         //  all this stuff is called every 1 second
         different_second = seconds;
         timer += 1;
@@ -9804,6 +9804,65 @@ function let_it_snow () {
     }
 }
 
+async function makeA_Patch_Request_updating_online_frequently() {
+  /** used to update the online count apart from the initial one that happens when the page section
+   * is loaded
+     */
+  const url = server_source;
+
+    /* don't write "online" or else the server will attempt to add to the online based off of our code
+    write, "get_online" instead */
+    const req_data = ["get_online"];
+
+  try {
+    const response = await fetch(url, {
+      method: 'PATCH', // Specify the HTTP method
+      headers: {
+          'Content-Type': 'application/json' // Inform the server about the data format
+      },
+      body: JSON.stringify(req_data) // Convert the JavaScript object into a JSON string
+    });
+    
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log("Date Received: " , data);
+    online = data.online;
+  } catch (error) {
+    console.error('Error making GET request:', error);
+  }
+
+}
+
+var fps = 0;
+var different_second2 = 0;
+var stop_watch = 0;
+function calculate_screen_fps () {
+    const date = new Date();
+    const seconds = date.getSeconds();
+
+    if (seconds !== different_second2) {
+        // only needs to be done on home_page = 1
+        if (fps > 10 && home_page == 1 && seconds == 0 && stop_watch > 0) {
+            /* if the fps is less than 10, it either means the user has switched a tab, the device is
+             struggling to connect, or they have an old device that's just really slow,
+             updates online every 60 seconds apart from the initial loading of the screen */
+            makeA_Patch_Request_updating_online_frequently();
+            console.log("Updated Online Count");
+        }
+        different_second2 = seconds;
+        fps = 0;
+    }
+
+    fps += 1;
+    stop_watch += 1;
+
+}
+
+
 
 function drawGame(time_alloted_for_each_game) {
     
@@ -9858,6 +9917,7 @@ function drawGame(time_alloted_for_each_game) {
 
     show_or_hide_html_elements(60);
     start_timer();
+    calculate_screen_fps();
     
 }
 
