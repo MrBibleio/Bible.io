@@ -70,6 +70,19 @@ window.addEventListener("load", () => {
     })
 });
 
+var friends = {
+    name: [],
+    bibletar: [
+    ],
+    scroll_y: 0,
+    online: [],
+    countries: [],
+    points: [],
+
+}
+const default_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+const default_country = "America";
+
 
 const username_input = document.getElementById('username-input');
 const error_message = document.getElementById('error-message');
@@ -103,6 +116,12 @@ form3.addEventListener('submit', (e) => {
     e.preventDefault();
     var add_this_form = document.getElementById('add-friends').value
     var delete_this_form = document.getElementById('delete-friends').value;
+
+    if (friends.name.length >= 100) {
+        // I will not store more than 100 friends
+        return;
+    }
+
     if (add_this_form !== undefined) {
         add_this_form = add_this_form.trim();
     }
@@ -110,11 +129,28 @@ form3.addEventListener('submit', (e) => {
         delete_this_form = delete_this_form.trim();
     }
 
-    if (add_this_form.value == undefined) {
+    if (add_this_form.toString().length > 0) {
         // adding friend
+        friends.bibletar.push(default_bibletar);
+        friends.countries.push(default_country);
+        friends.name.push(add_this_form);
+        friends.points.push(0);
+        friends.online.push("Offline");
     } else {
-        // deletinig friend
+        // deleting friend
+        for (let i = 0; i < friends.name.length; i++) {
+            if (friends.name[i] == delete_this_form) {
+                friends.bibletar.splice(i, 1);
+                friends.countries.splice(i, 1);
+                friends.name.splice(i, 1);
+                friends.points.splice(i, 1);
+                friends.online.splice(i, 1);
+                return;
+            }
+        }
     }
+
+    save_Data_to_Local_or_Session_Storage();
 
     form3.reset();
     window.location.reload();
@@ -519,6 +555,11 @@ function save_Data_to_Local_or_Session_Storage () {
     } catch (error) {
         console.error("Failed to save this text to localStorage:", error);
     }
+    try {
+        localStorage.setItem('friends', JSON.stringify(friends));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 
@@ -557,6 +598,7 @@ function localStorageAndSessionStorageData () {
     const saved_recent_games_played = JSON.parse(localStorage.getItem('store_recent_games_played'));
     const saved_recent_games_won = JSON.parse(localStorage.getItem('store_recent_games_won'));
     const saved_games_history = JSON.parse(localStorage.getItem('my_history'));
+    const saved_friends = JSON.parse(localStorage.getItem('friends'));
     const developer_tools = JSON.parse(localStorage.getItem('i_am_a_developer'));
     
     if (developer_tools) {
@@ -614,6 +656,12 @@ function localStorageAndSessionStorageData () {
 
     if (saved_recent_games_won) {
         store_recent_games_won = saved_recent_games_won;
+    } else {
+        // do nothing, has already been created and set to default
+    }
+
+    if (saved_friends) {
+        friends = saved_friends;
     } else {
         // do nothing, has already been created and set to default
     }

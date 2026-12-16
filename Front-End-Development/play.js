@@ -138,32 +138,20 @@ let my_history = {
  */
 var home_page = 1;
 
-const friends = {
+var friends = {
     /** It is kind of cool to think that most game data can be managed just from the object, just waiting
      * till the day that I get my own servers and we can start pulling that information into here. A real
      * connected, online, massive, multiplayer, Christian video game!!!
      */
-    name: ["No Name", "No Name", "No Name", "No Name", "No Name", "No Name", "No Name", "No Name", "No Name", "No Name", "No Name"],
+    name: [],
     bibletar: [
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     ],
     scroll_y: 0,
-    online: ["Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline", "Offline"],
-    countries: ["America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America", "America"],
-    points: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    online: [],
+    countries: [],
+    points: [],
 };
+
 
 
 var my_cash = 0;
@@ -1474,7 +1462,11 @@ function save_Data_to_Local_or_Session_Storage() {
     } catch (error) {
         console.error("Failed to save this text to sessionStorage:", error);
     }
-    
+    try {
+        localStorage.setItem('friends', JSON.stringify(friends));
+    } catch (error) {
+        console.error("Failed to save this text to localStorage:", error);
+    }
 
 }
 
@@ -1517,6 +1509,7 @@ function localStorageAndSessionStorageData () {
     const saved_games_played = JSON.parse(localStorage.getItem("games_played"));
     const saved_recent_games_played = JSON.parse(localStorage.getItem('store_recent_games_played'));
     const saved_recent_games_won = JSON.parse(localStorage.getItem('store_recent_games_won'));
+    const saved_friends = JSON.parse(localStorage.getItem('friends'));
     const saved_games_history = JSON.parse(localStorage.getItem('my_history'));
     const developer_tools = JSON.parse(localStorage.getItem('i_am_a_developer'));
 
@@ -1581,6 +1574,11 @@ function localStorageAndSessionStorageData () {
         // do nothing, has already been created and set to default
     }
 
+    if (saved_friends) {
+        friends = saved_friends;
+    } else {
+        // do nothing, has already been created and set to default
+    }
 
     /* this stuff should happen at the end, nothing should go below this inside this function 
     WARNING!!!! putting anything under this could reset people's data that they've worked
@@ -1792,11 +1790,12 @@ function loadingBox() {
 function friendsBoard() {
 
     if (i_am_a_developer == true) {
+        // running tests sometimes to see if my bibletar is being displayed correctly in mini version
         /** set first friend's bibletar to my bibletar, that way I don't have
          * to enter the game before I see if the sizing, x, and y coorindates for everything is correct
          */
         for (let i = 0; i < my_bibletar_svg.length; i++) {
-            friends.bibletar[0][i] = my_bibletar_svg[i];
+            // friends.bibletar[0][i] = my_bibletar_svg[i];
         }
     }
     
