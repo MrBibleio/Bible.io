@@ -1897,12 +1897,12 @@ function friendsBoard() {
         // friends countries display
         function loadCountryData() {
             img_countries = new Image();
-            var friends_country_svg = "./images/country_" + friends.countries[i] + ".svg";
+            var friends_country_svg = "./images/country_" + friends.countries[friends_places_organized[i]] + ".svg";
             img_countries.src = friends_country_svg;
            return img_countries;
         }
-        if(img_countries_sources_friends[i] == null) {
-            img_countries_sources_friends[i] = loadCountryData();
+        if(img_countries_sources_friends[friends_places_organized[i]] == null) {
+            img_countries_sources_friends[friends_places_organized[i]] = loadCountryData();
         }
         // black shadow add
         ctx.shadowColor = 'rgba(8, 8, 8, 0.6)';
@@ -6535,8 +6535,14 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
    }
 
    if (home_page == 1) {
+    /** Because it is already being organized in friendsBoard(), I will use unchanged loop, instead
+     * of drawing it based off of the organized loop, unchanged loop is consecutive numbers
+     */
+    shift_bibletar_y_over = -5 + (unchanged_loop * 130) + friends.scroll_y;
     shift_bibletar_x_over = -970;
-    shift_bibletar_y_over = -5 + (index_loop * 130) + friends.scroll_y;
+    /* old code before we started organizing friends places based off of their points 
+     shift_bibletar_y_over = -5 + (index_loop * 130) + friends.scroll_y;
+    */
    } 
    
     resizeImageByPixels_and_draw(img_background_sources[index_loop], 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
@@ -6860,12 +6866,12 @@ function show_results() {
 
        function loadCountryData() {
             img_countries = new Image();
-           var players_country_svg = "./images/country_" + my_game.countries[i] + ".svg";
+           var players_country_svg = "./images/country_" + my_game.countries[players_places_organized[i]] + ".svg";
            img_countries.src = players_country_svg;
            return img_countries;
         }
-        if(img_countries_sources_game[i] == null) {
-            img_countries_sources_game[i] = loadCountryData();
+        if(img_countries_sources_game[players_places_organized[i]] == null) {
+            img_countries_sources_game[players_places_organized[i]] = loadCountryData();
         }
 
         // black shadow add
