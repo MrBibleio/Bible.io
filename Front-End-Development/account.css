@@ -351,6 +351,76 @@ form div.incorrect input {
     text-shadow: black 0px 0px 2px;
 }
 
+#friends-side-to-side {
+    display: flex;
+}
+
+#form3 input {
+    background-color: white;
+    border-radius: 0;
+    border: none;
+    width: 270px;
+}
+
+#form3 label {
+    background-color: rgba(111, 187, 225, 0.8);
+}
+
+#form3 label:hover {
+    background-color: rgba(254, 254, 254, 0.9);
+}
+
+#form3 input:focus {
+    border: 2px solid black;
+    border-left:none;
+}
+
+#form3 div:has(input:focus) > label {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+#add-this button {
+    margin-top: 10px;
+    border: none;
+    border-radius: 1000px;
+    padding: 0.85em 4em;
+    background-color: rgba(139, 145, 215, 0.9);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+#add-this button:hover {
+    background-color: var(--icon-color);
+}
+
+#add-this button:focus {
+    outline:none;
+    background-color: var(--text-color);
+}
+
+#delete-this button {
+    margin-top: 10px;
+    border: none;
+    border-radius: 1000px;
+    padding: 0.85em 4em;
+    background-color: rgba(215, 139, 139, 0.9);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+#delete-this button:hover {
+    background-color: var(--icon-color);
+}
+
+#delete-this button:focus {
+    outline:none;
+    background-color: var(--text-color);
+}
+
 /* I hate default scroll bars, they look ugly and are to skinny, so I made my own custom scroll bars */
 ::-webkit-scrollbar {
     /* This way the scrollbar never becomes too small unlike all those new stupid modern scrollbars that are a single

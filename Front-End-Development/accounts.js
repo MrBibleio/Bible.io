@@ -74,6 +74,7 @@ window.addEventListener("load", () => {
 const username_input = document.getElementById('username-input');
 const error_message = document.getElementById('error-message');
 const form = document.getElementById('form');
+const form3 = document.getElementById('form3');
 
 form.addEventListener('submit', (e) => {
     /** Prevents form from submitting by default, because the latter part for the function for 
@@ -96,6 +97,27 @@ form.addEventListener('submit', (e) => {
         
     }
     
+});
+
+form3.addEventListener('submit', (e) => {
+    e.preventDefault();
+    var add_this_form = document.getElementById('add-friends').value
+    var delete_this_form = document.getElementById('delete-friends').value;
+    if (add_this_form !== undefined) {
+        add_this_form = add_this_form.trim();
+    }
+    if (delete_this_form !== undefined) {
+        delete_this_form = delete_this_form.trim();
+    }
+
+    if (add_this_form.value == undefined) {
+        // adding friend
+    } else {
+        // deletinig friend
+    }
+
+    form3.reset();
+    window.location.reload();
 })
 
 var innappropriate_names = ["sex", "fuck", "bitch", "islam", "muslim", "LGBTQ", "Motherfucker", "satan", "Asshole", "Arsehole", "penis", "dick", "shit", "prick", "crap", "intercourse", "kill", "breasts", "allah", "piss", "cunt", "cocksucker", "tits", "motherfucker", "Bastard", "crap", "heck", "bastard", "die", "death"];

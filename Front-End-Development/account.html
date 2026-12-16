@@ -60,7 +60,7 @@
 
              </form>
 
-             <form id="form_2">
+             <form id="form2">
                 <div>
                     <p>
                         Chooose Your Country:
@@ -120,10 +120,30 @@
          </div>
 
          <div class="friends">
-             <h1>Friends:</h1>
-             <p>No friends yet</p>
-            <h1>Friend Requests</h1>
-            <p>No Requests yet</p>
+             <h1>Search for Friends:</h1>
+             <!-- <p>No friends yet</p> -->
+            <!-- <h1>Friend Requests</h1> -->
+            <!-- <p>No Requests yet</p> -->
+            <form id="form3">
+                <div id="friends-side-to-side">
+                    <label for="add-friends">
+                            <img src="./images/search_button.svg" alt="search icon" width="30" height="30">
+                    </label>
+                    <input type="text" name="add-friends" id="add-friends" placeholder="type the name of your friend" autofocus>
+                </div>
+                <div id="add-this">
+                    <button>Add Friend</button>
+                </div>
+                <div id="friends-side-to-side">
+                    <label for="delete-friends">
+                            <img src="./images/search_button.svg" alt="search icon" width="30" height="30">
+                    </label>
+                    <input type="text" name="delete-friends" id="delete-friends" placeholder="type the name of your friend" autofocus>
+                </div>
+                <div id="delete-this">
+                    <button>Delete Friend</button>
+                </div>
+            </form>
          </div>
 
 
