@@ -1832,9 +1832,9 @@ function friendsBoard() {
         /** set first friend's bibletar to my bibletar, that way I don't have
          * to enter the game before I see if the sizing, x, and y coorindates for everything is correct
          */
-        for (let i = 0; i < my_bibletar_svg.length; i++) {
+        // for (let i = 0; i < my_bibletar_svg.length; i++) {
             // friends.bibletar[0][i] = my_bibletar_svg[i];
-        }
+        // }
     }
     
     var board_x_size = 260;
@@ -1866,7 +1866,7 @@ function friendsBoard() {
         } else {
             ctx.fillStyle = 'rgb(244, 68, 68)'
         }
-        ctx.fillRect(120 + friends_info_x_alignment, (i*friends_y_spacing) + 115 + friends.scroll_y + online_y_baseline, 100, 25);
+        ctx.fillRect(120 + friends_info_x_alignment, (i*friends_y_spacing) + 116 + friends.scroll_y + online_y_baseline, 100, 25);
         
         // online or offline text display
         ctx.font = "18px Arial";
@@ -1888,8 +1888,22 @@ function friendsBoard() {
         if(img_countries_sources_friends[i] == null) {
             img_countries_sources_friends[i] = loadCountryData();
         }
-        ctx.drawImage(img_countries_sources_friends[friends_places_organized[i]], 120 + friends_info_x_alignment, (i*friends_y_spacing) + 155 + friends.scroll_y, 60, 30);
-        // ctx.drawImage(img_countries, 130, 100, 100, 50);
+        // black shadow add
+        ctx.shadowColor = 'rgba(8, 8, 8, 0.6)';
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+
+        var bolden_text = 2;
+        for (let j = 0; j < bolden_text; j++) {
+            ctx.drawImage(img_countries_sources_friends[friends_places_organized[i]], 120 + friends_info_x_alignment, (i*friends_y_spacing) + 155 + friends.scroll_y, 60, 30);
+        }
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
         
         draw_players_bibletars(friends_places_organized[i], i);
         
