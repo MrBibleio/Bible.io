@@ -1868,10 +1868,26 @@ function friendsBoard() {
         }
         ctx.fillRect(120 + friends_info_x_alignment, (i*friends_y_spacing) + 116 + friends.scroll_y + online_y_baseline, 100, 25);
         
+        // black shadow add
+        ctx.shadowColor = 'rgba(8, 8, 8, 1)';
+        ctx.shadowBlur = 1;
+        ctx.shadowOffsetX = 0.5;
+        ctx.shadowOffsetY = 0.5;
+
         // online or offline text display
         ctx.font = "18px Arial";
-        ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText(friends.online[friends_places_organized[i]], 140 + friends_info_x_alignment, (i*friends_y_spacing) + 145 + friends.scroll_y + online_y_baseline - 10);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        var bolden_text = 2;
+        for (let j = 0; j < bolden_text; j++) {
+            ctx.fillText(friends.online[friends_places_organized[i]], 140 + friends_info_x_alignment, (i*friends_y_spacing) + 145 + friends.scroll_y + online_y_baseline - 10);
+        }
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+
 
         // points text display
         ctx.font = "18px Arial";
@@ -3197,7 +3213,25 @@ function otherTextDisplay() {
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(6, 6, 6)';
     ctx.fillText("Go Global", 400, baseline_y);
-    ctx.fillText("Verse Friends", 915, baseline_y);
+    ctx.fillText("Verse Friends", 910, baseline_y);
+
+    // black shadow add
+    ctx.shadowColor = 'rgb(255, 255, 255)';
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetX = 0.5;
+    ctx.shadowOffsetY = 0.5;
+
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.fillStyle = 'rgb(255, 0, 0)';
+        ctx.fillText("Under Construction", 885, baseline_y + 230);
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
 }
 
 function showBuildingFaithInSocietyInformation () {
