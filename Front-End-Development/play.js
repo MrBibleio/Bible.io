@@ -1600,7 +1600,10 @@ function localStorageAndSessionStorageData () {
 
     if (saved_friends) {
         friends = saved_friends;
+        // set scroll initially to a default of 0
         if (friends.scroll_y !== undefined) { friends.scroll_y = 0; }
+        // set friends online status to offline until proven other wise with data brokers
+        if (friends.online !== undefined) { for (let i = 0; i < friends.online.length; i++) { friends.online[i] = "Offline"; }}
     } else {
         // do nothing, has already been created and set to default
     }
@@ -9925,6 +9928,7 @@ function update_friends_data_using_data_broker_data () {
             const their_digital_footprint = data_brokers[j];
             if (tracking_them_based_off_of_their_unique_code == true) {
                 if (friends.unique_code[i] == their_digital_footprint[4]) {
+                    friends.online[i] = "Online";
                     friends.countries[i] = their_digital_footprint[0];
                     // updates their name if it has changed
                     friends.name[i] = their_digital_footprint[1];
@@ -9936,6 +9940,7 @@ function update_friends_data_using_data_broker_data () {
                 }
             }  else {
                 if (friends.name[i] == their_digital_footprint[1]) {
+                    friends.online[i] = "Online";
                     friends.countries[i] = their_digital_footprint[0];
                     // don't update their name
                     friends.points[i] = their_digital_footprint[2]
