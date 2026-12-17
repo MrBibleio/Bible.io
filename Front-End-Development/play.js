@@ -1984,7 +1984,7 @@ function friendsBoard() {
         }
     }
     // if friends scroll down is too low, it brings it back up
-    var leniency_y_size = 300;
+    var leniency_y_size = canvas.height - 100;
     for(let i = 0; i < 100; i++) {
         if (friends.scroll_y - leniency_y_size < (-1 * (friends.name.length * friends_y_spacing))) {
             friends.scroll_y += 1;
@@ -2004,17 +2004,24 @@ function friendsBoard() {
         I know it looks like it doesn't work, but it does, it's just because you don't have a lot of friends, that's why 
         */
         var scroll_bar_extra_height = 0;
+        const min_scroll_bar_height = 40;
         const scroll_bar_round_ends = [10, 10, 10, 10];
         const lower_movement_multiplier = ((canvas.height)/(friends.name.length * friends_y_spacing));
         const reduce_movement = friends.scroll_y * lower_movement_multiplier;
-        scroll_bar_extra_height = canvas.height/friends.name.length;
+        // scroll bar height should be (viewport height/total content height) * track height
+        // scroll_bar_extra_height = (canvas.height/friends.name.length);
+        if (friends.name.length <= 0) {
+            scroll_bar_extra_height = (canvas.height * ((canvas.height)/(0.1 * friends_y_spacing)));
+        } else {
+            scroll_bar_extra_height = (canvas.height * ((canvas.height)/(friends.name.length * friends_y_spacing)));
+        }
         if (scroll_bar_light_up == true) {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
         } else {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
         }
         ctx.beginPath();
-        ctx.roundRect(240, (reduce_movement - 80) * -1, 20, 40 + scroll_bar_extra_height, scroll_bar_round_ends);
+        ctx.roundRect(240, (reduce_movement - 80) * -1, 20, min_scroll_bar_height + scroll_bar_extra_height, scroll_bar_round_ends);
         ctx.fill();
         if (scroll_bar_light_up == true) {
             ctx.fillStyle = 'rgba(158, 158, 158, 0.7)';
@@ -2022,7 +2029,7 @@ function friendsBoard() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
         }
         ctx.beginPath();
-        ctx.roundRect(243, (reduce_movement - 83) * -1, 14, 34 + scroll_bar_extra_height, scroll_bar_round_ends);
+        ctx.roundRect(243, (reduce_movement - 83) * -1, 14, (min_scroll_bar_height - 6) + scroll_bar_extra_height, scroll_bar_round_ends);
         ctx.fill();
     }
 
