@@ -1824,7 +1824,9 @@ function loadingBox() {
 
 }
 
-
+var scroll_bar_light_up = false;
+var light_up_top_arrow = false;
+var light_up_bottom_arrow = false;
 function friendsBoard() {
 
     if (i_am_a_developer == true) {
@@ -1850,11 +1852,17 @@ function friendsBoard() {
     // ctx.fillStyle = 'rgb(250, 251, 252)';
     ctx.fillRect(0, 60, board_x_size, canvas.height);
 
+    
     var friends_y_spacing = 130;
-    var friends_info_x_alignment = 20;
+    var friends_info_x_alignment = 18;
+    
+    /* scroll bars using the variable friends_y_spacing so it must be below the variable declaration 
+    also I am drawing the scroll bars before I draw the friends information because even though I doubt
+    this will ever happen, if someone gets like 10,000 points in a day, their points will be draw on
+    top of the scroll bar instead of being hidden by it */
+    actual_scroll_bars_and_back_layer();
     
     for (let i = 0; i < friends.name.length; i++) {
-        // console.log(i);
         
         // friends' bibletar background border box display
         ctx.fillStyle = 'rgb(100, 102, 103)';
@@ -1889,10 +1897,26 @@ function friendsBoard() {
         ctx.shadowOffsetY = 0;
 
 
+        // black shadow add
+        ctx.shadowColor = 'rgb(255, 255, 255)';
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetX = 0.5;
+        ctx.shadowOffsetY = 0.5;
+
         // points text display
-        ctx.font = "18px Arial";
+        ctx.font = "17px Arial";
         ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText("Points: " + friends.points[friends_places_organized[i]], 120 + friends_info_x_alignment, (i * friends_y_spacing) + 163 + friends.scroll_y + online_y_baseline);
+        var bolden_text = 6;
+        for (let j = 0; j < bolden_text; j++) {
+            ctx.fillText("Points: " + friends.points[friends_places_organized[i]], 120 + friends_info_x_alignment, (i * friends_y_spacing) + 163 + friends.scroll_y + online_y_baseline);
+        }
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+
 
         // friends countries display
         function loadCountryData() {
@@ -1914,6 +1938,7 @@ function friendsBoard() {
         for (let j = 0; j < bolden_text; j++) {
             ctx.drawImage(img_countries_sources_friends[friends_places_organized[i]], 120 + friends_info_x_alignment, (i*friends_y_spacing) + 155 + friends.scroll_y, 60, 30);
         }
+        
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -1968,17 +1993,35 @@ function friendsBoard() {
         }
     }
 
-    // friends scroll bar back layer
-    ctx.fillStyle = 'rgba(143, 143, 143, 0.2)';
-    ctx.fillRect(240, 0, 20, canvas.height);
 
-    // friends scroll bar
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-    /* ensures that no matter how many friends you have, the friends scroll bar display never goes below or above the screen 
-    I know it looks like it doesn't work, but it does, it's just because you don't have a lot of friends, that's why 
-    */
-    const reduce_movement = friends.scroll_y * ((canvas.height)/(friends.name.length * friends_y_spacing));
-    ctx.fillRect(240, (reduce_movement - 80) * -1, 20, 40);
+    function actual_scroll_bars_and_back_layer () {
+        // friends scroll bar back layer
+        ctx.fillStyle = 'rgba(116, 116, 116, 0.5)';
+        ctx.fillRect(240, 0, 20, canvas.height);
+    
+        // friends scroll bar
+        /* ensures that no matter how many friends you have, the friends scroll bar display never goes below or above the screen 
+        I know it looks like it doesn't work, but it does, it's just because you don't have a lot of friends, that's why 
+        */
+       const scroll_bar_round_ends = [10, 10, 10, 10];
+        const reduce_movement = friends.scroll_y * ((canvas.height)/(friends.name.length * friends_y_spacing));
+        if (scroll_bar_light_up == true) {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        } else {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        }
+        ctx.beginPath();
+        ctx.roundRect(240, (reduce_movement - 80) * -1, 20, 40, scroll_bar_round_ends);
+        ctx.fill();
+        if (scroll_bar_light_up == true) {
+            ctx.fillStyle = 'rgba(158, 158, 158, 0.7)';
+        } else {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        }
+        ctx.beginPath();
+        ctx.roundRect(243, (reduce_movement - 83) * -1, 14, 34, scroll_bar_round_ends);
+        ctx.fill();
+    }
 
 
     // scroll bar arrows
@@ -1997,10 +2040,20 @@ function friendsBoard() {
 
         var bolden_text = 5;
         for (let i = 0; i < bolden_text; i++) {
+            const toggled_scroll_bar_color = 'rgba(255, 255, 0, 0.9)';
+            const not_toggled_scroll_bar_color = 'rgba(255, 255, 255, 0.9)';
             // arrows back rectangle
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            if (light_up_top_arrow == true) {
+                ctx.fillStyle = toggled_scroll_bar_color;
+            } else {
+                ctx.fillStyle = not_toggled_scroll_bar_color;
+            }
             ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow1_y_pos - (arrow_height/4), arrow_width * 3, arrow_height * 1.5);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            if (light_up_bottom_arrow == true) {
+                ctx.fillStyle = 'rgba(255, 225, 0, 0.9)';
+            } else {
+                ctx.fillStyle = not_toggled_scroll_bar_color;
+            }
             ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow2_y_pos - (arrow_height/4)*5, arrow_width * 3, arrow_height * 1.5);
 
         }
@@ -2047,15 +2100,22 @@ function friendsBoard() {
 
     if (mouseX < 256) {
         draw_scroll_bars_arrows();
+        scroll_bar_light_up = true;
+        light_up_bottom_arrow = false;
+        light_up_top_arrow = false;
         if (mouseY < 133) {
             // go up
             friends.scroll_y += 6;
+            light_up_top_arrow = true;
         } else {
             if (mouseY > 607) {
                 // go down
                 friends.scroll_y -= 6;
+                light_up_bottom_arrow = true;
             }
         }
+    } else {
+        scroll_bar_light_up = false;
     }
     
 
@@ -3098,6 +3158,7 @@ function myScoresDisplay () {
     ctx.shadowOffsetY = 0;
 
     const server_message_y_pos = 105;
+    const server_message_x_pos = 490;
 
     ctx.fillStyle = 'rgb(0, 0, 0)';
     ctx.fillText("Bible.io Server Status: ", 280, server_message_y_pos);
@@ -3105,17 +3166,22 @@ function myScoresDisplay () {
     var bolden_text = 5;
     for (let i = 0; i < bolden_text; i++) {
         if (online < 1) {
-            const date = new Date();
-            const seconds = date.getSeconds();
-            var dots_animate = ["", ".", "..", "..."];
-            x_shift = -178;
-            ctx.fillStyle = 'rgb(174, 4, 4)';
-            ctx.fillText("Checking server connection" + dots_animate[(seconds % dots_animate.length)] + "  validating host session", 490, server_message_y_pos);
+            if (stop_watch_in_seconds < 60) {
+                const date = new Date();
+                const seconds = date.getSeconds();
+                var dots_animate = ["", ".", "..", "..."];
+                x_shift = -178;
+                ctx.fillStyle = 'rgb(174, 4, 4)';
+                ctx.fillText("Checking server connection" + dots_animate[(seconds % dots_animate.length)] + "  validating host session", server_message_x_pos, server_message_y_pos);
+            } else {
+                ctx.fillStyle = 'rgb(174, 4, 4)';
+                ctx.fillText("Server is Shutdown! Unable to connect... Error...", server_message_x_pos, server_message_y_pos);
+            }
         } else {
             x_shift = 27;
             // if online is greater than zero that means you are connected to the Bible.io server and are online
             ctx.fillStyle = 'rgb(15, 104, 5)';
-            ctx.fillText("Online", 490, server_message_y_pos);
+            ctx.fillText("Online", server_message_x_pos, server_message_y_pos);
         }
     }
 
@@ -10021,8 +10087,10 @@ async function makeA_Patch_Request_updating_online_frequently() {
 }
 
 var fps = 0;
+var device_fps = 0;
 var different_second2 = 0;
-var stop_watch = 0;
+// tells me the amount of time the user has spent in play.js in seconds
+var stop_watch_in_seconds = 0;
 function calculate_screen_fps () {
     if (data_has_been_retrieved_from_local_and_session_storage == false) {
         /* this function can only start running once all data has been loaded from local storage into our variables
@@ -10034,13 +10102,16 @@ function calculate_screen_fps () {
     const date = new Date();
     const seconds = date.getSeconds();
 
+    const updates_every_60_seconds = 60;
+
+    // happens every second
     if (seconds !== different_second2) {
         /* before it was only being done on home_page = 1 but now we're doing it on all pages because
         the patch request that's happening here in this if statement doesn't just update online count, but
         also updates your friends digital profile based off of Bible.io data broker networking, and to 
         ensure that people's friends board is as accurate as possible, we're going to be updating it
         on all pages */
-        if (fps > 10 && home_page == 1 && seconds == 0 && stop_watch > 0) {
+        if (fps > 10 && home_page == 1 && ((stop_watch_in_seconds % updates_every_60_seconds) == 0)) {
             /* if the fps is less than 10, it either means the user has switched a tab therefore I don't
             want to update the online count, that's would just be a waste of server energy, or the device is
              struggling to connect, or they have an old device that's just really slow,
@@ -10052,10 +10123,15 @@ function calculate_screen_fps () {
         }
         different_second2 = seconds;
         fps = 0;
+        stop_watch_in_seconds += 1;
     }
 
+    // frame rate / Hz
     fps += 1;
-    stop_watch += 1;
+    if (fps > device_fps) {
+        // tells me the user's device's fps
+        device_fps = fps;
+    }
 
 }
 function update_friends_data_using_data_broker_data () {
