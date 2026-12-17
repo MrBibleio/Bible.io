@@ -2071,7 +2071,11 @@ function friendsBoard() {
         ctx.roundRect(20, 682, 225, 25, 30);
         ctx.fill();
         ctx.fillStyle = 'rgb(255, 0, 0)';
-        ctx.fillText("Scroll to see more friends", 30, 700);
+        if (friends.name.length > 0) {
+            ctx.fillText("Scroll to see more friends", 30, 700);
+        } else {
+            ctx.fillText("No friends added here yet", 30, 700);
+        }
         
         
 
