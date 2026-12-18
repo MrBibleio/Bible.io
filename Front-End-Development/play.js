@@ -1985,6 +1985,11 @@ function friendsBoard() {
     }
     // if friends scroll down is too low, it brings it back up
     var leniency_y_size = canvas.height - 100;
+    if (friends.name.length < 3) {
+        leniency_y_size = 300;
+    }
+    // var leniency_y_size = -300;
+    // console.log(friends.scroll_y);
     for(let i = 0; i < 100; i++) {
         if (friends.scroll_y - leniency_y_size < (-1 * (friends.name.length * friends_y_spacing))) {
             friends.scroll_y += 1;
