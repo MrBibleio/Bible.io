@@ -3756,12 +3756,14 @@ function extra_info_and_images () {
     global_date_display = date_display;
 
     ctx.fillStyle = 'rgba(249, 248, 248, 0.8)';
-    ctx.fillRect(350, 655, 750, 30);
+    ctx.beginPath();
+    ctx.roundRect(310, 655, 750, 30, 30);
+    ctx.fill();
 
     ctx.font = "18px Arial";
     ctx.fillStyle = "rgb(0,0,0)";
     // displays date as text
-    ctx.fillText(date_display, 380, 675);
+    ctx.fillText(date_display, 340, 675);
 
     ctx.fillStyle = "rgb(0,0,0)";
     ctx.fillText("Jesus Loves You", 740, 675);
