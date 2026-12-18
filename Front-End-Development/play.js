@@ -1983,13 +1983,18 @@ function friendsBoard() {
             break;
         }
     }
-    // if friends scroll down is too low, it brings it back up
+    /* leniency cals, really hard to explain unless you do all tests yourself, I recommend you don't tweak 
+    with this until you've spent like 5 hours testing everything, it's really complicated and I even got 
+    confused with it myself and I had to spend a lot of time trying to reunderstand everything because it is 
+    that confusing, this is what happens when you try to build your own custom scroll bar with JavaScript
+    instead of using one with HTML, I can't use the custom HTML5 ones because I'm working with images and
+    I don't know how to arrange, each part: the eyes, eyebrows, face, shirt, and etc in a specific way
+    to form a bibletar in HTML5 that's why I had to try and recreate HTML5 scrollbars with JavaScript */
     var leniency_y_size = canvas.height - 100;
-    if (friends.name.length < 3) {
-        leniency_y_size = 300;
+    if (friends.name.length < 5) {
+        leniency_y_size = canvas.height - 480;
     }
-    // var leniency_y_size = -300;
-    // console.log(friends.scroll_y);
+    // if friends scroll down is too low, it brings it back up
     for(let i = 0; i < 100; i++) {
         if (friends.scroll_y - leniency_y_size < (-1 * (friends.name.length * friends_y_spacing))) {
             friends.scroll_y += 1;
