@@ -1991,7 +1991,8 @@ function friendsBoard() {
     I don't know how to arrange, each part: the eyes, eyebrows, face, shirt, and etc in a specific way
     to form a bibletar in HTML5 that's why I had to try and recreate HTML5 scrollbars with JavaScript */
     var leniency_y_size = canvas.height - 100;
-    if (friends.name.length < 5) {
+    const twenty_five_percent_of_friends_list_height = 520; 
+    if ((friends.name.length * friends_y_spacing) < twenty_five_percent_of_friends_list_height) {
         leniency_y_size = canvas.height - 480;
     }
     // if friends scroll down is too low, it brings it back up
@@ -3904,7 +3905,7 @@ function connectPlayers () {
                 ctx.fillText("The Worldwide Bible Race", 105, 45);
 
                 ctx.font = "22px Arial";
-                ctx.fillText(global_date_display, 1100, 25);
+                ctx.fillText(global_date_display, 1080, 25);
 
                 ctx.drawImage(img_country, 10, 10, 80, 40);
             }

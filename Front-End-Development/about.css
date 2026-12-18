@@ -173,7 +173,7 @@ header {
 }
 
 .head-down #right-side-img:hover {
-    filter: brightness(120%);
+    filter: contrast(120%);
 }
 
 .head-down2, .bottom {
