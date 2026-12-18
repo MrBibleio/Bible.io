@@ -7433,8 +7433,8 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 63;
-    const amount_of_question_in_level_2 = 121;
-    const amount_of_question_in_level_3 = 64;
+    const amount_of_question_in_level_2 = 123;
+    const amount_of_question_in_level_3 = 67;
     const amount_of_question_in_level_4 = 54;
 
 
@@ -8928,6 +8928,22 @@ function level_2_Questions () {
         answer4.innerText += `1 Thessalonians 5:17  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 122) {
+        question.innerText = `Did Noah's ark have any windows, and if so, how many?  `;
+        answer1.innerText += `1 window   `;
+        answer2.innerText += `2 windows  `;
+        answer3.innerText += `3 windows   `;
+        answer4.innerText += `4 windows  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 123) {
+        question.innerText = `They went into Noah's ark, __________________, male and female.  `;
+        answer1.innerText += `one by one   `;
+        answer2.innerText += `two by two  `;
+        answer3.innerText += `four by four   `;
+        answer4.innerText += `seven by seven  `;
+        correct_answer = 2;
+    }
     
 }
 
@@ -9445,6 +9461,30 @@ function level_3_Questions () {
         answer3.innerText += `19 `;
         answer4.innerText += `22 `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 65) {
+        question.innerText = `How many verses are in Exodus 14? `;
+        answer1.innerText += `31 `;
+        answer2.innerText += `34 `;
+        answer3.innerText += `37 `;
+        answer4.innerText += `40 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 66) {
+        question.innerText = `How many verses are in Exodus 15? `;
+        answer1.innerText += `24 `;
+        answer2.innerText += `27 `;
+        answer3.innerText += `30 `;
+        answer4.innerText += `33 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 67) {
+        question.innerText = `How many verses are in Exodus 16? `;
+        answer1.innerText += `30 `;
+        answer2.innerText += `33 `;
+        answer3.innerText += `36 `;
+        answer4.innerText += `39 `;
+        correct_answer = 3;
     }
 }
 
