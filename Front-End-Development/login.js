@@ -142,8 +142,6 @@ window.addEventListener('load', ()=> handle_device_rotation_change_mode(portrait
 // does it when the user changes the mobile to landscape or portrait
 portraitQuery.addEventListener("change", handle_device_rotation_change_mode);
 
-
-
 form.addEventListener('submit', (e) => {
 
     let errors = [];

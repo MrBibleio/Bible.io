@@ -364,8 +364,18 @@ form div.incorrect input {
     text-shadow: black 0px 0px 2px;
 }
 
-#friends-side-to-side {
+#friends-side-to-side-1, #friends-side-to-side-2 {
     display: flex;
+}
+
+#add-friends-not-allowed {
+    color: red;
+    margin: 0;
+}
+
+#delete-friends-not-allowed {
+    color: red;
+    margin: 0;
 }
 
 #form3 input {
@@ -377,6 +387,14 @@ form div.incorrect input {
 
 #form3 label {
     background-color: rgba(111, 187, 225, 0.8);
+}
+
+#form3 #friends-side-to-side-1.incorrect label {
+    background-color:  rgba(222, 0, 0, 0.8);
+}
+
+#form3 #friends-side-to-side-2.incorrect label {
+    background-color:  rgba(222, 0, 0, 0.8);
 }
 
 #form3 label:hover {

@@ -118,24 +118,36 @@ form.addEventListener('submit', (e) => {
     
 });
 
+const add_this = document.getElementById('add-friends');
+const add_this_not_allowed = document.getElementById('add-friends-not-allowed');
+const delete_this = document.getElementById('delete-friends');
+const delete_this_not_allowed = document.getElementById('delete-friends-not-allowed');
+
 form3.addEventListener('submit', (e) => {
     e.preventDefault();
     var add_this_form = document.getElementById('add-friends').value
     var delete_this_form = document.getElementById('delete-friends').value;
+    const name_of_friend_is_too_long = 18;
 
     if (friends.name.length >= 100) {
         // I will not store more than 100 friends
         return;
     }
-
+    
     if (add_this_form !== undefined) {
         add_this_form = add_this_form.trim();
     }
     if (delete_this_form !== undefined) {
         delete_this_form = delete_this_form.trim();
     }
-
+    
     if (add_this_form.toString().length > 0) {
+        if (add_this_form.toString().length > name_of_friend_is_too_long) {
+            // name is too long
+            add_this_not_allowed.textContent = "Name is too long";
+            add_this.parentElement.classList.add('incorrect');
+            return;
+        }
         // adding friend
         friends.bibletar.push(default_bibletar);
         friends.countries.push(default_country);
@@ -145,6 +157,7 @@ form3.addEventListener('submit', (e) => {
         friends.unique_code.push(-1);
     } else {
         // deleting friend
+        var name_exists = false;
         for (let i = 0; i < friends.name.length; i++) {
             if (friends.name[i] == delete_this_form) {
                 friends.bibletar.splice(i, 1);
@@ -153,8 +166,14 @@ form3.addEventListener('submit', (e) => {
                 friends.points.splice(i, 1);
                 friends.online.splice(i, 1);
                 friends.unique_code.splice(i, 1);
-                return;
+                name_exists = true;
+                break;
             }
+        }
+        if (name_exists == false) {
+            delete_this_not_allowed.textContent = "You don't have a friend called that!";
+            delete_this.parentElement.classList.add('incorrect');
+            return;
         }
     }
 
@@ -163,6 +182,17 @@ form3.addEventListener('submit', (e) => {
     form3.reset();
     window.location.reload();
 })
+
+form3.addEventListener('input', (e) => {
+    if (add_this.parentElement.classList.contains('incorrect')) {
+        add_this.parentElement.classList.remove('incorrect');
+        add_this_not_allowed.textContent = '';
+    }
+    if (delete_this.parentElement.classList.contains('incorrect')) {
+        delete_this.parentElement.classList.remove('incorrect');
+        delete_this_not_allowed.textContent = '';
+    }
+});
 
 var innappropriate_names = ["sex", "fuck", "bitch", "islam", "muslim", "LGBTQ", "Motherfucker", "satan", "Asshole", "Arsehole", "penis", "dick", "shit", "prick", "crap", "intercourse", "kill", "breasts", "allah", "piss", "cunt", "cocksucker", "tits", "motherfucker", "Bastard", "crap", "heck", "bastard", "die", "death"];
 
