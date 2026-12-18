@@ -2074,7 +2074,7 @@ function friendsBoard() {
             }
             ctx.fillRect(arrows_x_pos - arrow_width * 1.5, arrow1_y_pos - (arrow_height/4), arrow_width * 3, arrow_height * 1.5);
             if (light_up_bottom_arrow == true) {
-                ctx.fillStyle = 'rgba(255, 225, 0, 0.9)';
+                ctx.fillStyle = toggled_scroll_bar_color;
             } else {
                 ctx.fillStyle = not_toggled_scroll_bar_color;
             }
