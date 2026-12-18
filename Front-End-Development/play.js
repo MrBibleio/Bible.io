@@ -7433,8 +7433,8 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 63;
-    const amount_of_question_in_level_2 = 123;
-    const amount_of_question_in_level_3 = 67;
+    const amount_of_question_in_level_2 = 124;
+    const amount_of_question_in_level_3 = 69;
     const amount_of_question_in_level_4 = 54;
 
 
@@ -8944,6 +8944,14 @@ function level_2_Questions () {
         answer4.innerText += `seven by seven  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 124) {
+        question.innerText = `How many days after Noah initially went into the ark did the flood start?  `;
+        answer1.innerText += `1 day   `;
+        answer2.innerText += `7 days  `;
+        answer3.innerText += `21 days   `;
+        answer4.innerText += `30 days  `;
+        correct_answer = 2;
+    }
     
 }
 
@@ -9485,6 +9493,22 @@ function level_3_Questions () {
         answer3.innerText += `36 `;
         answer4.innerText += `39 `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 68) {
+        question.innerText = `How many verses are in Exodus 17? `;
+        answer1.innerText += `7 `;
+        answer2.innerText += `10 `;
+        answer3.innerText += `13 `;
+        answer4.innerText += `16 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 69) {
+        question.innerText = `How many verses are in Exodus 18? `;
+        answer1.innerText += `27 `;
+        answer2.innerText += `30 `;
+        answer3.innerText += `33 `;
+        answer4.innerText += `36 `;
+        correct_answer = 1;
     }
 }
 
