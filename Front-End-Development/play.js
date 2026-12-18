@@ -1977,7 +1977,7 @@ function friendsBoard() {
     
     // if the friends scroll up too high, it brings it back down
     for (let i = 0; i < 100; i++) {
-        if (friends.scroll_y > 20) {
+        if (friends.scroll_y > 13) {
             friends.scroll_y += -1;
         } else {
             break;
@@ -2004,6 +2004,10 @@ function friendsBoard() {
         I know it looks like it doesn't work, but it does, it's just because you don't have a lot of friends, that's why 
         */
         var scroll_bar_extra_height = 0;
+        /* say canvas.height is sort of inaccurate because some of the space isn't being used, all we
+         have to account for the minn_scroll_bar_height as well as the fact we are sort of using the 
+         space incorrectly to, but that's okay */
+        const unused_space = 155;
         const min_scroll_bar_height = 40;
         const scroll_bar_round_ends = [10, 10, 10, 10];
         const lower_movement_multiplier = ((canvas.height)/(friends.name.length * friends_y_spacing));
@@ -2011,9 +2015,9 @@ function friendsBoard() {
         // scroll bar height should be (viewport height/total content height) * track height
         // scroll_bar_extra_height = (canvas.height/friends.name.length);
         if (friends.name.length <= 0) {
-            scroll_bar_extra_height = (canvas.height * ((canvas.height)/(0.1 * friends_y_spacing)));
+            scroll_bar_extra_height = ((canvas.height - unused_space) * (((canvas.height - unused_space))/(0.1 * friends_y_spacing)));
         } else {
-            scroll_bar_extra_height = (canvas.height * ((canvas.height)/(friends.name.length * friends_y_spacing)));
+            scroll_bar_extra_height = ((canvas.height - unused_space) * ((canvas.height - unused_space)/(friends.name.length * friends_y_spacing)));
         }
         if (scroll_bar_light_up == true) {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
