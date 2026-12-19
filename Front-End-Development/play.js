@@ -7437,7 +7437,7 @@ function choose_Random_Question () {
 
     const amount_of_question_in_level_1 = 63;
     const amount_of_question_in_level_2 = 124;
-    const amount_of_question_in_level_3 = 69;
+    const amount_of_question_in_level_3 = 72;
     const amount_of_question_in_level_4 = 54;
 
 
@@ -9512,6 +9512,38 @@ function level_3_Questions () {
         answer3.innerText += `33 `;
         answer4.innerText += `36 `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 69) {
+        question.innerText = `How many verses are in Exodus 19? `;
+        answer1.innerText += `23 `;
+        answer2.innerText += `25 `;
+        answer3.innerText += `27 `;
+        answer4.innerText += `29 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 70) {
+        question.innerText = `How many verses are in Exodus 20? `;
+        answer1.innerText += `20 `;
+        answer2.innerText += `23 `;
+        answer3.innerText += `26 `;
+        answer4.innerText += `29 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 71) {
+        question.innerText = `How many verses are in Exodus 21? `;
+        answer1.innerText += `27 `;
+        answer2.innerText += `30 `;
+        answer3.innerText += `33 `;
+        answer4.innerText += `36 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 72) {
+        question.innerText = `How many verses are in Exodus 22? `;
+        answer1.innerText += `22 `;
+        answer2.innerText += `25 `;
+        answer3.innerText += `28 `;
+        answer4.innerText += `31 `;
+        correct_answer = 4;
     }
 }
 
