@@ -7103,7 +7103,7 @@ function show_results() {
         // write places left of bibletar displays
         var possible_places = ["1st", "2nd", "3rd", "4th"];
         // boxes rank black back layer
-        ctx.fillStyle = 'rgb(0, 0, 0)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
         var gradient2 = ctx.createLinearGradient(0, 90 + (i*y_bibletars_box_spacing), 0,  100 + 90 + (i * y_bibletars_box_spacing));
         gradient2.addColorStop(0, 'rgb(255, 255, 255)');     // Start color (0%)
