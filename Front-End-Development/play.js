@@ -3774,15 +3774,9 @@ function extra_info_and_images () {
 function draw_Background () {
     /** Logic used to change backgrounds for different home pages within the play section of Bible.io */
     if (home_page == 1) {
-        var gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        // gradient.addColorStop(0, 'rgb(255, 255, 255)');     // Start color (0%)
-        // gradient.addColorStop(0.5, 'rgb(31, 223, 223)');
-        // gradient.addColorStop(1, 'rgb(45, 134, 250)');    // End color (100%)
-        // gradient.addColorStop(0, 'rgb(219, 237, 249)');     // Start color (0%)
-        // gradient.addColorStop(0.5, 'rgb(31, 223, 223)');
-        // gradient.addColorStop(1, 'rgb(45, 134, 250)');    // End color (100%)
-        
         ctx.drawImage(img_sky, 0, 0, 1533, 740);
+    
+        var gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);        
         
         gradient.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
         gradient.addColorStop(1, 'rgba(0, 191, 249, 0.3)')

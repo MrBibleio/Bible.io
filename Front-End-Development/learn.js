@@ -1838,6 +1838,42 @@ function draw_Background () {
 
 }
 
+function show_points_display () {
+    const points_box_x_pos = 1190;
+    const points_box_y_pos = 140;
+    const points_box_width = 110;
+    const points_box_height = 50;
+    ctx.fillStyle = 'rgb(0, 0, 0)';
+    ctx.fillRect(points_box_x_pos - 1, points_box_y_pos - 1, points_box_width + 2, points_box_height + 2);
+
+    var gradient = ctx.createLinearGradient(0, points_box_y_pos, 0, (points_box_y_pos + points_box_height));
+    gradient.addColorStop(0, 'rgb(0, 104, 127)');
+    gradient.addColorStop(1, 'rgba(0, 191, 249, 1)')
+    ctx.fillStyle = gradient;
+    ctx.fillRect(points_box_x_pos, points_box_y_pos, points_box_width, points_box_height);
+
+    // black shadow add
+    ctx.shadowColor = 'rgb(8, 8, 8)';
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetX = 0.5;
+    ctx.shadowOffsetY = 0.5;
+
+    ctx.font = "20px Arial";
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.fillText("Points: ", points_box_x_pos + 20, points_box_y_pos + 20);
+        // sends points text back half of the with of one number, that way it always stays in the center
+        ctx.fillText(my_points, points_box_x_pos + 45 - (my_points.toString.length * 6), points_box_y_pos + 40);
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+}
+
 function show_or_hide_html_elements() {
     const go_back_button = document.getElementById('go-back');
 
@@ -1867,6 +1903,9 @@ function drawGame() {
     // goBackSign();
     takeCareOfText();
     show_or_hide_html_elements();
+    if (learn_page == 1) {
+        show_points_display();
+    }
     if (learn_page == 2) {
         drawGameAssets();
         showTimeSpent();
