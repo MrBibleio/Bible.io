@@ -7432,9 +7432,9 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 63;
-    const amount_of_question_in_level_2 = 124;
-    const amount_of_question_in_level_3 = 72;
+    const amount_of_question_in_level_1 = 64;
+    const amount_of_question_in_level_2 = 126;
+    const amount_of_question_in_level_3 = 76;
     const amount_of_question_in_level_4 = 54;
 
 
@@ -7954,6 +7954,14 @@ function level_1_Questions () {
         answer3.innerText += `Moses  `;
         answer4.innerText += `Samson `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 64) {
+        question.innerText = `How many of the tallest mountains were covered in the flood?  `;
+        answer1.innerText += `none of them   `;
+        answer2.innerText += `some of them  `;
+        answer3.innerText += `most of them   `;
+        answer4.innerText += `all of them  `;
+        correct_answer = 4;
     }
     
 }
@@ -8952,6 +8960,22 @@ function level_2_Questions () {
         answer4.innerText += `30 days  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 125) {
+        question.innerText = `On which date did the fountains of the great deep break forth?  `;
+        answer1.innerText += `7th month and 3rd day   `;
+        answer2.innerText += `2nd month and 1st day  `;
+        answer3.innerText += `7th month and 21 day   `;
+        answer4.innerText += `2nd month and 17th day  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 126) {
+        question.innerText = `Who shut the door up when everyone had entered the Ark?  `;
+        answer1.innerText += `Noah   `;
+        answer2.innerText += `an Angel  `;
+        answer3.innerText += `God   `;
+        answer4.innerText += `there was no door to the ark  `;
+        correct_answer = 3;
+    }
     
 }
 
@@ -9510,7 +9534,7 @@ function level_3_Questions () {
         answer4.innerText += `36 `;
         correct_answer = 1;
     }
-    if (randomQuestion == 69) {
+    if (randomQuestion == 70) {
         question.innerText = `How many verses are in Exodus 19? `;
         answer1.innerText += `23 `;
         answer2.innerText += `25 `;
@@ -9518,7 +9542,7 @@ function level_3_Questions () {
         answer4.innerText += `29 `;
         correct_answer = 2;
     }
-    if (randomQuestion == 70) {
+    if (randomQuestion == 71) {
         question.innerText = `How many verses are in Exodus 20? `;
         answer1.innerText += `20 `;
         answer2.innerText += `23 `;
@@ -9526,7 +9550,7 @@ function level_3_Questions () {
         answer4.innerText += `29 `;
         correct_answer = 3;
     }
-    if (randomQuestion == 71) {
+    if (randomQuestion == 72) {
         question.innerText = `How many verses are in Exodus 21? `;
         answer1.innerText += `27 `;
         answer2.innerText += `30 `;
@@ -9534,13 +9558,37 @@ function level_3_Questions () {
         answer4.innerText += `36 `;
         correct_answer = 3;
     }
-    if (randomQuestion == 72) {
+    if (randomQuestion == 73) {
         question.innerText = `How many verses are in Exodus 22? `;
         answer1.innerText += `22 `;
         answer2.innerText += `25 `;
         answer3.innerText += `28 `;
         answer4.innerText += `31 `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 74) {
+        question.innerText = `How many verses are in Exodus 23? `;
+        answer1.innerText += `33 `;
+        answer2.innerText += `36 `;
+        answer3.innerText += `39 `;
+        answer4.innerText += `42 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 75) {
+        question.innerText = `How many verses are in Exodus 24? `;
+        answer1.innerText += `15 `;
+        answer2.innerText += `18 `;
+        answer3.innerText += `21 `;
+        answer4.innerText += `24 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 76) {
+        question.innerText = `How many verses are in Exodus 25? `;
+        answer1.innerText += `34 `;
+        answer2.innerText += `37 `;
+        answer3.innerText += `40 `;
+        answer4.innerText += `43 `;
+        correct_answer = 3;
     }
 }
 
