@@ -7433,7 +7433,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 64;
-    const amount_of_question_in_level_2 = 126;
+    const amount_of_question_in_level_2 = 128;
     const amount_of_question_in_level_3 = 76;
     const amount_of_question_in_level_4 = 54;
 
@@ -8976,6 +8976,22 @@ function level_2_Questions () {
         answer4.innerText += `there was no door to the ark  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 127) {
+        question.innerText = `What was the name of the priest of Midian whose daughters Moses helped?  `;
+        answer1.innerText += `Jethro   `;
+        answer2.innerText += `Uri  `;
+        answer3.innerText += `Noam   `;
+        answer4.innerText += `Chochin  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 128) {
+        question.innerText = `...the city of the Ephesians is ___________ of the great Artemis, and of the image which fell down from _____  `;
+        answer1.innerText += `the country; Dionysus   `;
+        answer2.innerText += `Holy Protector; Athena  `;
+        answer3.innerText += `temple Guardian; Zeus   `;
+        answer4.innerText += `haven; Hermes  `;
+        correct_answer = 3;
+    }
     
 }
 
@@ -9769,7 +9785,7 @@ function level_4_Questions () {
         answer1.innerText += `Job 19:21 `;
         answer2.innerText += `Job 11:12 `;
         answer3.innerText += `Job 10:6 `;
-        answer4.innerText += `Job Job 4:15 `;
+        answer4.innerText += `Job 4:15 `;
         correct_answer = 2;
     }
     if (randomQuestion == 23) {
