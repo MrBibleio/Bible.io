@@ -3522,9 +3522,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "block";
         document.getElementById('history-info').style.display = "block";
         document.getElementById('bible-day-contest-info').style.display = "block";
-        /* I don't want to show the TV display anymore, I might replace it with something else, there is
-        no point in trying to fill up space unless I have something important that I want to put there */
-        document.getElementById('game-tv-display').style.display = "none";
         
         form.style.display = "none";
         question.style.display = "none";
@@ -3546,7 +3543,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
-        document.getElementById('game-tv-display').style.display = "none";
         
         form.style.display = "none";
         question.style.display = "none";
@@ -3591,7 +3587,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
-        document.getElementById('game-tv-display').style.display = "none";
         
         document.getElementById('questions-i-got-wrong').style.display = "none";
         document.getElementById('continue-button').style.display = "none";
@@ -3603,7 +3598,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
-        document.getElementById('game-tv-display').style.display = "none";
         
         form.style.display = "none";
         question.style.display = "none";
