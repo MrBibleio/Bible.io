@@ -8059,9 +8059,9 @@ function level_2_Questions () {
     if (randomQuestion == 12) {
         question.innerText = `What was the name of the man Apostle Paul healed in Melita? `;
         answer1.innerText += `Augusta `;
-        answer2.innerText += `Tiberius `;
-        answer3.innerText += `Gaius `;
-        answer4.innerText += `Publius `;
+        answer2.innerText += `Gaius `;
+        answer3.innerText += `Publius `;
+        answer4.innerText += `His name was not mentioned `;
         correct_answer = 4;
     }
     if (randomQuestion == 13) {
