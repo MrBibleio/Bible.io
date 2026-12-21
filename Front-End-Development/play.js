@@ -4588,13 +4588,20 @@ function display_other_game_information () {
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
 
+    const original_display_color = 'rgb(255, 255, 255)';
     ctx.font = "30px Arial";
-    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillStyle = original_display_color;
     ctx.fillText("My Stats ", 1225, 110 + y_space_over);
     ctx.font = "20px Arial";
-    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillStyle = original_display_color;
     ctx.fillText("Level: " + level, 1225, 150 + y_space_over);
-    ctx.fillText("Online: " + online, 1225, 180 + y_space_over);
+    if (online > 0) {
+        ctx.fillText("Online: " + online, 1225, 180 + y_space_over);
+    } else {
+        ctx.fillStyle = original_display_color;
+        ctx.fillText("OFFLINE", 1225, 180 + y_space_over);
+    }
+    ctx.fillStyle = original_display_color;
     /** remember arrays start at zero so minus 1 for level */
     ctx.fillText("Highscore: " + my_highscores[level - 1], 1225, 210 + y_space_over);
     ctx.fillText("Points: " + my_points, 1225, 240 + y_space_over);
@@ -7100,7 +7107,7 @@ function show_results() {
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
         var gradient2 = ctx.createLinearGradient(0, 90 + (i*y_bibletars_box_spacing), 0,  100 + 90 + (i * y_bibletars_box_spacing));
         gradient2.addColorStop(0, 'rgb(255, 255, 255)');     // Start color (0%)
-        gradient2.addColorStop(1, 'rgb(110, 209, 255)');    // End color (100%)
+        gradient2.addColorStop(1, 'rgb(201, 201, 201)');    // End color (100%)
         ctx.fillStyle = gradient2;
         ctx.fillRect(10, 90 + (i * y_bibletars_box_spacing), 100, 100);
 
@@ -7109,37 +7116,20 @@ function show_results() {
         // black shadow add
         ctx.shadowColor = "black";
         ctx.shadowBlur = 3;
-        ctx.shadowOffsetX = 2;
-        ctx.shadowOffsetY = 2;
+        ctx.shadowOffsetX = 0.5;
+        ctx.shadowOffsetY = 0.5;
         
         
         // text
         ctx.font = "50px Arial";
-        // if (i == 0) {
-        //     // 1st place
-        //     ctx.fillStyle = 'rgb(9, 124, 5)';
-        //     ctx.strokeStyle = 'rgb(9, 124, 5)';
-        // } else if (i == 1) {
-        //     // 2nd place
-        //     ctx.fillStyle = 'rgb(229, 255, 0)';
-        //     ctx.strokeStyle = 'rgb(229, 255, 0)';
-        // } else if (i == 2) {
-        //     // 3rd place
-        //     ctx.fillStyle = 'rgb(255, 145, 0)';
-        //     ctx.strokeStyle = 'rgb(255, 145, 0)';
-        // } else {
-        //     // 4th place
-        //     ctx.fillStyle = 'rgb(255, 0, 0)';
-        //     ctx.strokeStyle = 'rgb(255, 0, 0)';
-        // }
         const places_text_color = 'rgb(255, 196, 0)';
         ctx.fillStyle = places_text_color;
         ctx.strokeStyle = places_text_color;
 
         var bolden_text = 3;
         for (let j = 0; j < bolden_text; j++) {
-            ctx.strokeText(possible_places[i], 15, 150 + (i * y_bibletars_box_spacing));
-            ctx.fillText(possible_places[i], 15, 150 + (i * y_bibletars_box_spacing));
+            ctx.strokeText(possible_places[i], 18, 155 + (i * y_bibletars_box_spacing));
+            ctx.fillText(possible_places[i], 18, 155 + (i * y_bibletars_box_spacing));
         }
 
         // Top box heading display for results
@@ -7147,8 +7137,8 @@ function show_results() {
         ctx.fillRect(10, 10, 900, 60);
 
         // white back overlay
-        ctx.fillStyle = 'rgb(255, 255, 255)';
-        ctx.fillRect(380, 15, 500, 50);
+        // ctx.fillStyle = 'rgb(255, 255, 255)';
+        // ctx.fillRect(380, 15, 500, 50);
 
         ctx.font = "50px Arial";
         ctx.fillStyle = 'rgb(255, 225, 0)';
@@ -7160,11 +7150,29 @@ function show_results() {
         ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
+
+
+
+        // black shadow add
+        ctx.shadowColor = 'rgba(0, 0, 0, 1)';
+        ctx.shadowBlur = 2;
+        ctx.shadowOffsetX = 0.5;
+        ctx.shadowOffsetY = 0.5;
         
         ctx.font = "40px Arial";
-        ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText("Level: " + level, 400, 52);
-        ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
+        ctx.fillStyle = 'rgb(255, 255, 255)';
+        var bolden_text = 2;
+        for (let i = 0; i < bolden_text; i++) {
+            ctx.fillText("Level: " + level, 400, 52);
+            ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
+            
+        }
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
         
     }
     
