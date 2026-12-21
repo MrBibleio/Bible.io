@@ -323,6 +323,10 @@ var img_friends_star = new Image();
 img_friends_star.src = "./images/bibleio_friends_star_logo.svg"; // Set source URL
 img_friends_star.alt = "star";
 
+var img_sky = new Image();
+img_sky.src = "./images/play_sky_background.svg"; // Set source URL
+img_sky.alt = "star";
+
 
 var img_wrong = new Image();
 img_wrong.src = "./images/wrong.svg";
@@ -3518,7 +3522,9 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('play-info').style.display = "block";
         document.getElementById('history-info').style.display = "block";
         document.getElementById('bible-day-contest-info').style.display = "block";
-        document.getElementById('game-tv-display').style.display = "block";
+        /* I don't want to show the TV display anymore, I might replace it with something else, there is
+        no point in trying to fill up space unless I have something important that I want to put there */
+        document.getElementById('game-tv-display').style.display = "none";
         
         form.style.display = "none";
         question.style.display = "none";
@@ -3782,12 +3788,15 @@ function draw_Background () {
         // gradient.addColorStop(0.5, 'rgb(31, 223, 223)');
         // gradient.addColorStop(1, 'rgb(45, 134, 250)');    // End color (100%)
         
-        gradient.addColorStop(0, 'rgb(255, 255, 255)');
-        gradient.addColorStop(1, 'rgb(0, 191, 249)')
+        ctx.drawImage(img_sky, 0, 0, 1533, 740);
+        
+        gradient.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+        gradient.addColorStop(1, 'rgba(0, 191, 249, 0.3)')
         
         
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+
 
         // var gradient2 = ctx.createLinearGradient(0, 0, 0, canvas.height);
         // gradient2.addColorStop(0, 'rgba(255, 255, 255, 0.1)'); 
