@@ -7162,7 +7162,7 @@ function show_results() {
         ctx.font = "40px Arial";
         ctx.fillStyle = 'rgb(255, 255, 255)';
         var bolden_text = 2;
-        for (let i = 0; i < bolden_text; i++) {
+        for (let j = 0; j < bolden_text; j++) {
             ctx.fillText("Level: " + level, 400, 52);
             ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
             
@@ -7441,9 +7441,9 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 64;
-    const amount_of_question_in_level_2 = 128;
-    const amount_of_question_in_level_3 = 76;
-    const amount_of_question_in_level_4 = 54;
+    const amount_of_question_in_level_2 = 131;
+    const amount_of_question_in_level_3 = 79;
+    const amount_of_question_in_level_4 = 55;
 
 
     if (level == 1) {
@@ -9000,6 +9000,30 @@ function level_2_Questions () {
         answer4.innerText += `haven; Hermes  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 129) {
+        question.innerText = `How many days did the flood last for before it was abated?  `;
+        answer1.innerText += `40 days   `;
+        answer2.innerText += `150 days  `;
+        answer3.innerText += `1 year   `;
+        answer4.innerText += `7 years  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 130) {
+        question.innerText = `How many days did the flood last for before it was abated?  `;
+        answer1.innerText += `40 days   `;
+        answer2.innerText += `150 days  `;
+        answer3.innerText += `1 year   `;
+        answer4.innerText += `7 years  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 131) {
+        question.innerText = `On which date did Noah's Ark come to rest upon a mountain?  `;
+        answer1.innerText += `7 month and 21st day   `;
+        answer2.innerText += `2 month and 12th day  `;
+        answer3.innerText += `7 month and 17th day   `;
+        answer4.innerText += `2 month and 5th day  `;
+        correct_answer = 3;
+    }
     
 }
 
@@ -9614,6 +9638,30 @@ function level_3_Questions () {
         answer4.innerText += `43 `;
         correct_answer = 3;
     }
+    if (randomQuestion == 77) {
+        question.innerText = `How many verses are in Exodus 26? `;
+        answer1.innerText += `30 `;
+        answer2.innerText += `33 `;
+        answer3.innerText += `34 `;
+        answer4.innerText += `37 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 78) {
+        question.innerText = `How many verses are in Exodus 27? `;
+        answer1.innerText += `21 `;
+        answer2.innerText += `24 `;
+        answer3.innerText += `27 `;
+        answer4.innerText += `30 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 79) {
+        question.innerText = `How many verses are in Exodus 28? `;
+        answer1.innerText += `40 `;
+        answer2.innerText += `43 `;
+        answer3.innerText += `46 `;
+        answer4.innerText += `49 `;
+        correct_answer = 2;
+    }
 }
 
 function level_4_Questions () {
@@ -10051,6 +10099,14 @@ function level_4_Questions () {
         answer3.innerText += `1 Corinthians 13:10  `;
         answer4.innerText += `1 Corinthians 13:13  `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 55) {
+        question.innerText = `Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God.   `;
+        answer1.innerText += `John John 5:1  `;
+        answer2.innerText += `John 3:3  `;
+        answer3.innerText += `John 3:5  `;
+        answer4.innerText += `John 5:11  `;
+        correct_answer = 3;
     }
     
 }
