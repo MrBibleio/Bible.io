@@ -183,6 +183,10 @@ header {
     text-align: center;
 }
 
+.head-down h2 {
+    text-align: center;
+}
+
 .environmental-applications {
     position: static;
     width: min(95%, 80rem);

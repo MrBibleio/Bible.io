@@ -1843,12 +1843,12 @@ function show_points_display () {
     const points_box_y_pos = 140;
     const points_box_width = 110;
     const points_box_height = 50;
-    ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillRect(points_box_x_pos - 1, points_box_y_pos - 1, points_box_width + 2, points_box_height + 2);
+    ctx.fillStyle = 'rgb(193, 4, 4)';
+    ctx.fillRect(points_box_x_pos - 2, points_box_y_pos - 2, points_box_width + 4, points_box_height + 4);
 
     var gradient = ctx.createLinearGradient(0, points_box_y_pos, 0, (points_box_y_pos + points_box_height));
-    gradient.addColorStop(0, 'rgb(0, 104, 127)');
-    gradient.addColorStop(1, 'rgba(0, 191, 249, 1)')
+    gradient.addColorStop(0, 'rgb(142, 142, 142)');
+    gradient.addColorStop(1, 'rgb(212, 212, 212)')
     ctx.fillStyle = gradient;
     ctx.fillRect(points_box_x_pos, points_box_y_pos, points_box_width, points_box_height);
 
@@ -1860,7 +1860,7 @@ function show_points_display () {
 
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(255, 255, 255)';
-    var bolden_text = 2;
+    var bolden_text = 3;
     for (let i = 0; i < bolden_text; i++) {
         ctx.fillText("Points: ", points_box_x_pos + 20, points_box_y_pos + 20);
         // sends points text back half of the with of one number, that way it always stays in the center

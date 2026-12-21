@@ -1844,16 +1844,16 @@ function friendsBoard() {
     }
     
     var board_x_size = 260;
-    // board back black overlay
+    // end board stroke
     ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillRect(0, 0, board_x_size + 1, canvas.height);
+    ctx.fillRect(board_x_size, 0, 1, canvas.height);
 
+    // friends board is slightly transparent
     var gradient = ctx.createLinearGradient(0, 0, 260, 0);
-    gradient.addColorStop(0, 'rgb(240, 238, 238)');     // Start color (0%)
+    gradient.addColorStop(0, 'rgba(240, 238, 238, 0.5)');     // Start color (0%)
     gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.8)');
-    gradient.addColorStop(1, 'rgb(220, 216, 216)');
+    gradient.addColorStop(1, 'rgba(220, 216, 216, 0.5)');
     ctx.fillStyle = gradient;
-    // ctx.fillStyle = 'rgb(250, 251, 252)';
     ctx.fillRect(0, 60, board_x_size, canvas.height);
 
     
