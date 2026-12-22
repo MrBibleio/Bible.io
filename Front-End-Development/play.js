@@ -6795,7 +6795,7 @@ function draw_All_Players () {
             /* since live_points_recreated is organized from most points to lowest points which is different
             from the way my_game.everyones_points is organized I need to find the user's spot that's the same 
             as in my_game.everyones_points and update it */
-            live_points_recreated[live_places_organized[i]] = my_game.everyones_points[i];
+            live_points_recreated[i] = my_game.everyones_points[live_places_organized[i]];
         }
     
         // use swap sort to organize the data
@@ -6845,6 +6845,9 @@ function draw_All_Players () {
             // move_players_places_up_and_down[i] /= 100;
         }
     }
+    console.log("Move players up and down: " + move_players_places_up_and_down);
+    console.log("Live places organized: " + live_places_organized);
+    console.log("Live points recreated: " +  live_points_recreated);
 
     for (let i = 0; i < amount_of_players_to_show; i++) {
 
