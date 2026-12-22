@@ -1324,6 +1324,14 @@ function delete_countries_and_bibletars () {
 }
 
 var game_is_prepared = false;
+/* Before Tuesday, December 22, 2026, Bible.io organized players for the entire live game as, the user on top
+and their opponents in order that they joined at the bottom, but as of December 22, 2026, things changed,
+we are no longer doing that, and instead, players are organized continously in the game as whoever has the
+most points, this makes the game look really cool and stimulating, before we used i * y_bibletars_spacing
+but now we're doing move_players_places_up_and_down[i] * y_bibletars_box_spacing */
+var move_players_places_up_and_down = [0, 1, 2, 3];
+var live_places_organized = [];
+var live_points_recreated = [];
 function prepare_the_game () {
     /* the game is not prepared until makeA_Patch_Request_entered_waiting_room_data has finished 
     receiving all it's data, until then, acting on any information can cause bugs and problems, they're
@@ -1367,6 +1375,16 @@ function prepare_the_game () {
     bar_graph_rendered_loop = 0;
     play_front_page_text[0] = 0;
 
+    move_players_places_up_and_down.length = 0;
+    live_places_organized.length = 0;
+    live_points_recreated.length = 0;
+    // has to happen before game starts or else the script will crash
+    while (move_players_places_up_and_down.length < 4) { 
+        move_players_places_up_and_down.push(move_players_places_up_and_down.length);
+        live_places_organized.push(live_places_organized.length);
+        live_points_recreated.push(0);
+    }
+
     
     delete_countries_and_bibletars();
     
@@ -1378,7 +1396,6 @@ function prepare_the_game () {
     makeA_Patch_Request_entered_waiting_room_data();
     
 }
-
 function startGame() {
     print_corrupted_image_alert = 0;
     audience_already_clapped = false;
@@ -4965,7 +4982,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
             // bar graph black color back layer
             ctx.fillStyle = 'rgb(0,0,0)';
             ctx.beginPath();
-            ctx.roundRect(bar_x_starting_point , y_baseline + 10 + (i * y_bibletars_box_spacing) -1, ((animate_each_point * bar_speed_x) / x_bar_divider) + 1 , 60 + 2, round_bar_graph_ends);
+            ctx.roundRect(bar_x_starting_point , y_baseline + 10 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing) -1, ((animate_each_point * bar_speed_x) / x_bar_divider) + 1 , 60 + 2, round_bar_graph_ends);
             ctx.fill();
         }
 
@@ -4980,7 +4997,7 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         ctx.shadowOffsetY = 2;
 
         var height_of_bar = 60;
-        var y_starting_point = y_baseline + 10 + (i * y_bibletars_box_spacing);
+        var y_starting_point = y_baseline + 10 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing);
         var y_ending_point = (y_starting_point + height_of_bar);
 
         function dead_bar_graph () {
@@ -5077,13 +5094,13 @@ function draw_points_as_bar_graph(y_bibletars_box_spacing, y_baseline) {
         if (each_players_points > 0 && (final_placement_ignoring_digits_push_back) > 320) {
             // only write down the player's points if it is greater than 0
             ctx.fillStyle = 'rgb(8, 8, 8)';
-            ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar, y_baseline + 55 + (i * y_bibletars_box_spacing));
+            ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar, y_baseline + 55 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing));
             if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
                 ctx.fillStyle = 'rgb(255, 255, 255)';
             } else {
                 ctx.fillStyle = 'rgb(251, 5, 5)';
             }
-            ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar + 3, y_baseline + 55 + (i * y_bibletars_box_spacing) -1);
+            ctx.fillText(each_players_points, final_placement_x_pos_for_numbers_on_bar + 3, y_baseline + 55 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing) -1);
         }
         
         // black shadow remove
@@ -6720,8 +6737,8 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         shift_bibletar_y_over = -80 + (index_loop * 110);
         shift_bibletar_y_over += 40;
    } else {
-    // default
-       shift_bibletar_y_over = -80 + (index_loop * 110);
+    // default - LIVE GAME
+       shift_bibletar_y_over = -80 + (move_players_places_up_and_down[index_loop] * 110);
    }
 
    if (home_page == 1) {
@@ -6762,6 +6779,7 @@ function draw_All_Players () {
     results_shift_x = 0;
     results_shift_y = 0;
 
+
     var amount_of_players_to_show;
     if (my_game.num_of_people_in_room <= 1) {
         // versing robots
@@ -6770,6 +6788,54 @@ function draw_All_Players () {
         // versing real humans
         amount_of_players_to_show = my_game.num_of_people_in_room;
     }
+
+    function order_players_indexes_from_highest_points_to_lowest_points () {
+        // first of all, make sure points in our organized array is up to date
+        for (let i = 0; i < amount_of_players_to_show; i++) {
+            live_points_recreated[live_places_organized[i]] = my_game.everyones_points[i];
+        }
+    
+        // use swap sort to organize the data
+        var temp_place = 0;
+        var temp_p_recreated = 0;
+        for (let i = 0; i < my_game.online; i++) {
+            for (let j = i+1; j < my_game.online; j++) {
+                if (live_points_recreated[i] < live_points_recreated[j]) {
+                    // swap
+                    temp_p_recreated = live_points_recreated[i];
+                    live_points_recreated[i] = live_points_recreated[j];
+                    live_points_recreated[j] = temp_p_recreated;
+                    
+                    temp_place = live_places_organized[i];
+                    live_places_organized[i] = live_places_organized[j];
+                    live_places_organized[j] = temp_place;
+                }
+            }
+        }
+    }
+    order_players_indexes_from_highest_points_to_lowest_points();
+    const move_up_and_down_speed = 0.1;
+    for (let i = 0; i < amount_of_players_to_show; i++) {
+        if (move_players_places_up_and_down[i] < live_places_organized[i]) {
+            // move the player up
+            move_players_places_up_and_down[i] += move_up_and_down_speed;
+
+            // prevents jittering and makes decimal places clean
+            move_players_places_up_and_down[i] *= 100;
+            move_players_places_up_and_down[i] = Math.round(move_players_places_up_and_down[i]);
+            move_players_places_up_and_down[i] /= 100;
+        }
+        if (move_players_places_up_and_down[i] > live_places_organized[i]) {
+            // move the player down
+            move_players_places_up_and_down[i] -= move_up_and_down_speed;
+
+            // prevents jittering and makes decimal places clean
+            move_players_places_up_and_down[i] *= 100;
+            move_players_places_up_and_down[i] = Math.round(move_players_places_up_and_down[i]);
+            move_players_places_up_and_down[i] /= 100;
+        }
+    }
+
     for (let i = 0; i < amount_of_players_to_show; i++) {
 
         // black shadow add
@@ -6785,7 +6851,7 @@ function draw_All_Players () {
         gradient.addColorStop(0, 'rgba(223, 226, 228, 0.3)');     // Start color (0%)
         gradient.addColorStop(1, 'rgba(157, 147, 124, 0.3)');    // End color (100%)
         ctx.fillStyle = gradient;
-        ctx.fillRect(45, y_baseline - 2 + (i * y_bibletars_box_spacing), 300, 104);
+        ctx.fillRect(45, y_baseline - 2 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing), 300, 104);
         
         // black shadow remove
         ctx.shadowColor = "white";
@@ -6809,10 +6875,10 @@ function draw_All_Players () {
             var players_name = my_name;
             players_name = my_game.everyones_names[i];
             ctx.fillStyle = 'rgb(255, 230, 0)';
-            ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (i * y_bibletars_box_spacing));
+            ctx.fillText(players_name, 173 + 5, y_baseline + 20 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing));
             ctx.font = "15px Arial";
             ctx.fillStyle = 'rgb(255, 255, 255)';
-            ctx.fillText("Points: " + Math.round(my_game.everyones_points[i]), 173 + 3 + results_shift_x, y_baseline + 36 + (i * y_bibletars_box_spacing) + results_shift_y);
+            ctx.fillText("Points: " + Math.round(my_game.everyones_points[i]), 173 + 3 + results_shift_x, y_baseline + 36 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing) + results_shift_y);
         }
 
         // black shadow remove
@@ -6838,7 +6904,7 @@ function draw_All_Players () {
         ctx.shadowOffsetY = 0;
 
         // draws countries
-        ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + 3 + (i * y_bibletars_box_spacing) + 5, 60, 30);
+        ctx.drawImage(img_countries_sources_game[i], 175 + 5, y_baseline + 60 + 3 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing) + 5, 60, 30);
 
         // black shadow remove
         ctx.shadowColor = "white";
@@ -6854,7 +6920,7 @@ function draw_All_Players () {
         ctx.shadowOffsetY = 2;
         var wrong_x_spacing = 25;
         for (let j = 0; j < my_game.questions_wrong[i]; j++) {
-            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing), y_baseline + 40 + 2 + (i * y_bibletars_box_spacing), 17, 17);
+            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing), y_baseline + 40 + 2 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing), 17, 17);
         }
         // black shadow remove
         ctx.shadowColor = "white";
