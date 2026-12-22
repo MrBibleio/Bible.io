@@ -6965,7 +6965,7 @@ var results_shift_x = 0;
 var results_shift_y = 0;
 
 // accessible in global scope
-var global_scope_players_places_organized = [0, 0, 0, 0];
+var global_scope_players_places_organized = [0, 1, 2, 3];
 
 function show_results() {
     /**Shows who won and places, questions I got wrong, as well as gives me the option to play
@@ -7101,7 +7101,7 @@ function show_results() {
 
 
         // write places left of bibletar displays
-        var possible_places = ["1st", "2nd", "3rd", "4th"];
+        var possible_places1 = ["1st", "2nd", "3rd", "4th"];
         // boxes rank black back layer
         ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.fillRect(7, 87 + (i* y_bibletars_box_spacing), 106, 106);
@@ -7128,8 +7128,8 @@ function show_results() {
 
         var bolden_text = 3;
         for (let j = 0; j < bolden_text; j++) {
-            ctx.strokeText(possible_places[i], 18, 155 + (i * y_bibletars_box_spacing));
-            ctx.fillText(possible_places[i], 18, 155 + (i * y_bibletars_box_spacing));
+            ctx.strokeText(possible_places1[i], 18, 155 + (i * y_bibletars_box_spacing));
+            ctx.fillText(possible_places1[i], 18, 155 + (i * y_bibletars_box_spacing));
         }
 
         // Top box heading display for results
@@ -7153,27 +7153,100 @@ function show_results() {
 
 
 
-        // black shadow add
-        ctx.shadowColor = 'rgba(0, 0, 0, 1)';
-        ctx.shadowBlur = 2;
-        ctx.shadowOffsetX = 0.5;
-        ctx.shadowOffsetY = 0.5;
         
-        ctx.font = "40px Arial";
-        ctx.fillStyle = 'rgb(255, 255, 255)';
-        var bolden_text = 2;
-        for (let j = 0; j < bolden_text; j++) {
-            ctx.fillText("Level: " + level, 400, 52);
-            ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
-            
-        }
+    }
+    
+    
+    // black shadow add
+    ctx.shadowColor = 'rgba(0, 0, 0, 1)';
+    ctx.shadowBlur = 2;
+    ctx.shadowOffsetX = 0.5;
+    ctx.shadowOffsetY = 0.5;
+    
+    ctx.font = "40px Arial";
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        ctx.fillText("Level: " + level, 400, 52);
+        ctx.fillText("|  Highscore: " + my_highscores[level - 1], 550, 52);
+        
+    }
 
-        // black shadow remove
-        ctx.shadowColor = "white";
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-        
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    var my_rank_in_game;
+    for (let i = 0; i < global_scope_players_places_organized.length; i++) {
+        if (global_scope_players_places_organized[i] == 0) {
+            my_rank_in_game = i;
+            break;
+        }
+    }
+    var possible_places2 = ["1st", "2nd", "3rd", "4th"];
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.beginPath();
+    ctx.roundRect(8, 532, 244, 44, 24);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(97, 97, 97, 0.5)';
+    ctx.beginPath();
+    ctx.roundRect(10, 534, 240, 40, 20);
+    ctx.fill();
+
+    // tells onlookers my rank and score
+    ctx.font = "20px Arial";
+    ctx.fillStyle = 'rgb(0, 0, 0)';
+    ctx.fillText("Rank: " + possible_places2[my_rank_in_game] + " & Score: " + my_game.everyones_points[0], 24, 560);
+
+
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.beginPath();
+    ctx.roundRect(998, 593, 304, 54, 20);
+    ctx.fill();
+    if (online < 1) {
+        ctx.fillStyle = 'rgba(172, 0, 0, 0.7)';
+    } else {
+        ctx.fillStyle = 'rgba(35, 161, 0, 0.7)';
+    }
+    ctx.beginPath();
+    ctx.roundRect(1000, 595, 300, 50, 20);
+    ctx.fill();
+
+
+    // black shadow add
+    ctx.shadowColor = 'rgba(0, 0, 0, 1)';
+    ctx.shadowBlur = 2.5;
+    ctx.shadowOffsetX = 0.5;
+    ctx.shadowOffsetY = 0.5;
+
+    ctx.font = "30px Arial";
+    ctx.fillStyle = 'rgb(255, 255, 255)';
+    var bolden_text = 2;
+    for (let i = 0; i < bolden_text; i++) {
+        if (online < 1) {
+            ctx.fillText("OFFLINE", 1012, 630);
+        } else {
+            ctx.fillText("Online: " + online, 1012, 630);
+        }
+    }
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
+    // the date display next to save & continue is too long so I am going too split it into 3 parts
+    const date_in_3 = global_date_display.split(",").map(item => item.trim());
+    const date_in_3_y_spacing = 30;
+    ctx.font = "22px Arial";
+    ctx.fillStyle = 'rgb(0, 0, 0)';
+    for (let i = 0; i < date_in_3.length; i++) {
+        ctx.fillText(date_in_3[i], 40, 603 + (i * date_in_3_y_spacing));
     }
     
     

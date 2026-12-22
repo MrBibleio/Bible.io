@@ -676,9 +676,11 @@ form input::placeholder {
 .end-of-game-continue-button {
     display: none;
     position: fixed;
-    top: 670px;
+    top: 685px;
     z-index: 2;
-    left: 100px;
+    /* moving it over more because that way when it is clicked it does start scrolling your friends down
+    if you don't want it to */
+    left: 270px;
 
 }
 
