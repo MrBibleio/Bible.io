@@ -6792,6 +6792,9 @@ function draw_All_Players () {
     function order_players_indexes_from_highest_points_to_lowest_points () {
         // first of all, make sure points in our organized array is up to date
         for (let i = 0; i < amount_of_players_to_show; i++) {
+            /* since live_points_recreated is organized from most points to lowest points which is different
+            from the way my_game.everyones_points is organized I need to find the user's spot that's the same 
+            as in my_game.everyones_points and update it */
             live_points_recreated[live_places_organized[i]] = my_game.everyones_points[i];
         }
     
@@ -6821,7 +6824,7 @@ function draw_All_Players () {
             /* helps prevent jittering when the difference is minisucle especially because JavaScript adds a lot of
              these weird extra decimals even you add something like 0.1 or 0.05, it floods the number with a bunch of
              useless extra decimals */
-            // do nothing
+            move_players_places_up_and_down[i] = live_places_organized[i];
         } else if (move_players_places_up_and_down[i] < live_places_organized[i]) {
             // move the player up
             move_players_places_up_and_down[i] = (Math.round((move_players_places_up_and_down[i] + move_up_and_down_speed) * 100)/100);
