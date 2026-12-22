@@ -3208,7 +3208,7 @@ function myScoresDisplay () {
                 ctx.fillText("Checking server connection" + dots_animate[(seconds % dots_animate.length)] + "  validating host session", server_message_x_pos, server_message_y_pos);
             } else {
                 ctx.fillStyle = 'rgb(174, 4, 4)';
-                ctx.fillText("Server is Shutdown! Unable to connect... Error...", server_message_x_pos, server_message_y_pos);
+                ctx.fillText("Failure... Error!", server_message_x_pos, server_message_y_pos);
             }
         } else {
             x_shift = 27;
@@ -7440,8 +7440,8 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 64;
-    const amount_of_question_in_level_2 = 131;
+    const amount_of_question_in_level_1 = 69;
+    const amount_of_question_in_level_2 = 136;
     const amount_of_question_in_level_3 = 79;
     const amount_of_question_in_level_4 = 55;
 
@@ -7970,6 +7970,46 @@ function level_1_Questions () {
         answer3.innerText += `most of them   `;
         answer4.innerText += `all of them  `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 65) {
+        question.innerText = `Who replaced Judas as one of the 12 original disciples?  `;
+        answer1.innerText += `Matthias   `;
+        answer2.innerText += `Joseph  `;
+        answer3.innerText += `Barsabas   `;
+        answer4.innerText += `Justus  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 66) {
+        question.innerText = `What was the first animal that Noah sent out of the ark?  `;
+        answer1.innerText += `a raven   `;
+        answer2.innerText += `a dove  `;
+        answer3.innerText += `a pigeon   `;
+        answer4.innerText += `an eagle  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 67) {
+        question.innerText = `What was the second animal that Noah sent out of the ark?  `;
+        answer1.innerText += `a raven   `;
+        answer2.innerText += `a dove  `;
+        answer3.innerText += `a pigeon   `;
+        answer4.innerText += `an eagle  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 68) {
+        question.innerText = `What was the third animal that Noah sent out of the ark?  `;
+        answer1.innerText += `a raven   `;
+        answer2.innerText += `a dove  `;
+        answer3.innerText += `a pigeon   `;
+        answer4.innerText += `an eagle  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 69) {
+        question.innerText = `What was the fourth animal that Noah sent out of the ark?  `;
+        answer1.innerText += `a raven   `;
+        answer2.innerText += `a dove  `;
+        answer3.innerText += `a pigeon   `;
+        answer4.innerText += `an eagle  `;
+        correct_answer = 2;
     }
     
 }
@@ -9023,6 +9063,46 @@ function level_2_Questions () {
         answer3.innerText += `7 month and 17th day   `;
         answer4.innerText += `2 month and 5th day  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 132) {
+        question.innerText = `Who was Gamaliel  `;
+        answer1.innerText += `A Sadducee   `;
+        answer2.innerText += `A Pharisee  `;
+        answer3.innerText += `A fisherman   `;
+        answer4.innerText += `A tax collector  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 133) {
+        question.innerText = `Who was Theudas  `;
+        answer1.innerText += `A Sadducee   `;
+        answer2.innerText += `A Pharisee  `;
+        answer3.innerText += `A leader   `;
+        answer4.innerText += `A shepherd  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 134) {
+        question.innerText = `On which day were the tops of the mountains seen?  `;
+        answer1.innerText += `1st day of the 10 month   `;
+        answer2.innerText += `2nd day of the 5th month  `;
+        answer3.innerText += `3rd day of the 3rd month   `;
+        answer4.innerText += `4th day of the 1st month  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 135) {
+        question.innerText = `On which date did Noah remove the covering of the ark?  `;
+        answer1.innerText += `1st day of the 10 month   `;
+        answer2.innerText += `1st day of the 5th month  `;
+        answer3.innerText += `1st day of the 3rd month   `;
+        answer4.innerText += `1st day of the 1st month  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 136) {
+        question.innerText = `On which date did Noah and his family exit the ark?  `;
+        answer1.innerText += `2nd month and 13th day   `;
+        answer2.innerText += `2nd month and 27th day  `;
+        answer3.innerText += `5th month and 6th day   `;
+        answer4.innerText += `5th month and 20th day  `;
+        correct_answer = 2;
     }
     
 }
