@@ -7666,9 +7666,9 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 69;
-    const amount_of_question_in_level_2 = 136;
-    const amount_of_question_in_level_3 = 79;
+    const amount_of_question_in_level_1 = 75;
+    const amount_of_question_in_level_2 = 164;
+    const amount_of_question_in_level_3 = 82;
     const amount_of_question_in_level_4 = 55;
 
 
@@ -10239,6 +10239,30 @@ function level_3_Questions () {
         answer3.innerText += `46 `;
         answer4.innerText += `49 `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 80) {
+        question.innerText = `How many verses are in Exodus 29? `;
+        answer1.innerText += `40 `;
+        answer2.innerText += `43 `;
+        answer3.innerText += `46 `;
+        answer4.innerText += `49 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 81) {
+        question.innerText = `How many verses are in Exodus 30? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `32 `;
+        answer3.innerText += `35 `;
+        answer4.innerText += `38 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 82) {
+        question.innerText = `How many verses are in Exodus 31? `;
+        answer1.innerText += `18 `;
+        answer2.innerText += `21 `;
+        answer3.innerText += `24 `;
+        answer4.innerText += `27 `;
+        correct_answer = 1;
     }
 }
 
