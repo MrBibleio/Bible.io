@@ -701,6 +701,11 @@ because they are not theh same thing, at least the parameters aren't */
     border-radius: 10px;
 }
 
+.world-records-name:hover {
+    background-color: black;
+    color:white;
+}
+
 .news {
     /* background-color: #bebebe; */
     position: static;

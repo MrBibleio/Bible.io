@@ -7666,7 +7666,7 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 75;
+    const amount_of_question_in_level_1 = 76;
     const amount_of_question_in_level_2 = 164;
     const amount_of_question_in_level_3 = 82;
     const amount_of_question_in_level_4 = 55;
@@ -8283,6 +8283,14 @@ function level_1_Questions () {
         answer2.innerText += `Rebecca   `;
         answer3.innerText += `Chana   `;
         answer4.innerText += `Michal  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 76) {
+        question.innerText = `Which man in the Bible almost sacrificed their son?  `;
+        answer1.innerText += `Abraham   `;
+        answer2.innerText += `Jacob   `;
+        answer3.innerText += `David   `;
+        answer4.innerText += `Isaac  `;
         correct_answer = 1;
     }
     
