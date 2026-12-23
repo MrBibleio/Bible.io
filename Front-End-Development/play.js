@@ -8237,6 +8237,30 @@ function level_1_Questions () {
         answer4.innerText += `an eagle  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 70) {
+        question.innerText = `Which women decided to follow Naomi everywhere?  `;
+        answer1.innerText += `Ruth   `;
+        answer2.innerText += `Orphah  `;
+        answer3.innerText += `Mahlon   `;
+        answer4.innerText += `Chilion  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 71) {
+        question.innerText = `Which woman sheltered Israelite spies?  `;
+        answer1.innerText += `Jehosheba   `;
+        answer2.innerText += `Puah  `;
+        answer3.innerText += `Rahab   `;
+        answer4.innerText += `Abigail  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 72) {
+        question.innerText = `What was the name of King Xerxes first wife?  `;
+        answer1.innerText += `Queen Esther   `;
+        answer2.innerText += `Queen Vashti  `;
+        answer3.innerText += `Queen Hadassah   `;
+        answer4.innerText += `Queen Bathsheba  `;
+        correct_answer = 2;
+    }
     
 }
 
@@ -9329,6 +9353,14 @@ function level_2_Questions () {
         answer3.innerText += `5th month and 6th day   `;
         answer4.innerText += `5th month and 20th day  `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 137) {
+        question.innerText = `When Naomi came to Bethlehem, what did she tell them to call her?  `;
+        answer1.innerText += `Lo-Ruhamah   `;
+        answer2.innerText += `Mahershalalhashbaz  `;
+        answer3.innerText += `Beriah   `;
+        answer4.innerText += `Mara  `;
+        correct_answer = 4;
     }
     
 }
