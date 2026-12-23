@@ -418,10 +418,12 @@ it blends in with the short story rounded edge box display */
     /* line-height: 2; */
 }
 
-.bibleio-devs-one-line {
+.bibleio-devs-one-line-automatic-new-line-jump {
     display: flex;
     flex-direction: row;
     gap: 20px;
+    /* instead of me making it all go onto a new line, flex wrap makes the stuff jump onto a new line once it reaches the end */
+    flex-wrap:wrap
 }
 
 .bibleio-dev {
