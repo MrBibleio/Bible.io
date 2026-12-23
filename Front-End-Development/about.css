@@ -438,7 +438,8 @@ it blends in with the short story rounded edge box display */
 }
 
 .bibleio-dev {
-    background-color: #d6d6d6;
+    /* background-color: #d6d6d6; */
+    background-color: rgba(255, 255, 112, 0.5);
     padding: 10px;
     border-radius: 20px;
     align-items: center;
@@ -449,10 +450,13 @@ it blends in with the short story rounded edge box display */
     height: 300px;
     border: 5px solid rgba(0, 0, 0, 0.5);
     box-shadow: black 0px 0px 5px;
+    transition: 0.3s;
 }
 
 .bibleio-dev:hover {
-    filter: brightness(110%);
+    filter: brightness(160%);
+    border-radius: 200px;
+    padding: 20px;
     /* cursor: pointer; */
 }
 
@@ -474,7 +478,7 @@ it blends in with the short story rounded edge box display */
     font-size: 20px;
     text-shadow: black 0.5px 0.5px 3px,
                  black 0.5px 0.5px 3px;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(0, 0, 0, 0.8);
     padding: 3px 6px;
     border-radius: 20px;
 }

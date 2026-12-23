@@ -1823,8 +1823,9 @@ function display_date() {
     }
 
     var date_display = format_date_display();
+    const background_date_rect_width = (date_display.toString().length * 11);
     ctx.fillStyle = 'rgb(83, 83, 83)';
-    ctx.fillRect(0, 0, 390, 30);
+    ctx.fillRect(0, 0, background_date_rect_width, 30);
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(255, 255, 255)';
 

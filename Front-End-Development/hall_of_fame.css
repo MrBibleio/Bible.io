@@ -532,6 +532,30 @@ because they are not theh same thing, at least the parameters aren't */
     /* background: linear-gradient(180deg, #eae9e8, #a4a4a3); */
     /* padding: 10px 120px; */
 }
+
+
+#members-display {
+    background-color: black;
+    color:white;
+    padding: 0px 4px;
+    border-radius: 10px;
+}
+
+#members-display:hover {
+    filter: brightness(150%);
+}
+
+#online-display {
+    background-color: black;
+    color:white;
+    padding: 0px 4px;
+    border-radius: 10px;
+}
+
+#online-display:hover {
+    filter: brightness(150%);
+}
+
 #walking-with-Jesus {
     /* background-color: #614102; */
     background: linear-gradient(180deg, #c18103, #644e05);
