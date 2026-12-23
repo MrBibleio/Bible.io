@@ -8269,6 +8269,22 @@ function level_1_Questions () {
         answer4.innerText += `God with us  `;
         correct_answer = 4;
     }
+    if (randomQuestion == 74) {
+        question.innerText = `Who was the wisest man in the Bible?  `;
+        answer1.innerText += `Darda   `;
+        answer2.innerText += `Heman   `;
+        answer3.innerText += `Solomon   `;
+        answer4.innerText += `Ethan  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 75) {
+        question.innerText = `What was Moses' sister's name?  `;
+        answer1.innerText += `Miriam   `;
+        answer2.innerText += `Rebecca   `;
+        answer3.innerText += `Chana   `;
+        answer4.innerText += `Michal  `;
+        correct_answer = 1;
+    }
     
 }
 
@@ -9528,6 +9544,62 @@ function level_2_Questions () {
         answer2.innerText += `No mercy  `;
         answer3.innerText += `In Tragedy   `;
         answer4.innerText += `Not my people  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 158) {
+        question.innerText = `What does the name Beriah mean?  `;
+        answer1.innerText += `Swift to the spoil   `;
+        answer2.innerText += `No mercy  `;
+        answer3.innerText += `In Tragedy   `;
+        answer4.innerText += `Not my people  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 159) {
+        question.innerText = `What does the name Lo-Ruhamah mean?  `;
+        answer1.innerText += `Swift to the spoil   `;
+        answer2.innerText += `No mercy  `;
+        answer3.innerText += `In Tragedy   `;
+        answer4.innerText += `Not my people  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 160) {
+        question.innerText = `What does the name Maher-Shalal-Hash-Baz mean?  `;
+        answer1.innerText += `Swift to the spoil   `;
+        answer2.innerText += `No mercy  `;
+        answer3.innerText += `In Tragedy   `;
+        answer4.innerText += `Not my people  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 161) {
+        question.innerText = `And it shall come to pass at that day, that I will break the bow of Israel in the valley of ______  `;
+        answer1.innerText += `Hebron   `;
+        answer2.innerText += `Jezreel  `;
+        answer3.innerText += `Beersheba   `;
+        answer4.innerText += `Dan  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 162) {
+        question.innerText = `What was the name of Hosea's wife?  `;
+        answer1.innerText += `Selah   `;
+        answer2.innerText += `Hulda  `;
+        answer3.innerText += `Jemimah   `;
+        answer4.innerText += `Gomer  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 163) {
+        question.innerText = `What was the name of Gomer's father?  `;
+        answer1.innerText += `Keziah   `;
+        answer2.innerText += `Atarah  `;
+        answer3.innerText += `Diblaim   `;
+        answer4.innerText += `Reuel  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 164) {
+        question.innerText = `Which of these was not a daughter of Job?  `;
+        answer1.innerText += `Jerusha   `;
+        answer2.innerText += `Keziah  `;
+        answer3.innerText += `Keren-Happuch   `;
+        answer4.innerText += `Jemimah  `;
         correct_answer = 4;
     }
     
