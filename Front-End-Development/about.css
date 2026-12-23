@@ -464,6 +464,7 @@ it blends in with the short story rounded edge box display */
 .bibleio-dev img {
     place-self: center;
     background-color: #ffffff;
+    border-radius: 70px;
 }
 
 #dev-name {
