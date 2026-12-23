@@ -439,7 +439,8 @@ it blends in with the short story rounded edge box display */
 
 .bibleio-dev {
     /* background-color: #d6d6d6; */
-    background-color: rgba(255, 255, 112, 0.5);
+    /* background-color: rgba(160, 165, 179, 0.5); */
+    background: linear-gradient(rgba(84, 87, 95, 0.5), rgba(255, 255, 255, 0.5));
     padding: 10px;
     border-radius: 20px;
     align-items: center;
