@@ -9362,6 +9362,118 @@ function level_2_Questions () {
         answer4.innerText += `Mara  `;
         correct_answer = 4;
     }
+    if (randomQuestion == 138) {
+        question.innerText = `What does the name Benjamin mean?  `;
+        answer1.innerText += `Son of the right hand   `;
+        answer2.innerText += `Heard  `;
+        answer3.innerText += `Dwelling   `;
+        answer4.innerText += `Honor  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 139) {
+        question.innerText = `What does the name Reuben mean?  `;
+        answer1.innerText += `Behold, a son   `;
+        answer2.innerText += `Heard  `;
+        answer3.innerText += `Honor   `;
+        answer4.innerText += `Attached  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 140) {
+        question.innerText = `What does the name Simeon mean?  `;
+        answer1.innerText += `Behold, a son   `;
+        answer2.innerText += `Heard  `;
+        answer3.innerText += `Wrestling   `;
+        answer4.innerText += `Praise  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 141) {
+        question.innerText = `What does the name Samuel mean?  `;
+        answer1.innerText += `God heard   `;
+        answer2.innerText += `Blessing  `;
+        answer3.innerText += `Wrestling   `;
+        answer4.innerText += `Saved  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 142) {
+        question.innerText = `What does the name Levi mean?  `;
+        answer1.innerText += `a troop comes   `;
+        answer2.innerText += `Judging  `;
+        answer3.innerText += `Wrestling   `;
+        answer4.innerText += `Attached  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 143) {
+        question.innerText = `What does the name Judah mean?  `;
+        answer1.innerText += `a troop comes   `;
+        answer2.innerText += `Judging  `;
+        answer3.innerText += `Wrestling   `;
+        answer4.innerText += `Praise  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 144) {
+        question.innerText = `What does the name Dan mean?  `;
+        answer1.innerText += `a troop comes   `;
+        answer2.innerText += `Judging  `;
+        answer3.innerText += `Wrestling   `;
+        answer4.innerText += `Blessed  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 145) {
+        question.innerText = `What does the name Naphtali mean?  `;
+        answer1.innerText += `a troop comes   `;
+        answer2.innerText += `Praise`;
+        answer3.innerText += `Wrestling   `;
+        answer4.innerText += `Blessed  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 146) {
+        question.innerText = `What does the name Gad mean?  `;
+        answer1.innerText += `a troop comes   `;
+        answer2.innerText += `Dwelling`;
+        answer3.innerText += `Wages   `;
+        answer4.innerText += `Blessed  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 147) {
+        question.innerText = `What does the name Asher mean?  `;
+        answer1.innerText += `the name has no meaning   `;
+        answer2.innerText += `Dwelling`;
+        answer3.innerText += `Wages   `;
+        answer4.innerText += `Blessed  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 148) {
+        question.innerText = `What does the name Issachar  mean?  `;
+        answer1.innerText += `the name has no meaning   `;
+        answer2.innerText += `Adding`;
+        answer3.innerText += `Wages   `;
+        answer4.innerText += `Blessed  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 149) {
+        question.innerText = `What does the name Zebulun  mean?  `;
+        answer1.innerText += `the name has no meaning   `;
+        answer2.innerText += `Adding`;
+        answer3.innerText += `Attached   `;
+        answer4.innerText += `Dwelling  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 150) {
+        question.innerText = `What does the name Dinah  mean?  `;
+        answer1.innerText += `the name has no meaning   `;
+        answer2.innerText += `Adding`;
+        answer3.innerText += `Judging   `;
+        answer4.innerText += `Behold, a son  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 151) {
+        question.innerText = `What does the name Joseph  mean?  `;
+        answer1.innerText += `Reward   `;
+        answer2.innerText += `Praise`;
+        answer3.innerText += `Adding   `;
+        answer4.innerText += `the name has no meaning  `;
+        correct_answer = 3;
+    }
     
 }
 
