@@ -8261,6 +8261,14 @@ function level_1_Questions () {
         answer4.innerText += `Queen Bathsheba  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 73) {
+        question.innerText = `What does the name Immanuel mean?  `;
+        answer1.innerText += `Christ the King   `;
+        answer2.innerText += `Son of God   `;
+        answer3.innerText += `Forgiven   `;
+        answer4.innerText += `God with us  `;
+        correct_answer = 4;
+    }
     
 }
 
@@ -9443,7 +9451,7 @@ function level_2_Questions () {
         correct_answer = 4;
     }
     if (randomQuestion == 148) {
-        question.innerText = `What does the name Issachar  mean?  `;
+        question.innerText = `What does the name Issachar mean?  `;
         answer1.innerText += `the name has no meaning   `;
         answer2.innerText += `Adding`;
         answer3.innerText += `Wages   `;
@@ -9451,7 +9459,7 @@ function level_2_Questions () {
         correct_answer = 3;
     }
     if (randomQuestion == 149) {
-        question.innerText = `What does the name Zebulun  mean?  `;
+        question.innerText = `What does the name Zebulun mean?  `;
         answer1.innerText += `the name has no meaning   `;
         answer2.innerText += `Adding`;
         answer3.innerText += `Attached   `;
@@ -9459,7 +9467,7 @@ function level_2_Questions () {
         correct_answer = 4;
     }
     if (randomQuestion == 150) {
-        question.innerText = `What does the name Dinah  mean?  `;
+        question.innerText = `What does the name Dinah mean?  `;
         answer1.innerText += `the name has no meaning   `;
         answer2.innerText += `Adding`;
         answer3.innerText += `Judging   `;
@@ -9467,12 +9475,60 @@ function level_2_Questions () {
         correct_answer = 1;
     }
     if (randomQuestion == 151) {
-        question.innerText = `What does the name Joseph  mean?  `;
+        question.innerText = `What does the name Joseph mean?  `;
         answer1.innerText += `Reward   `;
         answer2.innerText += `Praise`;
         answer3.innerText += `Adding   `;
         answer4.innerText += `the name has no meaning  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 152) {
+        question.innerText = `What does the name Bethel mean?  `;
+        answer1.innerText += `good health   `;
+        answer2.innerText += `seen by God`;
+        answer3.innerText += `love of God   `;
+        answer4.innerText += `House of God  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 153) {
+        question.innerText = `What does the name Allon Bachuth mean?  `;
+        answer1.innerText += `Terebinth of weeping   `;
+        answer2.innerText += `son of sorrow   `;
+        answer3.innerText += `Shadow of Death   `;
+        answer4.innerText += `Hill of sorrow  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 154) {
+        question.innerText = `What does the name Ben-Oni mean?  `;
+        answer1.innerText += `He causes pain   `;
+        answer2.innerText += `No glory`;
+        answer3.innerText += `Son of my sorrow   `;
+        answer4.innerText += `the name has no meaning  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 155) {
+        question.innerText = `What does the name Ichabod mean?  `;
+        answer1.innerText += `He causes pain   `;
+        answer2.innerText += `No glory`;
+        answer3.innerText += `Son of my sorrow   `;
+        answer4.innerText += `the name has no meaning  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 156) {
+        question.innerText = `What does the name Jabez mean?  `;
+        answer1.innerText += `He causes pain   `;
+        answer2.innerText += `No glory   `;
+        answer3.innerText += `Son of my sorrow   `;
+        answer4.innerText += `the name has no meaning  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 157) {
+        question.innerText = `What does the name Lo-Ammi mean?  `;
+        answer1.innerText += `Swift to the spoil   `;
+        answer2.innerText += `No mercy  `;
+        answer3.innerText += `In Tragedy   `;
+        answer4.innerText += `Not my people  `;
+        correct_answer = 4;
     }
     
 }
