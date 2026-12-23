@@ -6787,10 +6787,13 @@ function draw_All_Players () {
         // rotates text -90 degrees
         ctx.rotate((-90 * Math.PI) / 180);
 
+        /* because everything is rotates -90 degrees, the placement pusher goes in the x axis and it has to be multiplied by negative 1 */
+        const point_y_pos_placement = (-1 * (move_players_places_up_and_down[index_loop] * y_bibletars_box_spacing));
+
         ctx.fillStyle = 'rgba(255, 0, 0, 1)';
-        ctx.fillRect(-23, -25, 106, 40);
+        ctx.fillRect(-23 + point_y_pos_placement, -25, 106, 40);
         ctx.fillStyle = 'rgba(0, 119, 255, 1)';
-        ctx.fillRect(-21, -23, 102, 36);
+        ctx.fillRect(-21 + point_y_pos_placement, -23, 102, 36);
 
         ctx.font = "19px Arial";
         ctx.fillStyle = 'rgb(255, 255, 255)';
@@ -6806,8 +6809,8 @@ function draw_All_Players () {
         var bolden_text = 6;
         for (let i = 0; i < bolden_text; i++) {
             // draws the rectangle centered on the new (0,0) origin
-            ctx.fillText(live_message, -13, 2);
-            ctx.strokeText(live_message, -13, 2);
+            ctx.fillText(live_message, -13 + point_y_pos_placement, 2);
+            ctx.strokeText(live_message, -13 + point_y_pos_placement, 2);
         }
         // 5. Restore the context to its original state so future drawings aren't rotated
         ctx.restore();
@@ -6817,6 +6820,8 @@ function draw_All_Players () {
         ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
+
+        // console.log((move_players_places_up_and_down[index_loop] * y_bibletars_box_spacing));
     }
 
 
@@ -6969,8 +6974,10 @@ function draw_All_Players () {
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
 
-        
-        point_to_me(30, 100);
+        if (i == 0) {
+            // I'm always the first one drawn
+            point_to_me(30, 100, i);
+        }
         
 
 
