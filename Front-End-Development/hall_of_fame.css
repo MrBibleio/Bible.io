@@ -647,6 +647,7 @@ because they are not theh same thing, at least the parameters aren't */
 }
 
 .world-records-box {
+    position: relative;
     padding: 15px 10px;
     background-color: #8bb2ba;
     border-radius: 10px;
@@ -655,11 +656,34 @@ because they are not theh same thing, at least the parameters aren't */
     border: 2px ridge black;
     box-shadow: inset rgb(255, 255, 255) 0px 0px 10px;
     /* overflow: auto; */
+    /* sits infront of the after */
+    z-index: 0;
+    overflow: hidden;
+    transition: 300ms;
+}
+
+.world-records-box::after {
+    content: '';
+    background: linear-gradient(yellow, orange);
+    height: 100%;
+    width: 0px;
+    left: 0;
+    top: 0;
+    position: absolute;
+    z-index: -1;
+    border-radius: 10px;
+    transition: 1s ease-in-out;
+    /* transition: 1s; */
+}
+.world-records-box:hover::after {
+    width: 100%;
 }
 
 .world-records-box:hover {
     filter: brightness(120%);
     cursor: pointer;
+    border-radius: 50px;
+    border: 3px solid rgba(0, 0, 0, 0.5);
 }
 
 .world-records-score {
