@@ -6779,6 +6779,46 @@ function draw_All_Players () {
     results_shift_x = 0;
     results_shift_y = 0;
 
+    function point_to_me(x, y, index_loop) {
+        // save the current state of the canvas context
+        ctx.save();
+        // moves the origin (0,0) to the (x,y)
+        ctx.translate(x, y);
+        // rotates text -90 degrees
+        ctx.rotate((-90 * Math.PI) / 180);
+
+        ctx.fillStyle = 'rgba(255, 0, 0, 1)';
+        ctx.fillRect(-23, -25, 106, 40);
+        ctx.fillStyle = 'rgba(0, 119, 255, 1)';
+        ctx.fillRect(-21, -23, 102, 36);
+
+        ctx.font = "19px Arial";
+        ctx.fillStyle = 'rgb(255, 255, 255)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+        const live_message = "This is ME";
+        
+        // black shadow add
+        ctx.shadowColor = "black";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        var bolden_text = 6;
+        for (let i = 0; i < bolden_text; i++) {
+            // draws the rectangle centered on the new (0,0) origin
+            ctx.fillText(live_message, -13, 2);
+            ctx.strokeText(live_message, -13, 2);
+        }
+        // 5. Restore the context to its original state so future drawings aren't rotated
+        ctx.restore();
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+    }
+
 
     var amount_of_players_to_show;
     if (my_game.num_of_people_in_room <= 1) {
@@ -6826,23 +6866,11 @@ function draw_All_Players () {
              useless extra decimals */
             move_players_places_up_and_down[live_places_organized[i]] = i;
         } else if (move_players_places_up_and_down[live_places_organized[i]] < i) {
-            // move the player up
+            // move the player up - rounds numberr to 2 decimal places
             move_players_places_up_and_down[live_places_organized[i]] = (Math.round((move_players_places_up_and_down[live_places_organized[i]] + move_up_and_down_speed) * 100)/100);
-            // move_players_places_up_and_down[i] += move_up_and_down_speed;
-
-            // prevents jittering and makes decimal places clean
-            // move_players_places_up_and_down[i] *= 100;
-            // move_players_places_up_and_down[i] = Math.round(move_players_places_up_and_down[i]);
-            // move_players_places_up_and_down[i] /= 100;
         } else if (move_players_places_up_and_down[[live_places_organized[i]]] > i) {
-            // move the player down
+            // move the player down - rounds numberr to 2 decimal places
             move_players_places_up_and_down[live_places_organized[i]] = (Math.round((move_players_places_up_and_down[live_places_organized[i]] - move_up_and_down_speed) * 100)/100);
-            // move_players_places_up_and_down[i] -= move_up_and_down_speed;
-
-            // prevents jittering and makes decimal places clean
-            // move_players_places_up_and_down[i] *= 100;
-            // move_players_places_up_and_down[i] = Math.round(move_players_places_up_and_down[i]);
-            // move_players_places_up_and_down[i] /= 100;
         }
     }
     // console.log("Move players up and down: " + move_players_places_up_and_down);
@@ -6940,6 +6968,9 @@ function draw_All_Players () {
         ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
+
+        
+        point_to_me(30, 100);
         
 
 
