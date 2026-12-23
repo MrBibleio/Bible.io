@@ -6889,7 +6889,7 @@ function draw_All_Players () {
         }
     }
     order_players_indexes_from_highest_points_to_lowest_points();
-    const move_up_and_down_speed = 0.05;
+    const move_up_and_down_speed = 0.1;
     for (let i = 0; i < amount_of_players_to_show; i++) {
         const diff = Math.abs(move_players_places_up_and_down[live_places_organized[i]] - i);
         if (diff <= move_up_and_down_speed) {
