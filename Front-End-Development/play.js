@@ -6829,7 +6829,7 @@ function draw_All_Players () {
         
         // black shadow add
         ctx.shadowColor = "black";
-        ctx.shadowBlur = 4;
+        ctx.shadowBlur = 3;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
         
@@ -6921,9 +6921,13 @@ function draw_All_Players () {
         // ctx.fillRect(44, y_baseline - 3 + (i * y_bibletars_box_spacing), 302, 106);
         // back box
         var gradient = ctx.createLinearGradient(0, y_baseline - 2 + (i * y_bibletars_box_spacing), 0, y_baseline - 2 + (i * y_bibletars_box_spacing) + 104);
-        gradient.addColorStop(0, 'rgba(223, 226, 228, 0.3)');     // Start color (0%)
-        gradient.addColorStop(1, 'rgba(157, 147, 124, 0.3)');    // End color (100%)
-        ctx.fillStyle = gradient;
+        if (my_game.questions_wrong[i] < max_questions_wrong_in_game) {
+            gradient.addColorStop(0, 'rgba(223, 226, 228, 0.3)');     // Start color (0%)
+            gradient.addColorStop(1, 'rgba(157, 147, 124, 0.3)');    // End color (100%)
+            ctx.fillStyle = gradient;
+        } else {
+            ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
+        }
         ctx.fillRect(45, y_baseline - 2 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing), 300, 104);
         
         // black shadow remove
@@ -6987,14 +6991,19 @@ function draw_All_Players () {
 
 
         // wrong display | black shadow add
-        ctx.shadowColor = "black";
+        ctx.shadowColor = "white";
         ctx.shadowBlur = 3;
-        ctx.shadowOffsetX = 2;
-        ctx.shadowOffsetY = 2;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
         var wrong_x_spacing = 25;
-        for (let j = 0; j < my_game.questions_wrong[i]; j++) {
-            ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing), y_baseline + 40 + 2 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing), 17, 17);
+        
+        var bolden_text = 10;
+        for (let k = 0; k < bolden_text; k++) {
+            for (let j = 0; j < my_game.questions_wrong[i]; j++) {
+                ctx.drawImage(img_wrong, 175 + (j * wrong_x_spacing), y_baseline + 40 + 2 + (move_players_places_up_and_down[i] * y_bibletars_box_spacing), 17, 17);
+            }
         }
+
         // black shadow remove
         ctx.shadowColor = "white";
         ctx.shadowBlur = 0;
