@@ -286,6 +286,13 @@ to the parent assuming the parent is position relative */
     place-items: center;
 }
 
+.guess-redirect-side-to-side {
+    display: flex;
+    place-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
 #guest-redirect button {
     transition: 0.3s ease;
     background-color: white;
