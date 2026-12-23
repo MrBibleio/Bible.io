@@ -881,11 +881,13 @@ async function makePost_or_Patch_Request_hall_of_fame() {
         
         const data = await response.json(); // Parse the JSON response from the server
         console.log(data);
+        online = data.online;
         /* I don't know why, but for some reason, data.online cannot be accessed 
         in the hall of fame patch request call */
         // online = data.online;
     } catch (error) {
         console.error('Error making PATCH request:', error.message);
+        online = 0; // helps user know that there is a connection issue and they are playing offline now
     }
 }
 
@@ -931,7 +933,8 @@ async function makeA_Patch_Request_figure_out_how_many_people_are_online() {
      */
     online_measures_and_rules();
   } catch (error) {
-    console.error('Error making GET request:', error);
+    console.error('Error making PATCH request:', error);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 
 
@@ -971,6 +974,7 @@ async function makePost_or_Patch_Request_online() {
     online = data.online;
   } catch (error) {
     console.error('Error making PATCH request:', error.message);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 }
 
@@ -1247,10 +1251,11 @@ async function makeA_Patch_Request_entered_waiting_room_data() {
     
     
   } catch (error) {
-    console.error('Error making GET request:', error);
+    console.error('Error making PATCH request:', error);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 
-  console.log("If there was no error in the GET request, the game should be fully prepared and all data should have by this time already been retrieved! Please note that this does NOT mean that the request was successful, it just means that the fetch has ended");
+  console.log("If there was no error in the PATCH request, the game should be fully prepared and all data should have by this time already been retrieved! Please note that this does NOT mean that the request was successful, it just means that the fetch has ended");
   game_is_prepared = true;
 }
 
@@ -1306,13 +1311,14 @@ async function makePost_or_Patch_Request_waiting_room_edits() {
     
     const data = await response.json(); // Parse the JSON response from the server
     console.log(data);
-
+    online = data.online;
     
     
 
 
   } catch (error) {
     console.error('Error making PATCH request:', error.message);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 }
 
@@ -4260,7 +4266,8 @@ async function makeA_Patch_Request_check_whether_to_clean_room() {
     }
     
   } catch (error) {
-    console.error('Error making GET request:', error);
+    console.error('Error making PATCH request:', error);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 
 
@@ -4300,11 +4307,12 @@ async function makePost_or_Patch_Request_issue_clean() {
     
     const data = await response.json(); // Parse the JSON response from the server
     console.log(data);
-    
+    online = data.online;
 
 
   } catch (error) {
     console.error('Error making PATCH request:', error.message);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 }
 
@@ -4362,6 +4370,7 @@ async function makePost_or_Patch_Request_in_game_data_edits() {
 
   } catch (error) {
     console.error('Error making PATCH request:', error.message);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 }
 
@@ -4428,7 +4437,8 @@ async function makeA_Patch_Request_to_see_waiting_room_data_frequently() {
 
     
   } catch (error) {
-    console.error('Error making GET request:', error);
+    console.error('Error making PATCH request:', error);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 
 
@@ -4466,11 +4476,12 @@ async function makePost_or_Patch_Request_set_room_to_closed() {
     
     const data = await response.json(); // Parse the JSON response from the server
     console.log(data);
-    
+    online = data.online;
 
 
   } catch (error) {
     console.error('Error making PATCH request:', error.message);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 }
 
@@ -6790,9 +6801,25 @@ function draw_All_Players () {
         /* because everything is rotates -90 degrees, the placement pusher goes in the x axis and it has to be multiplied by negative 1 */
         const point_y_pos_placement = (-1 * (move_players_places_up_and_down[index_loop] * y_bibletars_box_spacing));
 
+        // back layer color
         ctx.fillStyle = 'rgba(255, 0, 0, 1)';
         ctx.fillRect(-23 + point_y_pos_placement, -25, 106, 40);
-        ctx.fillStyle = 'rgba(0, 119, 255, 1)';
+
+        var gradient = ctx.createLinearGradient(0, -23, 0, -23 + 36);
+        if (i_am_a_boy == true) {
+            gradient.addColorStop(0, 'rgb(0, 59, 127)');     // Start color (0%)
+            gradient.addColorStop(1, 'rgba(0, 119, 255,1)');    // End color (100%)
+        } else {
+            if (i_am_a_girl == true) {
+                gradient.addColorStop(0, 'rgb(188, 0, 157)');     // Start color (0%)
+                gradient.addColorStop(1, 'rgba(255, 0, 212, 1)');    // End color (100%)
+            }
+        }
+
+        // ctx.fillStyle = 'rgba(0, 119, 255, 1)';
+        
+        // front layer color
+        ctx.fillStyle = gradient;
         ctx.fillRect(-21 + point_y_pos_placement, -23, 102, 36);
 
         ctx.font = "19px Arial";
@@ -10603,7 +10630,8 @@ async function makeA_Patch_Request_updating_online_frequently() {
     // need to save everyone's digital footprint
     save_Data_to_Local_or_Session_Storage();
   } catch (error) {
-    console.error('Error making GET request:', error);
+    console.error('Error making PATCH request:', error);
+    online = 0; // helps user know that there is a connection issue and they are playing offline now
   }
 
 }
