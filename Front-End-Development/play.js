@@ -6819,24 +6819,24 @@ function draw_All_Players () {
     order_players_indexes_from_highest_points_to_lowest_points();
     const move_up_and_down_speed = 0.05;
     for (let i = 0; i < amount_of_players_to_show; i++) {
-        const diff = Math.abs(live_places_organized[i] - move_players_places_up_and_down[i]);
+        const diff = Math.abs(move_players_places_up_and_down[live_places_organized[i]] - i);
         if (diff <= move_up_and_down_speed) {
             /* helps prevent jittering when the difference is minisucle especially because JavaScript adds a lot of
              these weird extra decimals even you add something like 0.1 or 0.05, it floods the number with a bunch of
              useless extra decimals */
-            move_players_places_up_and_down[i] = live_places_organized[i];
-        } else if (move_players_places_up_and_down[i] < live_places_organized[i]) {
+            move_players_places_up_and_down[live_places_organized[i]] = i;
+        } else if (move_players_places_up_and_down[live_places_organized[i]] < i) {
             // move the player up
-            move_players_places_up_and_down[i] = (Math.round((move_players_places_up_and_down[i] + move_up_and_down_speed) * 100)/100);
+            move_players_places_up_and_down[live_places_organized[i]] = (Math.round((move_players_places_up_and_down[live_places_organized[i]] + move_up_and_down_speed) * 100)/100);
             // move_players_places_up_and_down[i] += move_up_and_down_speed;
 
             // prevents jittering and makes decimal places clean
             // move_players_places_up_and_down[i] *= 100;
             // move_players_places_up_and_down[i] = Math.round(move_players_places_up_and_down[i]);
             // move_players_places_up_and_down[i] /= 100;
-        } else if (move_players_places_up_and_down[i] > live_places_organized[i]) {
+        } else if (move_players_places_up_and_down[[live_places_organized[i]]] > i) {
             // move the player down
-            move_players_places_up_and_down[i] = (Math.round((move_players_places_up_and_down[i] - move_up_and_down_speed) * 100)/100);
+            move_players_places_up_and_down[live_places_organized[i]] = (Math.round((move_players_places_up_and_down[live_places_organized[i]] - move_up_and_down_speed) * 100)/100);
             // move_players_places_up_and_down[i] -= move_up_and_down_speed;
 
             // prevents jittering and makes decimal places clean
@@ -6845,9 +6845,9 @@ function draw_All_Players () {
             // move_players_places_up_and_down[i] /= 100;
         }
     }
-    console.log("Move players up and down: " + move_players_places_up_and_down);
-    console.log("Live places organized: " + live_places_organized);
-    console.log("Live points recreated: " +  live_points_recreated);
+    // console.log("Move players up and down: " + move_players_places_up_and_down);
+    // console.log("Live places organized: " + live_places_organized);
+    // console.log("Live points recreated: " +  live_points_recreated);
 
     for (let i = 0; i < amount_of_players_to_show; i++) {
 
