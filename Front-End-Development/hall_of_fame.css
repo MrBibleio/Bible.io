@@ -640,6 +640,10 @@ because they are not theh same thing, at least the parameters aren't */
     max-width: 100%;
     overflow-x: auto;
     flex-shrink: 0;
+    /* helps stuff jump onto the next line if it reaches the end */
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
 }
 
 .world-records-box {
