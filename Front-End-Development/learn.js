@@ -1571,7 +1571,7 @@ function myBibletar () {
             if (specific_drawing == 6) {
                 my_pixels_height -= 4;
                 x_pos_ribp -= 5;
-                y_pos_ribp += 0;
+                y_pos_ribp += 3;
                 increase_width_by = 1.0;
             }
             if (specific_drawing == 8) {
@@ -1581,14 +1581,14 @@ function myBibletar () {
                 increase_width_by = 1.0;
             }
             if (specific_drawing == 9) {
-                my_pixels_height -= 10;
-                x_pos_ribp -= 0;
-                y_pos_ribp += 7;
+                my_pixels_height -= 15;
+                x_pos_ribp += 3;
+                y_pos_ribp += 13;
                 increase_width_by = 0.7;
             }
             if (specific_drawing == 10) {
                 my_pixels_height += 0;
-                x_pos_ribp += 0;
+                x_pos_ribp += 2;
                 y_pos_ribp += 0;
                 increase_width_by = 0.44;
             }

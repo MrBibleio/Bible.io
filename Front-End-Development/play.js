@@ -1861,9 +1861,9 @@ function friendsBoard() {
         /** set first friend's bibletar to my bibletar, that way I don't have
          * to enter the game before I see if the sizing, x, and y coorindates for everything is correct
          */
-        // for (let i = 0; i < my_bibletar_svg.length; i++) {
-            // friends.bibletar[0][i] = my_bibletar_svg[i];
-        // }
+        for (let i = 0; i < my_bibletar_svg.length; i++) {
+            friends.bibletar[0][i] = my_bibletar_svg[i];
+        }
     }
     
     var board_x_size = 260;
@@ -2943,7 +2943,7 @@ function myBibletar () {
             if (specific_drawing == 6) {
                 my_pixels_height -= 4;
                 x_pos_ribp -= 5;
-                y_pos_ribp += 0;
+                y_pos_ribp += 3;
                 increase_width_by = 1.0;
             }
             if (specific_drawing == 8) {
@@ -2953,14 +2953,14 @@ function myBibletar () {
                 increase_width_by = 1.0;
             }
             if (specific_drawing == 9) {
-                my_pixels_height -= 10;
-                x_pos_ribp -= 0;
-                y_pos_ribp += 7;
+                my_pixels_height -= 15;
+                x_pos_ribp += 3;
+                y_pos_ribp += 13;
                 increase_width_by = 0.7;
             }
             if (specific_drawing == 10) {
                 my_pixels_height += 0;
-                x_pos_ribp += 0;
+                x_pos_ribp += 2;
                 y_pos_ribp += 0;
                 increase_width_by = 0.44;
             }
@@ -5925,7 +5925,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
             if (specific_drawing == 6) {
                 my_pixels_height -= 4;
                 x_pos_ribp -= 5;
-                y_pos_ribp += 0;
+                y_pos_ribp += 3;
                 increase_width_by = 1.0;
             }
             if (specific_drawing == 8) {
@@ -5935,14 +5935,14 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
                 increase_width_by = 1.0;
             }
             if (specific_drawing == 9) {
-                my_pixels_height -= 10;
-                x_pos_ribp -= 0;
-                y_pos_ribp += 7;
+                my_pixels_height -= 15;
+                x_pos_ribp += 3;
+                y_pos_ribp += 13;
                 increase_width_by = 0.7;
             }
             if (specific_drawing == 10) {
                 my_pixels_height += 0;
-                x_pos_ribp += 0;
+                x_pos_ribp += 2;
                 y_pos_ribp += 0;
                 increase_width_by = 0.44;
             }
@@ -6563,15 +6563,19 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
             }
             if(specific_drawing == 6) {
                 x_pos_ribp -= -3;
-                y_pos_ribp -= 0;
+                y_pos_ribp -= 2;
             }
             if(specific_drawing == 8) {
                 x_pos_ribp += 2;
                 y_pos_ribp -= 0;
             }
             if(specific_drawing == 9) {
-                x_pos_ribp -= -1;
-                y_pos_ribp -= 4;
+                x_pos_ribp -= 2;
+                y_pos_ribp -= 8.5;
+            }
+            if(specific_drawing == 10) {
+                x_pos_ribp -= 1.8;
+                y_pos_ribp -= 0;
             }
         }
         // mouths
