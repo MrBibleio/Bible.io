@@ -7709,7 +7709,7 @@ function choose_Random_Question () {
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
     const amount_of_question_in_level_1 = 76;
-    const amount_of_question_in_level_2 = 164;
+    const amount_of_question_in_level_2 = 170;
     const amount_of_question_in_level_3 = 86;
     const amount_of_question_in_level_4 = 56;
 
@@ -8350,14 +8350,6 @@ function level_1_Questions () {
         answer3.innerText += `Lucifer   `;
         answer4.innerText += `Wormwood  `;
         correct_answer = 3;
-    }
-    if (randomQuestion == 79) {
-        question.innerText = `What does the name Peleg mean?  `;
-        answer1.innerText += `combined   `;
-        answer2.innerText += `division   `;
-        answer3.innerText += `neutral   `;
-        answer4.innerText += `destruction  `;
-        correct_answer = 2;
     }
     
 }
@@ -9676,7 +9668,54 @@ function level_2_Questions () {
         answer4.innerText += `Jemimah  `;
         correct_answer = 4;
     }
-    
+    if (randomQuestion == 165) {
+        question.innerText = `What does the name Peleg mean?  `;
+        answer1.innerText += `combined   `;
+        answer2.innerText += `division   `;
+        answer3.innerText += `neutral   `;
+        answer4.innerText += `destruction  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 166) {
+        question.innerText = `What was the name of David's mighty warrior that killed a lion in a pit on a snowy day?  `;
+        answer1.innerText += `Benaiah   `;
+        answer2.innerText += `Asahel   `;
+        answer3.innerText += `Shammah   `;
+        answer4.innerText += `Benjamin  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 167) {
+        question.innerText = `What was the name of Benaiah's father  `;
+        answer1.innerText += `Dodo   `;
+        answer2.innerText += `Shammoth   `;
+        answer3.innerText += `Abiel   `;
+        answer4.innerText += `Jehoiada  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 168) {
+        question.innerText = `And he killed an Egyptian, a man of great height, _____ cubits tall  `;
+        answer1.innerText += `three   `;
+        answer2.innerText += `four   `;
+        answer3.innerText += `five   `;
+        answer4.innerText += `six  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 169) {
+        question.innerText = `In the Egyptian's hand there was a _____ like a weaver's beam  `;
+        answer1.innerText += `bow   `;
+        answer2.innerText += `club   `;
+        answer3.innerText += `sword   `;
+        answer4.innerText += `spear  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 170) {
+        question.innerText = `Now three of the thirty chief men went down to the rock to David, into the cave of _______  `;
+        answer1.innerText += `Machpelah   `;
+        answer2.innerText += `Adullam   `;
+        answer3.innerText += `Makkedah    `;
+        answer4.innerText += `Obadiah  `;
+        correct_answer = 2;
+    }
 }
 
 function level_3_Questions () {
