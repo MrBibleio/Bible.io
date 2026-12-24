@@ -6757,8 +6757,8 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         and in order to safe guard against this, I will only draw the image if it has finished loading, if it exists,
         and this is not necessary but I could also add if it's naturalWidth is greater than 0
         */
-        if (what_to_draw && what_to_draw.complete && what_to_draw.naturalWidth > 0) {
-            ctx.drawImage(what_to_draw, x_pos_ribp, y_pos_ribp, my_pixels_width, my_pixels_height);
+       if (what_to_draw && what_to_draw.complete && what_to_draw.naturalWidth > 0) {
+           ctx.drawImage(what_to_draw, x_pos_ribp, y_pos_ribp, my_pixels_width, my_pixels_height);
         } else {
             // prevents it from printing it out too much
             if (print_corrupted_image_alert < 1) {
