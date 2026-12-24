@@ -1864,7 +1864,7 @@ function show_points_display () {
     for (let i = 0; i < bolden_text; i++) {
         ctx.fillText("Points: ", points_box_x_pos + 20, points_box_y_pos + 20);
         // sends points text back half of the with of one number, that way it always stays in the center
-        ctx.fillText(my_points, points_box_x_pos + 45 - (my_points.toString.length * 16), points_box_y_pos + 40);
+        ctx.fillText(my_points, points_box_x_pos + 45 - ((my_points.toString.length - 1) * 16), points_box_y_pos + 40);
     }
 
     // black shadow remove

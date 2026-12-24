@@ -6867,7 +6867,7 @@ function draw_All_Players () {
             /* since live_points_recreated is organized from most points to lowest points which is different
             from the way my_game.everyones_points is organized I need to find the user's spot that's the same 
             as in my_game.everyones_points and update it */
-            live_points_recreated[i] = my_game.everyones_points[live_places_organized[i]];
+            live_points_recreated[i] = Math.round(my_game.everyones_points[live_places_organized[i]]);
         }
     
         // use swap sort to organize the data
@@ -7136,7 +7136,7 @@ function show_results() {
         // first of all, add all the data
         for (let i = 0; i < my_game.online; i++) {
             players_places_organized.push(i);
-            all_p_points_recreated.push(my_game.everyones_points[i]);
+            all_p_points_recreated.push(Math.round(my_game.everyones_points[i]));
         }
     
         // use swap sort to organize the data
