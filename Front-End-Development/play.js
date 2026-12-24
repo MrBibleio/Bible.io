@@ -7710,8 +7710,8 @@ function choose_Random_Question () {
 
     const amount_of_question_in_level_1 = 76;
     const amount_of_question_in_level_2 = 164;
-    const amount_of_question_in_level_3 = 82;
-    const amount_of_question_in_level_4 = 55;
+    const amount_of_question_in_level_3 = 86;
+    const amount_of_question_in_level_4 = 56;
 
 
     if (level == 1) {
@@ -8334,6 +8334,30 @@ function level_1_Questions () {
         answer3.innerText += `David   `;
         answer4.innerText += `Isaac  `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 77) {
+        question.innerText = `And thou shalt love the Lord thy God with all thine ________?  `;
+        answer1.innerText += `heart   `;
+        answer2.innerText += `eyes   `;
+        answer3.innerText += `money   `;
+        answer4.innerText += `food  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 78) {
+        question.innerText = `What was the name of the fallen angel in the Bible?  `;
+        answer1.innerText += `Abaddon   `;
+        answer2.innerText += `Apollyon   `;
+        answer3.innerText += `Lucifer   `;
+        answer4.innerText += `Wormwood  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 79) {
+        question.innerText = `What does the name Peleg mean?  `;
+        answer1.innerText += `combined   `;
+        answer2.innerText += `division   `;
+        answer3.innerText += `neutral   `;
+        answer4.innerText += `destruction  `;
+        correct_answer = 2;
     }
     
 }
@@ -10314,6 +10338,38 @@ function level_3_Questions () {
         answer4.innerText += `27 `;
         correct_answer = 1;
     }
+    if (randomQuestion == 83) {
+        question.innerText = `How many verses are in Exodus 32? `;
+        answer1.innerText += `32 `;
+        answer2.innerText += `35 `;
+        answer3.innerText += `38 `;
+        answer4.innerText += `41 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 84) {
+        question.innerText = `How many verses are in Exodus 33? `;
+        answer1.innerText += `17 `;
+        answer2.innerText += `20 `;
+        answer3.innerText += `23 `;
+        answer4.innerText += `26 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 85) {
+        question.innerText = `How many verses are in Exodus 34? `;
+        answer1.innerText += `26 `;
+        answer2.innerText += `29 `;
+        answer3.innerText += `32 `;
+        answer4.innerText += `35 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 86) {
+        question.innerText = `How many verses are in Exodus 35? `;
+        answer1.innerText += `35 `;
+        answer2.innerText += `38 `;
+        answer3.innerText += `41 `;
+        answer4.innerText += `44 `;
+        correct_answer = 1;
+    }
 }
 
 function level_4_Questions () {
@@ -10754,11 +10810,19 @@ function level_4_Questions () {
     }
     if (randomQuestion == 55) {
         question.innerText = `Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God.   `;
-        answer1.innerText += `John John 5:1  `;
+        answer1.innerText += `John 5:1  `;
         answer2.innerText += `John 3:3  `;
         answer3.innerText += `John 3:5  `;
         answer4.innerText += `John 5:11  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 56) {
+        question.innerText = `Exalt her, and she shall promote thee: she shall bring thee to honour, when thou dost embrace her.   `;
+        answer1.innerText += `Proverbs 3:4  `;
+        answer2.innerText += `Proverbs 3:8  `;
+        answer3.innerText += `Proverbs 4:6  `;
+        answer4.innerText += `Proverbs 4:8  `;
+        correct_answer = 4;
     }
     
 }
