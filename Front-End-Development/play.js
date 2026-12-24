@@ -201,10 +201,10 @@ const my_game = {
     countries: ["America", "America", "America", "America"],
     everyones_names: ["Guest Player", "Robot Player", "Robot Player", "Robot Player"],
     bibletar: [
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     ],
 
     /** I receive data from the room on the Bible.io server, people who press go at around the same time will have the
@@ -373,6 +373,10 @@ img_mouths.alt = "mouths image";
 var img_hair = new Image();
 img_hair.src = "./images/hair_men1.svg"; // Set source URL
 img_hair.alt = "hair image";
+
+var img_freckles = new Image();
+img_freckles.src = "./images/freckles1.svg"; // Set source URL
+img_freckles.alt = "freckles image";
 
 /* I've noticed that there is always a bug with the last declared thing which is img_hair, probably
 because of the way that I am storing everything, it's sick, but it seems that it causing buggy problems
@@ -2276,6 +2280,7 @@ function myBibletar () {
     img_background.src = "./images/background" + my_bibletar_svg[1] + ".svg";
     img_eyes.src = "./images/eyes" + my_bibletar_svg[6] + ".svg";
     img_noses.src = "./images/noses" + my_bibletar_svg[8] + ".svg";
+    img_freckles.src = "./images/freckles" + my_bibletar_svg[11] + ".svg";
     if (i_am_a_boy == true) {
         /**You might be wondering why include face as well, because women's necks are in
          * fact visibily thinner, and men's necks are in fact visibly thicker, also
@@ -5185,6 +5190,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         img_background.src = "./images/background" + object_to_use.bibletar[index_loop][1] + ".svg";
         img_eyes.src = "./images/eyes" + object_to_use.bibletar[index_loop][6] + ".svg";
         img_noses.src = "./images/noses" + object_to_use.bibletar[index_loop][8] + ".svg";
+        img_freckles.src = "./images/freckles" + object_to_use.bibletar[index_loop][11] + ".svg";
         if (object_to_use.bibletar[index_loop][0] == 1) {
             /** it is a boy */
             img_face.src = "./images/face_men" + object_to_use.bibletar[index_loop][2] + ".svg";

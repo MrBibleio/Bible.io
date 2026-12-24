@@ -88,7 +88,7 @@ const top_border = 90;
 const side_border = 2;
 var player_Clicked_Name = "Unknown Player"
 
-var hall_of_fame_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var hall_of_fame_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const hall_of_fame = {
     /** It might not look like it but all the data that is display on the country
      * hall of fame is controlled by here, I push in default values from a loop in 
@@ -97,13 +97,12 @@ const hall_of_fame = {
      *  the data from a server whether through backend or front-end
      */
     everyones_points: [0, 0, 0, 0],
-    countries: ["America", "America", "America", "America"],
+    countries: [
+        
+    ],
     everyones_names: [" "],
     bibletar: [
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        
     ],
     // server_source: 'https://bible-io-backend-server.onrender.com',
 }
@@ -184,6 +183,10 @@ img_mouths.alt = "mouths image";
 var img_hair = new Image();
 img_hair.src = "./images/hair_men1.svg"; // Set source URL
 img_hair.alt = "hair image";
+
+var img_freckles = new Image();
+img_freckles.src = "./images/freckles1.svg"; // Set source URL
+img_freckles.alt = "freckles image";
 
 
 window.addEventListener('mousemove', (event) => {
@@ -438,7 +441,7 @@ function update_hall_of_fame () {
     var amount_of_players_tracked = 100;
     if (hall_of_fame.bibletar.length <= amount_of_players_tracked) {
         for (let i = 0; i < amount_of_players_tracked; i++) {
-            hall_of_fame.bibletar.push([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
+            hall_of_fame.bibletar.push([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
         }
     }
     if (hall_of_fame.countries.length <= amount_of_players_tracked) {
@@ -747,6 +750,7 @@ function playerClickedBibletar () {
     img_background.src = "./images/background" + hall_of_fame_bibletar_svg[1] + ".svg";
     img_eyes.src = "./images/eyes" + hall_of_fame_bibletar_svg[6] + ".svg";
     img_noses.src = "./images/noses" + hall_of_fame_bibletar_svg[8] + ".svg";
+    img_freckles.src = "./images/freckles" + hall_of_fame_bibletar_svg[11] + ".svg";
     if (hall_of_fame_clicked_is_a_boy == true) {
         /**You might be wondering why include face as well, because women's necks are in
          * fact visibily thinner, and men's necks are in fact visibly thicker, also
@@ -1618,7 +1622,11 @@ function playerClickedBibletar () {
                     }
                 }
             }
-
+        }
+        if (type_of_drawing == 11) {
+            if (specific_drawing > 0) {
+                increase_width_by = 4.0;
+            }
         }
         /**careful not to confuse function parameters with variables, that's why I added
          * the _ribp
@@ -1639,6 +1647,7 @@ function playerClickedBibletar () {
 
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
+    resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
     resizeImageByPixels_and_draw(img_shirt, 1077 + shift_bibletar_x_over, 300 + shift_bibletar_y_over, 100, 3);
     resizeImageByPixels_and_draw(img_eyes, 1115 + shift_bibletar_x_over, 200 + shift_bibletar_y_over, 20, 6);
     resizeImageByPixels_and_draw(img_eyebrows, 1114 + shift_bibletar_x_over, 187 + shift_bibletar_y_over, 12, 7);

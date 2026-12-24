@@ -508,12 +508,12 @@ function update_bibletar_svg_numbers() {
 
     var combined_array_of_arrays = [];
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < acquired_stuff_closet.length; i++) {
         combined_array_of_arrays.push(acquired_stuff_closet[i].concat(not_acquired_stuff_shop[i]));
         // console.log(acquired_stuff_closet[i].concat(not_acquired_stuff_shop[i]));
     }
 
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < (acquired_stuff_closet.length + 1); i++) {
         if (i == 0) {
             // tells me whether the player is a boy or girl
             my_bibletar_svg[i] = old_bibletar[i];

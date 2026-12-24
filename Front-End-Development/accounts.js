@@ -370,6 +370,10 @@ var img_hair = new Image();
 img_hair.src = "./images/hair_men1.svg"; // Set source URL
 img_hair.alt = "hair image";
 
+var img_freckles = new Image();
+img_freckles.src = "./images/freckles1.svg"; // Set source URL
+img_freckles.alt = "freckles image";
+
 window.addEventListener('mousemove', (event) => {
     mouseX = event.clientX;
     mouseY = event.clientY;
@@ -895,6 +899,7 @@ function myBibletar () {
     img_background.src = "./images/background" + my_bibletar_svg[1] + ".svg";
     img_eyes.src = "./images/eyes" + my_bibletar_svg[6] + ".svg";
     img_noses.src = "./images/noses" + my_bibletar_svg[8] + ".svg";
+    img_freckles.src = "./images/freckles" + my_bibletar_svg[11] + ".svg";
     if (i_am_a_boy == true) {
         /**You might be wondering why include face as well, because women's necks are in
          * fact visibily thinner, and men's necks are in fact visibly thicker, also
@@ -1766,7 +1771,11 @@ function myBibletar () {
                     }
                 }
             }
-
+        }
+        if (type_of_drawing == 11) {
+            if (specific_drawing > 0) {
+                increase_width_by = 4.0;
+            }
         }
         /**careful not to confuse function parameters with variables, that's why I added
          * the _ribp
@@ -1787,6 +1796,7 @@ function myBibletar () {
 
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
+    resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
     resizeImageByPixels_and_draw(img_shirt, 1077 + shift_bibletar_x_over, 300 + shift_bibletar_y_over, 100, 3);
     resizeImageByPixels_and_draw(img_eyes, 1115 + shift_bibletar_x_over, 200 + shift_bibletar_y_over, 20, 6);
     resizeImageByPixels_and_draw(img_eyebrows, 1114 + shift_bibletar_x_over, 187 + shift_bibletar_y_over, 12, 7);
