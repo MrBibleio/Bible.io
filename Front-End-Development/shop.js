@@ -467,6 +467,8 @@ function i_added_or_deleted_stuff_from_the_shop_or_closet () {
         not_acquired_stuff_shop.push([0, 0, 0]);
     }
 
+    /* ONLY FOR THE STUFF THAT CANNOT BE BOUGHT IN THE SHOP, because the arrangement is sort of different when you buy stuff
+    the  number won't be CONSECUTIVE!!! BE CAREFUL!!!  */
 
     // add more freckles if missing
     if (acquired_stuff_closet[10].length < 9) {
