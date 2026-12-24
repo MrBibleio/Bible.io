@@ -1782,7 +1782,9 @@ function myBibletar () {
          */
 
         my_pixels_width = (my_pixels_height*increase_width_by);
-        ctx.drawImage(what_to_draw, x_pos_ribp, y_pos_ribp, my_pixels_width, my_pixels_height);
+        if (what_to_draw && what_to_draw.complete && what_to_draw.naturalWidth > 0) {
+            ctx.drawImage(what_to_draw, x_pos_ribp, y_pos_ribp, my_pixels_width, my_pixels_height);
+        }
         /**Don't run the printMeOutSvgFileNumber function for to long, or else it will crash your computer
          */
         // printMeOutSvgFileNumber();
