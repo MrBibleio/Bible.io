@@ -6162,7 +6162,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         }
         if (type_of_drawing == 11) {
             if (specific_drawing > 0) {
-                increase_width_by = 4.0;
+                increase_width_by = 4;
             }
         }
         /**careful not to confuse function parameters with variables, that's why I added
@@ -6742,8 +6742,8 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         }
         if (type_of_drawing == 11) {
             // default
-            x_pos_ribp -= 0;
-            y_pos_ribp += 0;
+            x_pos_ribp -= 84.5;
+            y_pos_ribp -= 81.5;
         }
 
         /* why did I add these constraints, well sometimes a player chooses images that don't exist, which is
