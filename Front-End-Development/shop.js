@@ -110,12 +110,12 @@ const shop_page_background_mens_or_womens = document.getElementById('shop_backgr
  * kind of helps me keep track of whether the player is just testing things out, but in case they don't want
  * to save what they've done they can always revert to the old_bibletar
  */
-var current_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var current_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const saved_bibletar_hack = JSON.parse(localStorage.getItem('old_bibletar'));
 if(saved_bibletar_hack) {
         current_bibletar = saved_bibletar_hack;
     } else {
-        current_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+        current_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
     }
 
 var test_array_of_arrays = [
@@ -135,6 +135,7 @@ var bibletar_eyebrows = current_bibletar[7];
 var bibletar_nose = current_bibletar[8];
 var bibletar_mouth = current_bibletar[9];
 var bibletar_hair = current_bibletar[10];
+var bibletar_freckles = current_bibletar[11];
 /**old_bibletar stores the old one, meaning that if the users doesn't save their
  * bibletar it will revert to the old one
  */
@@ -172,6 +173,7 @@ var acquired_stuff_closet = [
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104],
+    [1, 2],
 ];
 
 /**Most of the rows here won't be used because you can only buy 4 different types of things in the shop
@@ -190,6 +192,7 @@ var not_acquired_stuff_shop = [
     [0, 0, 0],
     [0, 0, 0],
     [0, 0, 0],
+    [0, 0, 0],
 ];
 /* this is because since our maker has some section off bibletar stuff that are more than others some aren't 
 changed at all and they still exist at the end, so in order to make them go away, I have to at least replace 
@@ -201,8 +204,8 @@ var changeAll = 500;
  * in the shop, instead of keep tracking of three different variables outside of the shop such as
  * acquired_stuff_closet and not_acquired_stuff_shop and old_bibletar
  */
-var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
-var old_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var old_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 
 var img_background = new Image();
 img_background.src = "./images/background1.svg"; // Set source URL
@@ -247,6 +250,10 @@ img_mouths.alt = "mouths image";
 var img_hair = new Image();
 img_hair.src = "./images/hair_men1.svg"; // Set source URL
 img_hair.alt = "hair image";
+
+var img_freckles = new Image();
+img_freckles.src = "./images/freckles1.svg"; // Set source URL
+img_freckles.alt = "freckles image";
 
 
 /* Being able to copy and paste text by using HTML is super important, especially when the text is super long,
@@ -437,6 +444,25 @@ function localStorageAndSessionStorageData () {
     } else {
         // do nothing, has already been created and set to default
     }
+
+    i_added_freckles();
+}
+
+function i_added_freckles () {
+    // added freckles on December 24, 2026
+    /* since I added freckles, we need to edit some stuff */
+    if (my_bibletar_svg.length < 12) {
+        my_bibletar_svg.push(1);
+    }
+    if (old_bibletar.length < 12) {
+        old_bibletar.push(1);
+    }
+    if (acquired_stuff_closet.length < 11) {
+        acquired_stuff_closet.push([1, 2, 3]);
+    }
+    if (not_acquired_stuff_shop.length < 11) {
+        not_acquired_stuff_shop.push([0, 0, 0]);
+    }
 }
 
 function update_bibletar_svg_numbers() {
@@ -551,6 +577,7 @@ function updateIndividualBibletarChoosers () {
     bibletar_nose = old_bibletar[8];
     bibletar_mouth = old_bibletar[9];
     bibletar_hair = old_bibletar[10];
+    bibletar_freckles = old_bibletar[11];
 }
 function updateCurrentBibletarCodeNumber() {
     if (i_am_a_boy == true) {
@@ -571,6 +598,7 @@ function updateCurrentBibletarCodeNumber() {
     current_bibletar[8] = bibletar_nose;
     current_bibletar[9] = bibletar_mouth;
     current_bibletar[10] = bibletar_hair;
+    current_bibletar[11] = bibletar_freckles;
 }
 /* this important because it is only when items are clicked that this seems to happen but not when
 the player switches rooms from boy to girl */
@@ -703,6 +731,16 @@ function updateClosetSection (closet_section_html) {
                 td.style.backgroundColor = not_pressed_color;
             }
         }
+        if ((index + 2) == 12) {
+            // freckles
+            if((index + 1) == closet_section_html) {
+                // background
+                td.style.backgroundColor = pressed_color;
+                // th.style.display.backgroundColor = "green";
+            } else {
+                td.style.backgroundColor = not_pressed_color;
+            }
+        }
         // console.log(index);
     })
 
@@ -717,12 +755,12 @@ function updateClosetSection (closet_section_html) {
     are the same for both men and women or (boys and girls)
     Look I had to add EYEBROWS because if you look at the original call in the function it goes up to 10
     so I got to account for that even if I am not going to use it*/
-    var bibletar_stuff_part = ['background', 'face_men', 'shirt_men', 'glasses_men', 'hats_men', 'eyes', 'eyebrows_men','noses', 'mouths_men', 'hair_men'];
+    var bibletar_stuff_part = ['background', 'face_men', 'shirt_men', 'glasses_men', 'hats_men', 'eyes', 'eyebrows_men','noses', 'mouths_men', 'hair_men', 'freckles'];
     if(i_am_a_girl == true) {
         for (let i = 0; i < bibletar_stuff_part.length; i++) {
             // remember the difference != is loose != is strong
             // as long as it's not background, eyes, or nose change property for women
-            if (i != 0 || i != 5 || i!= 7) {
+            if (i !== 0 || i !== 5 || i !== 7 || i !== 10) {
                 if (i == 1) {
                     bibletar_stuff_part[i] = 'face_women';
                 }
@@ -847,12 +885,12 @@ function updateShopSection (shop_section_html) {
     are the same for both men and women or (boys and girls)
     Look I had to add EYEBROWS because if you look at the original call in the function it goes up to 10
     so I got to account for that even if I am not going to use it*/
-    var bibletar_stuff_part = ['background', 'face_men', 'shirt_men', 'glasses_men', 'hats_men', 'eyes', 'eyebrows_men','noses', 'mouths_men', 'hair_men'];
+    var bibletar_stuff_part = ['background', 'face_men', 'shirt_men', 'glasses_men', 'hats_men', 'eyes', 'eyebrows_men','noses', 'mouths_men', 'hair_men', 'freckles'];
     if(i_am_a_girl == true) {
         for (let i = 0; i < bibletar_stuff_part.length; i++) {
             // remember the difference != is loose != is strong
             // as long as it's not background, eyes, or nose change property for women
-            if (i != 0 || i != 5 || i!= 7) {
+            if (i !== 0 || i !== 5 || i !== 7 || i !== 10) {
                 if (i == 1) {
                     bibletar_stuff_part[i] = 'face_women';
                 }
@@ -1146,6 +1184,9 @@ function item_Chosen(item_clicked_html) {
             if (closet_section == 10) {
                 bibletar_hair = item_clicked;
             }
+            if (closet_section == 11) {
+                bibletar_freckles = item_clicked;
+            }
         }
         /**I'm making my life easy and keeping the numbers the same relative to the top so I don't cause
          * problems down the line for "type_of_drawing" or anything else, and that way I don't have
@@ -1180,7 +1221,7 @@ function match_drawings_to_correct_bibletar() {
      */
     var combined_array_of_arrays = [];
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < acquired_stuff_closet.length; i++) {
         combined_array_of_arrays.push(acquired_stuff_closet[i].concat(not_acquired_stuff_shop[i]));
         // console.log(acquired_stuff_closet[i].concat(not_acquired_stuff_shop[i]));
     }
@@ -1188,6 +1229,7 @@ function match_drawings_to_correct_bibletar() {
     img_background.src = "./images/background" + combined_array_of_arrays[0][(current_bibletar[1] - 1)] + ".svg";
     img_eyes.src = "./images/eyes" + combined_array_of_arrays[5][(current_bibletar[6] - 1)] + ".svg";
     img_noses.src = "./images/noses" + combined_array_of_arrays[7][(current_bibletar[8] - 1)] + ".svg";
+    img_freckles.src = "./images/freckles" + combined_array_of_arrays[10][(current_bibletar[11] - 1)] + ".svg";
     if (i_am_a_boy == true ) {
         /**You might be wondering why include face as well, because women's necks are in
          * fact visibily thinner, and men's necks are in fact visibly thicker, also
@@ -1238,7 +1280,7 @@ function drawUsersBibletar() {
     match_drawings_to_correct_bibletar();
 
     function detect_specific_drawing (number_for_drawing, section_shop_or_closest) {
-        var bibletar_type_dsd = [bibletar_background, bibletar_face, bibletar_shirt, bibletar_glasses, bibletar_hats, bibletar_eyes, bibletar_eyebrows, bibletar_nose, bibletar_mouth, bibletar_hair];
+        var bibletar_type_dsd = [bibletar_background, bibletar_face, bibletar_shirt, bibletar_glasses, bibletar_hats, bibletar_eyes, bibletar_eyebrows, bibletar_nose, bibletar_mouth, bibletar_hair, bibletar_freckles];
 
 
         if (bibletar_maker_page == 2) {
@@ -1297,8 +1339,8 @@ function drawUsersBibletar() {
 
         /* I also have to minus 1 once I am able to access the bibletar_type_dsd at whatever placement because 
         arrays always start from zero and not 1 */
-        var bibletar_type_dsd = [bibletar_background, bibletar_face, bibletar_shirt, bibletar_glasses, bibletar_hats, bibletar_eyes, bibletar_eyebrows, bibletar_nose, bibletar_mouth, bibletar_hair];
-        var pmesfnbt = ["background", "face", "shirt", "glasses", "hats", "eyes", "eyebrows", "noses", "mouths", "hair"];
+        var bibletar_type_dsd = [bibletar_background, bibletar_face, bibletar_shirt, bibletar_glasses, bibletar_hats, bibletar_eyes, bibletar_eyebrows, bibletar_nose, bibletar_mouth, bibletar_hair, bibletar_freckles];
+        var pmesfnbt = ["background", "face", "shirt", "glasses", "hats", "eyes", "eyebrows", "noses", "mouths", "hair", "freckles"];
 
         if (bibletar_maker_page == 2) {
             console.log("Bibletar Type: " + pmesfnbt[closet_section -1] + " Svg File Number: " + acquired_stuff_closet[closet_section - 1][(bibletar_type_dsd[closet_section - 1] -1)]);
@@ -2162,6 +2204,11 @@ function drawUsersBibletar() {
             }
 
         }
+        if (type_of_drawing == 11) {
+            if (specific_drawing > 0) {
+                increase_width_by = 4.0;
+            }
+        }
         /**careful not to confuse function parameters with variables, that's why I added
          * the _ribp
          */
@@ -2177,6 +2224,7 @@ function drawUsersBibletar() {
      */
     resizeImageByPixels_and_draw(img_background, 980, 100, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5, 145, 175, 2);
+    resizeImageByPixels_and_draw(img_freckles, 1106, 223, 30, 11);
     resizeImageByPixels_and_draw(img_shirt, 1077, 300, 100, 3);
     resizeImageByPixels_and_draw(img_eyes, 1115, 200, 20, 6);
     resizeImageByPixels_and_draw(img_eyebrows, 1114, 187, 12, 7);
