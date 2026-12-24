@@ -6557,7 +6557,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
             // default
             x_pos_ribp -= 115;
             y_pos_ribp -= 79;
-            if(specific_drawing == 4 || specific_drawing == 11 || specific_drawing == 12) {
+            if(specific_drawing == 4) {
                 x_pos_ribp -= 0;
                 y_pos_ribp -= 7;
             }
@@ -6576,6 +6576,10 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
             if(specific_drawing == 10) {
                 x_pos_ribp -= 1.8;
                 y_pos_ribp -= 0;
+            }
+            if(specific_drawing == 11 || specific_drawing == 12) {
+                x_pos_ribp -= 0;
+                y_pos_ribp -= 8;
             }
         }
         // mouths
