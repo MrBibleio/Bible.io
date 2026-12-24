@@ -312,6 +312,7 @@ var img_eyebrows_sources = [];
 var img_noses_sources = [];
 var img_mouths_sources = [];
 var img_hair_sources = [];
+var img_freckles_sources = [];
 var img_prevent_bug_sources = [];
 
 
@@ -1157,6 +1158,10 @@ function randomRobotModes() {
                     // hair
                     my_game.bibletar[i][j] = (Math.floor(Math.random() *60) + 1);
                 }
+                if (j == 11) {
+                    // freckles
+                    my_game.bibletar[i][j] = (Math.floor(Math.random() *9) + 1);
+                }
             }
         }
     }
@@ -1202,6 +1207,7 @@ function erase_bibletar_objects_from_my_array () {
     img_noses_sources.length = 0;
     img_mouths_sources.length = 0;
     img_hair_sources.length = 0;
+    img_freckles_sources.length = 0;
     img_prevent_bug_sources.length = 0;
 }
 
@@ -3158,7 +3164,11 @@ function myBibletar () {
                     }
                 }
             }
-
+        }
+        if (type_of_drawing == 11) {
+            if (specific_drawing > 0) {
+                increase_width_by = 4.0;
+            }
         }
         /**careful not to confuse function parameters with variables, that's why I added
          * the _ribp
@@ -3179,6 +3189,7 @@ function myBibletar () {
 
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
+    resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
     resizeImageByPixels_and_draw(img_shirt, 1077 + shift_bibletar_x_over, 300 + shift_bibletar_y_over, 100, 3);
     resizeImageByPixels_and_draw(img_eyes, 1115 + shift_bibletar_x_over, 200 + shift_bibletar_y_over, 20, 6);
     resizeImageByPixels_and_draw(img_eyebrows, 1114 + shift_bibletar_x_over, 187 + shift_bibletar_y_over, 12, 7);
@@ -4420,7 +4431,7 @@ async function makeA_Patch_Request_to_see_waiting_room_data_frequently() {
     
     // sets my counter to 1 that way I don't overwrite my own data, because my data is always written in index 0
     var counter = 1;
-    const standard_bibletar_length = 11;
+    const standard_bibletar_length = 12;
     if (my_game.num_of_people_in_room > 1) {
         /* only do this if there's more than one person in my room, otherwise robot information will
         get over written */
@@ -5176,6 +5187,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
         img_noses = new Image();
         img_mouths = new Image();
         img_hair = new Image();
+        img_freckles = new Image();
         img_prevent_bug = new Image();
 
         /** Have to recalculate the src link based off of their bibletar which is 
@@ -5245,6 +5257,9 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
             return img_hair;
         }
         if (bibletar_part == 11) {
+            return img_freckles;
+        }
+        if (bibletar_part == 12) {
             return img_prevent_bug;
         }
 
@@ -5282,8 +5297,11 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
     if(img_hair_sources[index_loop] == null) {
             img_hair_sources[index_loop] = load_bibletar_data(10);
     }
+    if(img_freckles_sources[index_loop] == null) {
+            img_freckles_sources[index_loop] = load_bibletar_data(11);
+    }
     if(img_prevent_bug_sources[index_loop] == null) {
-            img_prevent_bug_sources[index_loop] = load_bibletar_data(11);
+            img_prevent_bug_sources[index_loop] = load_bibletar_data(12);
     }
     
 
@@ -6141,7 +6159,11 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
                     }
                 }
             }
-
+        }
+        if (type_of_drawing == 11) {
+            if (specific_drawing > 0) {
+                increase_width_by = 4.0;
+            }
         }
         /**careful not to confuse function parameters with variables, that's why I added
          * the _ribp
@@ -6718,6 +6740,11 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
                 }
             }
         }
+        if (type_of_drawing == 11) {
+            // default
+            x_pos_ribp -= 0;
+            y_pos_ribp += 0;
+        }
 
         /* why did I add these constraints, well sometimes a player chooses images that don't exist, which is
         still possible do to some bad practices in client side scripting that I'm using, or sometimes
@@ -6779,6 +6806,7 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
    
     resizeImageByPixels_and_draw(img_background_sources[index_loop], 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face_sources[index_loop], 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
+    resizeImageByPixels_and_draw(img_freckles_sources[index_loop], 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
     resizeImageByPixels_and_draw(img_shirt_sources[index_loop], 1077 + shift_bibletar_x_over, 300 + shift_bibletar_y_over, 100, 3);
     resizeImageByPixels_and_draw(img_eyes_sources[index_loop], 1115 + shift_bibletar_x_over, 200 + shift_bibletar_y_over, 20, 6);
     resizeImageByPixels_and_draw(img_eyebrows_sources[index_loop], 1114 + shift_bibletar_x_over, 187 + shift_bibletar_y_over, 12, 7);

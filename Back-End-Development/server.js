@@ -491,11 +491,12 @@ const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'text/plain');
 
     // trying to reduce overhead, and I need these variables to be accessible in req.on("end", ()=>{{})
-      var global_parsed_chunk;
-      /** Helps the server to know where to apply the player's request in the right spot on the server's 
-       * object data reserve */
-      var players_room = 1;
-      var players_spot = 1;
+    var global_parsed_chunk;
+    /** Helps the server to know where to apply the player's request in the right spot on the server's 
+     * object data reserve */
+    var players_room = 1;
+    var players_spot = 1;
+    const standard_bibletar_length = 12;
 
     if(req.method == "PATCH") {
       let body = "";
@@ -571,7 +572,6 @@ const server = http.createServer((req, res) => {
                     around_the_world.hall_of_fame[already_exists_index][i] = parsed_chunk[i + 1];
                   } else if (i == 3) {
                     // bibletar
-                    const standard_bibletar_length = 12;
                     for (let j = 0; j < standard_bibletar_length; j++) {
                       around_the_world.hall_of_fame[already_exists_index][i][j] = players_bibletar[j];
                     }
@@ -587,7 +587,6 @@ const server = http.createServer((req, res) => {
                   around_the_world.hall_of_fame[around_the_world.hall_of_fame.length - 1][i] = parsed_chunk[i + 1];
                 } else if (i == 3) {
                   // bibletar
-                  const standard_bibletar_length = 12;
                   for (let j = 0; j < standard_bibletar_length; j++) {
                     around_the_world.hall_of_fame[around_the_world.hall_of_fame.length - 1][i][j] = players_bibletar[j];
                   }
@@ -602,7 +601,6 @@ const server = http.createServer((req, res) => {
             and unique code, remember, sort is based off of points, the players with the most points go at the top
             and the players with the least points go at the bottom
             */
-           const standard_bibletar_length = 12;
 
 
            var temp_country = "";
@@ -776,7 +774,7 @@ const server = http.createServer((req, res) => {
                 around_the_world.countries[players_room][players_spot] = decoded_value;
               }
               if (decoded_name == "bibletars") {
-                for (let j = 0; j < 11; j++) {
+                for (let j = 0; j < 12; j++) {
                   around_the_world.bibletars[players_room][players_spot][j] = decoded_value[j];
                 }
               }
