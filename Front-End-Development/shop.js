@@ -173,7 +173,7 @@ var acquired_stuff_closet = [
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104],
-    [1, 2],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9],
 ];
 
 /**Most of the rows here won't be used because you can only buy 4 different types of things in the shop
@@ -445,10 +445,13 @@ function localStorageAndSessionStorageData () {
         // do nothing, has already been created and set to default
     }
 
-    i_added_freckles();
+    i_added_or_deleted_stuff_from_the_shop_or_closet();
 }
 
-function i_added_freckles () {
+function i_added_or_deleted_stuff_from_the_shop_or_closet () {
+    /* BE EXTREMLEY CAREFUL!!!
+    since I can't edit it for people who have already play bible.io before the date that I added or deleted the stuff
+    I have to use this function to do it */
     // added freckles on December 24, 2026
     /* since I added freckles, we need to edit some stuff */
     if (my_bibletar_svg.length < 12) {
@@ -462,6 +465,31 @@ function i_added_freckles () {
     }
     if (not_acquired_stuff_shop.length < 11) {
         not_acquired_stuff_shop.push([0, 0, 0]);
+    }
+
+
+    // add more freckles if missing
+    if (acquired_stuff_closet[10].length < 9) {
+        for (let i = 0; i < 9; i++) {
+            // there should be 9 different freckles
+            acquired_stuff_closet[10][i] = (i + 1);
+        }
+    }
+    // remove extra faces
+    while (acquired_stuff_closet[1].length > 16) {
+        acquired_stuff_closet[1].splice(16, 1);
+    }
+    // remove extra eyes
+    while (acquired_stuff_closet[5].length > 30) {
+        acquired_stuff_closet[5].splice(30, 1);
+    }
+    // remove extra noses
+    while (acquired_stuff_closet[7].length > 12) {
+        acquired_stuff_closet[7].splice(12, 1);
+    }
+    // remove extra mouths
+    while (acquired_stuff_closet[8].length > 12) {
+        acquired_stuff_closet[8].splice(12, 1);
     }
 }
 
