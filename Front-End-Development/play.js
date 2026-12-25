@@ -9758,6 +9758,94 @@ function level_2_Questions () {
         answer4.innerText += `Benjamin  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 175) {
+        question.innerText = `What was the name of Jacob's third child?  `;
+        answer1.innerText += `Asher   `;
+        answer2.innerText += `Levi   `;
+        answer3.innerText += `Simeon    `;
+        answer4.innerText += `Dinah  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 176) {
+        question.innerText = `What was the name of Jacob's fourth child?  `;
+        answer1.innerText += `Judah   `;
+        answer2.innerText += `Levi   `;
+        answer3.innerText += `Reuben    `;
+        answer4.innerText += `Gad  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 177) {
+        question.innerText = `What was the name of Jacob's fifth child?  `;
+        answer1.innerText += `Judah   `;
+        answer2.innerText += `Gad   `;
+        answer3.innerText += `Naphtali    `;
+        answer4.innerText += `Dan  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 178) {
+        question.innerText = `What was the name of Jacob's sixth child?  `;
+        answer1.innerText += `Issachar   `;
+        answer2.innerText += `Joseph   `;
+        answer3.innerText += `Dan    `;
+        answer4.innerText += `Naphtali  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 179) {
+        question.innerText = `What was the name of Jacob's seventh child?  `;
+        answer1.innerText += `Dinah   `;
+        answer2.innerText += `Reuben   `;
+        answer3.innerText += `Gad    `;
+        answer4.innerText += `Benjamin  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 180) {
+        question.innerText = `What was the name of Jacob's eighth child?  `;
+        answer1.innerText += `Judah   `;
+        answer2.innerText += `Levi   `;
+        answer3.innerText += `Asher    `;
+        answer4.innerText += `Dinah  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 181) {
+        question.innerText = `What was the name of Jacob's ninth child?  `;
+        answer1.innerText += `Zebulun   `;
+        answer2.innerText += `Issachar   `;
+        answer3.innerText += `Judah    `;
+        answer4.innerText += `Benjamin  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 182) {
+        question.innerText = `What was the name of Jacob's tenth child?  `;
+        answer1.innerText += `Zebulun   `;
+        answer2.innerText += `Simeon   `;
+        answer3.innerText += `Joseph    `;
+        answer4.innerText += `Dinah  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 183) {
+        question.innerText = `What was the name of Jacob's eleventh child?  `;
+        answer1.innerText += `Dinah   `;
+        answer2.innerText += `Dan   `;
+        answer3.innerText += `Naphtali    `;
+        answer4.innerText += `Joseph  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 184) {
+        question.innerText = `What was the name of Jacob's twelfth child?  `;
+        answer1.innerText += `Asher   `;
+        answer2.innerText += `Joseph   `;
+        answer3.innerText += `Benjamin    `;
+        answer4.innerText += `Dinah  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 185) {
+        question.innerText = `What was the name of Jacob's thirteenth child?  `;
+        answer1.innerText += `Asher   `;
+        answer2.innerText += `Joseph   `;
+        answer3.innerText += `Benjamin    `;
+        answer4.innerText += `Dinah  `;
+        correct_answer = 3;
+    }
 }
 
 function level_3_Questions () {
