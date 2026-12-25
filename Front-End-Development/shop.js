@@ -96,9 +96,7 @@ const shop_page_background_mens_or_womens = document.getElementById('shop_backgr
 
 /** Remember that eyes has 2 component, eyes and eyebrows 
  * also the first element in the array tells us whether it is a boy or a girl namely 1 or 2
- * therefore the length of current_bibletar should be 11
- * once I get my own reliable server I'll set the array for current_bibletar to the specific data
- * set within the user's account object
+ * therefore the length of current_bibletar should be 12
 */
 
 
@@ -125,6 +123,7 @@ var test_array_of_arrays = [
 
 ];
 
+// element 0 tells us whether the user is a boy or girl
 var bibletar_background = current_bibletar[1];
 var bibletar_face = current_bibletar[2];
 var bibletar_shirt = current_bibletar[3];
@@ -143,7 +142,7 @@ var bibletar_freckles = current_bibletar[11];
 /**Each layer represents each bibletar part thing, remember to keep orders, that's important
  * very soon, we'll be pulling this information from your account once we get a reliable server, each number
  * is important as it represents the number inside the image eg(./images/backgrounds4.svg)
- * there should be 10 rows, the columns depend on how much stuff you've acquired
+ * there should be 11 rows, the columns depend on how much stuff you've acquired
  * 1. background
  * 2. face
  * 3. shirt
@@ -154,6 +153,7 @@ var bibletar_freckles = current_bibletar[11];
  * 8. noses
  * 9. mouths
  * 10. hair
+ * 11. freckles
  */
 var acquired_stuff_closet = [
     /**I hope you are aware, that these numbers aren't always going to be consecutive, these numbers represent
@@ -717,7 +717,7 @@ function updateClosetSection (closet_section_html) {
     const head_color_display = document.querySelectorAll('#bibletar_designs td');
     head_color_display.forEach((td, index)=> {
         /** I have these 2 if statements because shop_section_html isn't completely consecutive following
-         * with the buttons, it goes 1,3,4,5,6,7,8,9,10 but not consecutively with the button
+         * with the buttons, it goes 1,3,4,5,6,7,8,9,10,11 but not consecutively with the button
          */
         const pressed_color = 'rgb(255, 255, 255)';
         const not_pressed_color = 'rgb(206, 206, 206)';
@@ -781,9 +781,9 @@ function updateClosetSection (closet_section_html) {
     const td_containers = document.querySelectorAll('#choose_bibletar_stuff td');
 
     var newSources = [];
-    /*NO 's' after men!!!! Also it is just background, eyes, noses, and mouths that don't differ that
+    /*NO 's' after men!!!! Also it is just background, eyes, noses, mouths, and freckles that don't differ and
     are the same for both men and women or (boys and girls)
-    Look I had to add EYEBROWS because if you look at the original call in the function it goes up to 10
+    Look I had to add EYEBROWS because if you look at the original call in the function it goes up to 11
     so I got to account for that even if I am not going to use it*/
     var bibletar_stuff_part = ['background', 'face_men', 'shirt_men', 'glasses_men', 'hats_men', 'eyes', 'eyebrows_men','noses', 'mouths_men', 'hair_men', 'freckles'];
     if(i_am_a_girl == true) {
@@ -792,6 +792,7 @@ function updateClosetSection (closet_section_html) {
             // as long as it's not background, eyes, or nose change property for women
             if (i !== 0 || i !== 5 || i !== 7 || i !== 10) {
                 if (i == 1) {
+                    // remember that the neck for women's faces is skinnier than the neck for men's
                     bibletar_stuff_part[i] = 'face_women';
                 }
                 if (i == 2) {
@@ -911,7 +912,7 @@ function updateShopSection (shop_section_html) {
     const putting_on_items = document.querySelectorAll('#buy_and_try_items td');
 
     var newSources = [];
-    /*NO 's' after men!!!! Also it is just background, eyes, noses, and mouths that don't differ that
+    /*NO 's' after men!!!! Also it is just background, eyes, noses, mouths, and freckles that don't differ that
     are the same for both men and women or (boys and girls)
     Look I had to add EYEBROWS because if you look at the original call in the function it goes up to 10
     so I got to account for that even if I am not going to use it*/
@@ -922,6 +923,7 @@ function updateShopSection (shop_section_html) {
             // as long as it's not background, eyes, or nose change property for women
             if (i !== 0 || i !== 5 || i !== 7 || i !== 10) {
                 if (i == 1) {
+                    // remember that the neck for women's faces is skinnier than the neck for men's
                     bibletar_stuff_part[i] = 'face_women';
                 }
                 if (i == 2) {
