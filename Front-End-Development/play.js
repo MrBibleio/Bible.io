@@ -8425,6 +8425,46 @@ function level_1_Questions () {
         answer4.innerText += `a prophet  `;
         correct_answer = 4;
     }
+    if (randomQuestion == 88) {
+        question.innerText = `Why did most people follow Jesus?  `;
+        answer1.innerText += `miracles   `;
+        answer2.innerText += `money   `;
+        answer3.innerText += `power    `;
+        answer4.innerText += `fame  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 89) {
+        question.innerText = `Why did many people stop following Jesus?  `;
+        answer1.innerText += `because he was a false prophet   `;
+        answer2.innerText += `because he taught difficult teachings   `;
+        answer3.innerText += `because they didn't like him    `;
+        answer4.innerText += `because he stopped performing miracles  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 90) {
+        question.innerText = `Which apostle was shipwrecked?  `;
+        answer1.innerText += `Pudens   `;
+        answer2.innerText += `Diotrephes   `;
+        answer3.innerText += `Paul    `;
+        answer4.innerText += `Demas  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 91) {
+        question.innerText = `How many books are there in the Old Testament?  `;
+        answer1.innerText += `27   `;
+        answer2.innerText += `39   `;
+        answer3.innerText += `46    `;
+        answer4.innerText += `51  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 92) {
+        question.innerText = `How many books are there in the New Testament?  `;
+        answer1.innerText += `27   `;
+        answer2.innerText += `39   `;
+        answer3.innerText += `46    `;
+        answer4.innerText += `51  `;
+        correct_answer = 1;
+    }
 }
 
 function level_2_Questions () {
@@ -9940,6 +9980,46 @@ function level_2_Questions () {
         answer3.innerText += `the sons of Korah    `;
         answer4.innerText += `David  `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 190) {
+        question.innerText = `What was the name of the crippled man that was a relative of Saul?  `;
+        answer1.innerText += `Ishvi   `;
+        answer2.innerText += `Mephibosheth   `;
+        answer3.innerText += `Malchishua    `;
+        answer4.innerText += `Ishbosheth   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 191) {
+        question.innerText = `And Abner the son of Ner, and the servants of Ishbosheth the son of Saul, went out from _________ to Gibeon.  `;
+        answer1.innerText += `Mahanaim   `;
+        answer2.innerText += `Kedesh   `;
+        answer3.innerText += `Korazim    `;
+        answer4.innerText += `Rai   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 192) {
+        question.innerText = `And the time that David was king in Hebron over the house of Judah was _____________ .  `;
+        answer1.innerText += `2 years and ten months   `;
+        answer2.innerText += `seven years and six months   `;
+        answer3.innerText += `twenty two years and one month    `;
+        answer4.innerText += `thirty three years`;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 193) {
+        question.innerText = `David was thirty years old when he began to reign... in Jerusalem he reigned ________________ over all Israel and Judah.  `;
+        answer1.innerText += `2 years and ten months   `;
+        answer2.innerText += `seven years and six months   `;
+        answer3.innerText += `twenty two years and one month    `;
+        answer4.innerText += `thirty three years`;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 194) {
+        question.innerText = `How old was David when he began to reign as king?  `;
+        answer1.innerText += `13   `;
+        answer2.innerText += `22   `;
+        answer3.innerText += `30    `;
+        answer4.innerText += `40`;
+        correct_answer = 3;
     }
 }
 
