@@ -8513,6 +8513,22 @@ function level_1_Questions () {
         answer4.innerText += `Phanuel and Martha  `;
         correct_answer = 2;
     }
+    if (randomQuestion == 99) {
+        question.innerText = `How many years did Enoch walk with God?  `;
+        answer1.innerText += `50 years   `;
+        answer2.innerText += `120 years   `;
+        answer3.innerText += `300 years    `;
+        answer4.innerText += `his entire life  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 100) {
+        question.innerText = `What happened to Enoch when he was 365 years old  `;
+        answer1.innerText += `God took him   `;
+        answer2.innerText += `he died   `;
+        answer3.innerText += `he had leprosy    `;
+        answer4.innerText += `he had a son named Methuselah  `;
+        correct_answer = 1;
+    }
 }
 
 function level_2_Questions () {
@@ -10188,6 +10204,14 @@ function level_2_Questions () {
         answer3.innerText += `Baaseiah    `;
         answer4.innerText += `Malchiah   `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 210) {
+        question.innerText = `What was the name of on of Jacob's daughters?  `;
+        answer1.innerText += `Cozbi   `;
+        answer2.innerText += `Naphtali   `;
+        answer3.innerText += `Zebulun    `;
+        answer4.innerText += `Dinah   `;
+        correct_answer = 4;
     }
 }
 
