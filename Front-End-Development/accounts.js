@@ -83,7 +83,7 @@ var friends = {
     unique_code: [],
 
 }
-const default_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+const default_bibletar = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 const default_country = "America";
 /* Number.MAX_SAFE_INTEGER is a static property in JavaScript that represents the largest integer that can be reliably 
 stored and compared without losing precision. Its value is 9,007,199,254,740,991 (2⁵³ - 1). */
