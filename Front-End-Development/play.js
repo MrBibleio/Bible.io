@@ -8465,6 +8465,54 @@ function level_1_Questions () {
         answer4.innerText += `51  `;
         correct_answer = 1;
     }
+    if (randomQuestion == 93) {
+        question.innerText = `What idol did the Israelites worship in the wilderness?  `;
+        answer1.innerText += `Molech   `;
+        answer2.innerText += `Dagon   `;
+        answer3.innerText += `a golden calf    `;
+        answer4.innerText += `Ashtoreth  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 94) {
+        question.innerText = `On how many tablets were the 10 commandments written on?  `;
+        answer1.innerText += `one   `;
+        answer2.innerText += `two   `;
+        answer3.innerText += `three    `;
+        answer4.innerText += `four  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 95) {
+        question.innerText = `Jacob slept with his head on a rock, but what did he see in his dream?  `;
+        answer1.innerText += `angels ascending and descending a ladder to heaven   `;
+        answer2.innerText += `God sitting on his throne   `;
+        answer3.innerText += `all the host of heaven    `;
+        answer4.innerText += `the garden of Eden  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 96) {
+        question.innerText = `And he called the name of that place Bethel: but the name of that city was called _____ at the first.  `;
+        answer1.innerText += `Put   `;
+        answer2.innerText += `Sadeh   `;
+        answer3.innerText += `Luz    `;
+        answer4.innerText += `Migrash  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 97) {
+        question.innerText = `What did Cain receive from God after he killed his brother?  `;
+        answer1.innerText += `partial blindness   `;
+        answer2.innerText += `a thorn in his flesh   `;
+        answer3.innerText += `leprosy    `;
+        answer4.innerText += `a mark  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 98) {
+        question.innerText = `What were the names of Jesus' father and mother?  `;
+        answer1.innerText += `Zacharias and Elizabeth   `;
+        answer2.innerText += `Joseph and Mary   `;
+        answer3.innerText += `Simeon and Anna    `;
+        answer4.innerText += `Phanuel and Martha  `;
+        correct_answer = 2;
+    }
 }
 
 function level_2_Questions () {
