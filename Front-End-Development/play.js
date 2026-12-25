@@ -10021,6 +10021,54 @@ function level_2_Questions () {
         answer4.innerText += `40`;
         correct_answer = 3;
     }
+    if (randomQuestion == 195) {
+        question.innerText = `What was the name of the man that kept cursing David, when he, his acquaintances, and army fled his kingdom?  `;
+        answer1.innerText += `Doeg the Edomite   `;
+        answer2.innerText += `Sheba   `;
+        answer3.innerText += `Shimei    `;
+        answer4.innerText += `Eliahba`;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 196) {
+        question.innerText = `What was the name of the wise man whom David asked God to make his advice sound foolish?  `;
+        answer1.innerText += `Zadok   `;
+        answer2.innerText += `Abiathar   `;
+        answer3.innerText += `Hushai    `;
+        answer4.innerText += `Ahithophel   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 197) {
+        question.innerText = `What was the name of Caleb's father?  `;
+        answer1.innerText += `Othniel   `;
+        answer2.innerText += `Jephunneh   `;
+        answer3.innerText += `Bidkar    `;
+        answer4.innerText += `Tobiah   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 198) {
+        question.innerText = `Shammua was the son of _________  `;
+        answer1.innerText += `Zaccur   `;
+        answer2.innerText += `Jephunneh   `;
+        answer3.innerText += `Hori    `;
+        answer4.innerText += `Joseph   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 199) {
+        question.innerText = `Shaphat was the son of _________  `;
+        answer1.innerText += `Zaccur   `;
+        answer2.innerText += `Jephunneh   `;
+        answer3.innerText += `Hori    `;
+        answer4.innerText += `Joseph   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 200) {
+        question.innerText = `Igal was the son of _________  `;
+        answer1.innerText += `Zaccur   `;
+        answer2.innerText += `Jephunneh   `;
+        answer3.innerText += `Hori    `;
+        answer4.innerText += `Joseph   `;
+        correct_answer = 4;
+    }
 }
 
 function level_3_Questions () {
