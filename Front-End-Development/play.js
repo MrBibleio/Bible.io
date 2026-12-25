@@ -8377,6 +8377,54 @@ function level_1_Questions () {
         answer4.innerText += `twenty  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 82) {
+        question.innerText = `Where did Jesus preach his sermon on the mount?  `;
+        answer1.innerText += `in a desert   `;
+        answer2.innerText += `in the open fields   `;
+        answer3.innerText += `on a rooftop    `;
+        answer4.innerText += `on a mountain  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 83) {
+        question.innerText = `What is the name of the beloved city of God?  `;
+        answer1.innerText += `Jerusalem   `;
+        answer2.innerText += `Samaria   `;
+        answer3.innerText += `Bethlehem    `;
+        answer4.innerText += `Syria  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 84) {
+        question.innerText = `In which city was Jesus born?  `;
+        answer1.innerText += `Ramah   `;
+        answer2.innerText += `Bethlehem   `;
+        answer3.innerText += `Judea    `;
+        answer4.innerText += `Galilee  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 85) {
+        question.innerText = `Where did Jesus grow up?  `;
+        answer1.innerText += `in Nazareth of Galilee   `;
+        answer2.innerText += `in Capernaum of Galilee   `;
+        answer3.innerText += `in Bethsaida of Galilee    `;
+        answer4.innerText += `in Ramah of Galilee  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 86) {
+        question.innerText = `What did the Pharisees often call Jesus?  `;
+        answer1.innerText += `a good man   `;
+        answer2.innerText += `the Son of God   `;
+        answer3.innerText += `a carpenter    `;
+        answer4.innerText += `a blasphemer  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 87) {
+        question.innerText = `What did the common people often call Jesus?  `;
+        answer1.innerText += `the Son of God   `;
+        answer2.innerText += `a Pharisee   `;
+        answer3.innerText += `a Sadducee    `;
+        answer4.innerText += `a prophet  `;
+        correct_answer = 4;
+    }
 }
 
 function level_2_Questions () {
@@ -9883,6 +9931,14 @@ function level_2_Questions () {
         answer2.innerText += `in Ephesus   `;
         answer3.innerText += `in Dalmatia    `;
         answer4.innerText += `in Troas  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 189) {
+        question.innerText = `Who wrote most of the Psalms in the Bible?  `;
+        answer1.innerText += `Solomon   `;
+        answer2.innerText += `Asaph   `;
+        answer3.innerText += `the sons of Korah    `;
+        answer4.innerText += `David  `;
         correct_answer = 4;
     }
 }
