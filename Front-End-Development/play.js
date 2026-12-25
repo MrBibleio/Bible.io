@@ -8353,6 +8353,14 @@ function level_1_Questions () {
         answer4.innerText += `Wormwood  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 79) {
+        question.innerText = `What is the longest chapter in the Bible?  `;
+        answer1.innerText += `Ezekiel 23   `;
+        answer2.innerText += `Psalm 119   `;
+        answer3.innerText += `2 Kings 4   `;
+        answer4.innerText += `1 Kings 11  `;
+        correct_answer = 2;
+    }
     
 }
 
@@ -9717,6 +9725,38 @@ function level_2_Questions () {
         answer3.innerText += `Makkedah    `;
         answer4.innerText += `Obadiah  `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 171) {
+        question.innerText = `Who was the armor bearer of Joab the son of Zeruiah?  `;
+        answer1.innerText += `Naharai the Beerothite   `;
+        answer2.innerText += `Zelek the Ammonite   `;
+        answer3.innerText += `Ira the Ithrite    `;
+        answer4.innerText += `Uriah the Hittite  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 172) {
+        question.innerText = `What was the name of Jediael's brother?  `;
+        answer1.innerText += `Jaasiel the Mezobaite   `;
+        answer2.innerText += `Ithmah the Moabite   `;
+        answer3.innerText += `Joha the Tizite    `;
+        answer4.innerText += `Eliel the Mahavite  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 173) {
+        question.innerText = `What was the name of Jacob's firstborn?  `;
+        answer1.innerText += `Reuben   `;
+        answer2.innerText += `Naphtali   `;
+        answer3.innerText += `Levi    `;
+        answer4.innerText += `Simeon  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 174) {
+        question.innerText = `What was the name of Jacob's second child?  `;
+        answer1.innerText += `Reuben   `;
+        answer2.innerText += `Levi   `;
+        answer3.innerText += `Simeon    `;
+        answer4.innerText += `Benjamin  `;
+        correct_answer = 3;
     }
 }
 
