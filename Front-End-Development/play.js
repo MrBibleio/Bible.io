@@ -8361,7 +8361,22 @@ function level_1_Questions () {
         answer4.innerText += `1 Kings 11  `;
         correct_answer = 2;
     }
-    
+    if (randomQuestion == 80) {
+        question.innerText = `What did Jesus come to do to the law?  `;
+        answer1.innerText += `to destroy it   `;
+        answer2.innerText += `to improve it   `;
+        answer3.innerText += `to fulfill it   `;
+        answer4.innerText += `to expand it  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 81) {
+        question.innerText = `How many basic commandments did God give to the Israelites?  `;
+        answer1.innerText += `three   `;
+        answer2.innerText += `seven   `;
+        answer3.innerText += `ten    `;
+        answer4.innerText += `twenty  `;
+        correct_answer = 3;
+    }
 }
 
 function level_2_Questions () {
@@ -9845,6 +9860,30 @@ function level_2_Questions () {
         answer3.innerText += `Benjamin    `;
         answer4.innerText += `Dinah  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 186) {
+        question.innerText = `What was the name of Rebekah's nurse?  `;
+        answer1.innerText += `Bilhah   `;
+        answer2.innerText += `Zilpah   `;
+        answer3.innerText += `Leah    `;
+        answer4.innerText += `Deborah  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 187) {
+        question.innerText = `Which people lived in similar time periods?  `;
+        answer1.innerText += `Daniel and Jeremiah   `;
+        answer2.innerText += `Saul and Gamaliel   `;
+        answer3.innerText += `Abishai and Elihu    `;
+        answer4.innerText += `Ezra and Tychicus  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 188) {
+        question.innerText = `Where did Paul leave his cloak?  `;
+        answer1.innerText += `in Miletus   `;
+        answer2.innerText += `in Ephesus   `;
+        answer3.innerText += `in Dalmatia    `;
+        answer4.innerText += `in Troas  `;
+        correct_answer = 4;
     }
 }
 
