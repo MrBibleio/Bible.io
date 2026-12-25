@@ -7710,8 +7710,8 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 76;
-    const amount_of_question_in_level_2 = 170;
+    const amount_of_question_in_level_1 = 92;
+    const amount_of_question_in_level_2 = 209;
     const amount_of_question_in_level_3 = 86;
     const amount_of_question_in_level_4 = 56;
 
@@ -10068,6 +10068,78 @@ function level_2_Questions () {
         answer3.innerText += `Hori    `;
         answer4.innerText += `Joseph   `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 201) {
+        question.innerText = `Oshea was the son of _________  `;
+        answer1.innerText += `Susi   `;
+        answer2.innerText += `Sodi   `;
+        answer3.innerText += `Raphu    `;
+        answer4.innerText += `Nun   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 202) {
+        question.innerText = `Palti was the son of _________  `;
+        answer1.innerText += `Susi   `;
+        answer2.innerText += `Sodi   `;
+        answer3.innerText += `Raphu    `;
+        answer4.innerText += `Nun   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 203) {
+        question.innerText = `Gaddiel was the son of _________  `;
+        answer1.innerText += `Susi   `;
+        answer2.innerText += `Sodi   `;
+        answer3.innerText += `Raphu    `;
+        answer4.innerText += `Nun   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 204) {
+        question.innerText = `Gaddi was the son of _________  `;
+        answer1.innerText += `Susi   `;
+        answer2.innerText += `Sodi   `;
+        answer3.innerText += `Raphu    `;
+        answer4.innerText += `Nun   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 205) {
+        question.innerText = `Ammiel was the son of _________  `;
+        answer1.innerText += `Vophsi   `;
+        answer2.innerText += `Gemalli   `;
+        answer3.innerText += `Michael    `;
+        answer4.innerText += `Machi   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 206) {
+        question.innerText = `Sethur was the son of _________  `;
+        answer1.innerText += `Vophsi   `;
+        answer2.innerText += `Gemalli   `;
+        answer3.innerText += `Michael    `;
+        answer4.innerText += `Machi   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 207) {
+        question.innerText = `Nahbi was the son of _________  `;
+        answer1.innerText += `Vophsi   `;
+        answer2.innerText += `Gemalli   `;
+        answer3.innerText += `Michael    `;
+        answer4.innerText += `Machi   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 208) {
+        question.innerText = `Geuel was the son of _________  `;
+        answer1.innerText += `Vophsi   `;
+        answer2.innerText += `Gemalli   `;
+        answer3.innerText += `Michael    `;
+        answer4.innerText += `Machi   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 209) {
+        question.innerText = `And Moses called Oshea the son of Nun _________.  `;
+        answer1.innerText += `Jehoshua   `;
+        answer2.innerText += `Trophimus   `;
+        answer3.innerText += `Baaseiah    `;
+        answer4.innerText += `Malchiah   `;
+        correct_answer = 1;
     }
 }
 
