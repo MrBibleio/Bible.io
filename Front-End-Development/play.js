@@ -130,7 +130,16 @@ let my_history = {
     /* 24 hour minutes log for last time online number was changed 0-1439, this helps with preventing
     a user from spamming online and making it inaccurate */
     day_minutes_online_changed_log: 0,
+    // seconds spent in learning section of bible.io each day
     seconds_spent: 0,
+    
+    /* IMPORTANT NOTE: ANYTHING UNDER HERE SHOULD NEVER BE RESET!! DOES NOT GET RESET EVERYDAY!!!!!! */
+    awards: 0,
+    amount_of_points_needed_to_recieve_an_award: 1000,
+    cash_award: 100,
+    received_award: false,
+    my_record_points: 0,
+    my_record_highscores: [0, 0, 0, 0],
 };
 
 /** Home page is important, because it tells us whether, we are in the main page of play, or the searching for opponents
@@ -826,6 +835,34 @@ function update_Data_And_Continue_Game() {
         for (let i = 0; i < my_highscores.length; i++) {
             if (my_history.my_highscores[i] < my_highscores[i]) {
                 my_history.my_highscores[i] = my_highscores[i];
+            }
+        }
+    }
+    // awards check
+    if (my_history.received_award !== undefined && my_history.amount_of_points_needed_to_recieve_an_award !== undefined) {
+        if (my_history.received_award == false && my_points >= my_history.amount_of_points_needed_to_recieve_an_award) {
+            if (my_history.awards !== undefined) {
+                my_history.awards += 1;
+            }
+            if (my_history.cash_award !== undefined) {
+                my_cash += my_history.cash_award;
+            }
+            if (my_history.received_award !== undefined) {
+                my_history.received_award = true;
+            }
+        }
+    }
+    if (my_history.my_record_points !== undefined) {
+        if (my_points > my_history.my_record_points) {
+            my_history.my_record_points = my_points;
+        }
+    }
+    if (my_history.my_record_highscores !== undefined) {
+        for (let i = 0; i < my_highscores.length; i++) {
+            if (my_history.my_record_highscores[i] !== undefined) {
+                if (my_highscores[i] > my_history.my_record_highscores[i]) {
+                    my_history.my_record_highscores[i] = my_highscores[i];
+                }
             }
         }
     }
@@ -1770,6 +1807,36 @@ function use_backups_from_history_if_needed () {
         delete_my_history();
     }
     if (my_history.seconds_spent !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.awards !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.amount_of_points_needed_to_recieve_an_award !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.cash_award !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.received_award !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.my_record_points !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.my_record_highscores !== undefined) {
         // nothing
     } else {
         delete_my_history();

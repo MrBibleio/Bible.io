@@ -117,7 +117,16 @@ let my_history = {
     /* 24 hour minutes log for last time online number was changed 0-1439, this helps with preventing
     a user from spamming online and making it inaccurate */
     day_minutes_online_changed_log: 0,
+    // seconds spent in learning section of bible.io each day
     seconds_spent: 0,
+    
+    /* IMPORTANT NOTE: ANYTHING UNDER HERE SHOULD NEVER BE RESET!! DOES NOT GET RESET EVERYDAY!!!!!! */
+    awards: 0,
+    amount_of_points_needed_to_recieve_an_award: 1000,
+    cash_award: 100,
+    received_award: false,
+    my_record_points: 0,
+    my_record_highscores: [0, 0, 0, 0],
 };
 
 var friends = {
@@ -613,6 +622,36 @@ function use_backups_from_history_if_needed () {
     } else {
         delete_my_history();
     }
+    if (my_history.awards !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.amount_of_points_needed_to_recieve_an_award !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.cash_award !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.received_award !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.my_record_points !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.my_record_highscores !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
 
     /* save data, this happens after all the user's data has been loaded, and since cookies aren't
      working because they might be blocked by the website I need to save my_points and other 
@@ -892,6 +931,34 @@ function start_timer() {
                 // back up points, check if the variable exists first
                 if (my_history.my_points !== undefined) {
                     my_history.my_points = my_points;
+                }
+                // awards check
+                if (my_history.received_award !== undefined && my_history.amount_of_points_needed_to_recieve_an_award !== undefined) {
+                    if (my_history.received_award == false && my_points >= my_history.amount_of_points_needed_to_recieve_an_award) {
+                        if (my_history.awards !== undefined) {
+                            my_history.awards += 1;
+                        }
+                        if (my_history.cash_award !== undefined) {
+                            my_cash += my_history.cash_award;
+                        }
+                        if (my_history.received_award !== undefined) {
+                            my_history.received_award = true;
+                        }
+                    }
+                }
+                if (my_history.my_record_points !== undefined) {
+                    if (my_points > my_history.my_record_points) {
+                        my_history.my_record_points = my_points;
+                    }
+                }
+                if (my_history.my_record_highscores !== undefined) {
+                    for (let i = 0; i < my_highscores.length; i++) {
+                        if (my_history.my_record_highscores[i] !== undefined) {
+                            if (my_highscores[i] > my_history.my_record_highscores[i]) {
+                                my_history.my_record_highscores[i] = my_highscores[i];
+                            }
+                        }
+                    }
                 }
                 save_Data_to_Local_or_Session_Storage();
             }
