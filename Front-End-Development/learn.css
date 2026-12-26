@@ -921,14 +921,52 @@ table takes up the full width of it's parent the scrollable table */
 .stats-display {
     background-color: green;
     position: fixed;
-    left:1180px;
-    top:220px;
+    left:1130px;
+    top:120px;
     z-index: 1;
     padding: 5px;
     border-radius: 5px;
     border: 5px solid rgba(0, 0, 0, 0.5);
     font-size: 18px;
     text-align: center;
+    color: white;
+    text-shadow: black 0.5px 0.5px 2px;
+    overflow-x: auto;
+    width: 150px;
+}
+
+.stats-display #name {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: rgb(255, 191, 0);
+    font-size: 20px;
+    padding: 2px 5px;
+}
+
+
+.stats-display #time-spent {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: rgb(255, 191, 0);
+    font-size: 20px;
+    padding: 2px 5px;
+}
+
+.stats-display #my-points {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: rgb(255, 191, 0);
+    font-size: 20px;
+    padding: 2px 5px;
+}
+
+.stats-display #name-text {
+    padding: 2px 5px;
+}
+
+.stats-display #time-spent-text {
+    padding: 2px 5px;
+}
+
+.stats-display #my-points-text {
+    padding: 2px 5px;
 }
 
 .advertisements {
