@@ -452,6 +452,25 @@ it blends in with the short story rounded edge box display */
     border: 5px solid rgba(0, 0, 0, 0.5);
     box-shadow: black 0px 0px 5px;
     transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.bibleio-dev::after {
+    content: '';
+    background: linear-gradient(rgb(111, 255, 0), rgb(4, 255, 0));
+    height: 100%;
+    width: 0px;
+    left: 0;
+    top: 0;
+    position: absolute;
+    z-index: -1;
+    transition: 1s ease-in-out;
+}
+
+.bibleio-dev:hover::after {
+    width: 100%;
 }
 
 .bibleio-dev:hover {
