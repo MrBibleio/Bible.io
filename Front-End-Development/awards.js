@@ -1419,13 +1419,15 @@ function certificate_blind() {
     /* the certificate will be slightly transparent if the user has NOT yet received any awards, but once the
     user receives their first award, than it will be fully transparent */
     const certificateBlind = document.getElementById('certificate-blind');
+    const slightly_opaque = 'rgba(255, 255, 255, 0.7)';
+    const transparent = 'rgba(255, 255, 255, 0)';
     if (my_history.awards !== undefined) {
         if (my_history.awards < 1) {
             // slightly opaque
-            certificateBlind.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+            certificateBlind.style.backgroundColor = slightly_opaque;
         } else {
             // fully transparent
-            certificateBlind.style.backgroundColor = 'rgba(255, 255, 255, 0)';
+            certificateBlind.style.backgroundColor = transparent;
         }
     }
 }
