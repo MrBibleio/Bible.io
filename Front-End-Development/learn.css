@@ -841,7 +841,8 @@ table takes up the full width of it's parent the scrollable table */
     padding-bottom: 10px;
     text-align: center;
     /* right or left, down or up, blur radius, color */
-    text-shadow: 2px 2px 3px rgb(9, 9, 9);
+    text-shadow: 0.5px 0.5px 3px rgb(9, 9, 9),
+                 0.5px 0.5px 3px rgb(9, 9, 9);
     font-size: 30px;
 }
 
@@ -1071,6 +1072,8 @@ table takes up the full width of it's parent the scrollable table */
     padding: 6px;
     border-radius: 5px;
     color: white;
+    text-shadow: black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px;
     border: 2px solid black;
     box-shadow: rgb(0, 0, 0) 0px 0px 5px;
     transition: 0.3s;
