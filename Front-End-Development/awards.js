@@ -481,28 +481,7 @@ function use_backups_from_history_if_needed () {
      way to check if the variable does not exist is by doing if (my_history.my_points !== undefined */
 }
 
-function myBibletar () {
-
-    // WRITE Player's NAME
-
-    // black shadow add
-    ctx.shadowColor = "black";
-    ctx.shadowBlur = 3;
-    ctx.shadowOffsetX = 2;
-    ctx.shadowOffsetY = 2;
-
-    
-    ctx.font = "30px Arial";
-    ctx.strokeStyle = 'rgb(253, 253, 253)';
-    ctx.strokeText(my_name, 1190, 680);
-    ctx.fillStyle = 'rgb(251, 249, 249)';
-    ctx.fillText(my_name, 1190, 680);
-    
-    // black shadow remove
-    ctx.shadowColor = "white";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+function myBibletar() {
     
     
 
@@ -1404,8 +1383,8 @@ function myBibletar () {
      * function called item_chosen specifcally for closet_section NOT shop_section
      */
 
-    var shift_bibletar_x_over = 170;
-    var shift_bibletar_y_over = 250;
+    var shift_bibletar_x_over = -220;
+    var shift_bibletar_y_over = 290;
 
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
@@ -1431,6 +1410,9 @@ function update_users_certificate () {
         }
     }
     document.getElementById('user-name-text').innerText = my_name;
+    if (my_history.awards !== undefined) {
+        document.getElementById('awards-text').innerText = my_history.awards;
+    }
 }
 
 

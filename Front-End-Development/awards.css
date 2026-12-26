@@ -63,26 +63,85 @@ a:hover {
 .certificate {
     background-color: white;
     width: 1000px;
-    /* height: 600px; */
+    height: 740px;
     color:black;
     padding: 20px;
     position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1;
+    top: 10px;
+    left: 100px;
+    z-index: 0;
     text-align: center;
 }
 
 .certificate h1 {
     color:black;
+    font-size: 70px;
 }
+
+.certificate #personal-best-points {
+    font-size: 20px;
+}
+
+.certificate #personal-best-points-text {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.certificate #personal-best-highscores {
+    font-size: 20px;
+}
+
+.certificate #personal-best-level-1 {
+    font-size: 18px;
+}
+.certificate #personal-best-level-2 {
+    font-size: 18px;
+}
+.certificate #personal-best-level-3 {
+    font-size: 18px;
+}
+.certificate #personal-best-level-4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.certificate #awards {
+    font-size: 20px;
+}
+.certificate #awards-text {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.certificate #user-name {
+    font-size: 20px;
+}
+.certificate #user-name-text {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.certificate #certify-scriptures {
+    font-size: 20px;
+    margin-left: 100px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.certificate #bibleio-message {
+    font-size: 18px;
+    margin-left: 100px;
+    text-align: left;
+}
+
 
 #myCanvas {
     position: fixed;
     left: 0px;
     top: 86px;
-    border: 1px solid #000000;
-    background-color: #030303;
+    /* border: 1px solid #000000; */
+    /* this makes the canvas see through */
+    /* background-color: ; */
 }
 
 .return-to-account {
