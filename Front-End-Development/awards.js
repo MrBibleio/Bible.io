@@ -1421,6 +1421,18 @@ function myBibletar () {
 
 }
 
+function update_users_certificate () {
+    if (my_history.my_record_points !== undefined) {
+        document.getElementById('personal-best-points-text').innerText = my_history.my_record_points + " points";
+    }
+    if (my_history.my_record_highscores !== undefined) {
+        for (let i = 0; i < my_history.my_record_highscores.length; i++) {
+            document.getElementById(`personal-best-level-${(i+1)}`).innerText = my_history.my_record_highscores[i];
+        }
+    }
+    document.getElementById('user-name-text').innerText = my_name;
+}
+
 
 function wipeOutEntireScreen() {
     ctx.clearRect(0,0, canvas.width, canvas.height);
@@ -1429,6 +1441,7 @@ function wipeOutEntireScreen() {
 
 function drawGame() {
     myBibletar();
+    update_users_certificate();
 }
 
 
