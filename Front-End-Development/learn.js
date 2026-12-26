@@ -1937,6 +1937,7 @@ function update_user_stats () {
     document.getElementById('name-text').innerText = my_name;
     document.getElementById('time-spent-text').innerText = formatDisplayTimeSpent(my_history.seconds_spent);
     document.getElementById('my-points-text').innerText = my_points;
+    document.getElementById('awards-text').innerText = my_history.awards;
 }
 
 function show_or_hide_html_elements() {

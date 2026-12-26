@@ -958,6 +958,13 @@ table takes up the full width of it's parent the scrollable table */
     padding: 2px 5px;
 }
 
+.stats-display #awards {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: rgb(255, 191, 0);
+    font-size: 20px;
+    padding: 2px 5px;
+}
+
 .stats-display #name-text {
     padding: 2px 5px;
 }
@@ -967,6 +974,10 @@ table takes up the full width of it's parent the scrollable table */
 }
 
 .stats-display #my-points-text {
+    padding: 2px 5px;
+}
+
+.stats-display #awards-text {
     padding: 2px 5px;
 }
 
