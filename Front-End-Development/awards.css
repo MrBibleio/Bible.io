@@ -60,6 +60,14 @@ a:hover {
     color: #ffb700;
 }
 
+#myCanvas {
+    position: fixed;
+    left: 0px;
+    top: 86px;
+    border: 1px solid #000000;
+    background-color: #030303;
+}
+
 .return-to-account {
     color:white;
     text-shadow: black 0.5px 0.5px 2px;

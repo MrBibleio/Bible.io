@@ -285,7 +285,7 @@ let mouseY = 0;
 var my_name = "Unknown Player"
 
 /* I'm doing let instead of const because I need to be able to reassign this object, originally
-made in play.js and now everytime I update it, I must update it in learn.js and account.js, I tried
+made in play.js and now everytime I update it, I must update it in learn.js, awards.js and account.js, I tried
 to prevent that from happening, but alas, I can't, or else, the program will crash in unexpected
 cases, remember to update reset_all_data_in_backup_history function() and the 
 use_backups_from_history_if_needed() function in learn.js and account.js, 
