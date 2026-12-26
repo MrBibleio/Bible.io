@@ -73,6 +73,19 @@ a:hover {
     text-align: center;
 }
 
+.certificate-blind {
+    /* covers the certifcate if the user has not yet received any awards */
+    background-color: rgb(255, 255, 255);
+    width: 1000px;
+    height: 740px;
+    color:black;
+    padding: 20px;
+    position: fixed;
+    top: 10px;
+    left: 100px;
+    z-index: 1;
+}
+
 .certificate h1 {
     color:black;
     font-size: 70px;

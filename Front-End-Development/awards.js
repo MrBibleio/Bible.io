@@ -1415,6 +1415,21 @@ function update_users_certificate () {
     }
 }
 
+function certificate_blind() {
+    /* the certificate will be slightly transparent if the user has NOT yet received any awards, but once the
+    user receives their first award, than it will be fully transparent */
+    const certificateBlind = document.getElementById('certificate-blind');
+    if (my_history.awards !== undefined) {
+        if (my_history.awards < 1) {
+            // slightly opaque
+            certificateBlind.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+        } else {
+            // fully transparent
+            certificateBlind.style.backgroundColor = 'rgba(255, 255, 255, 0)';
+        }
+    }
+}
+
 
 function wipeOutEntireScreen() {
     ctx.clearRect(0,0, canvas.width, canvas.height);
@@ -1424,6 +1439,7 @@ function wipeOutEntireScreen() {
 function drawGame() {
     myBibletar();
     update_users_certificate();
+    certificate_blind();
 }
 
 
