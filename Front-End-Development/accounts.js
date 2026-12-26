@@ -2017,7 +2017,12 @@ function display_my_progress_info() {
     ctx.fillStyle = 'rgb(253, 253, 253)';
     ctx.fillText("Points: " + my_points, score_and_goal_xpos, score_and_goal_y_pos);
 
-    var goal_points = 100;
+    var goal_points;
+    if (my_history.amount_of_points_needed_to_recieve_an_award !== undefined) {
+        goal_points = my_history.amount_of_points_needed_to_recieve_an_award;
+    } else {
+        goal_points = 1000;
+    }
 
     ctx.font = "20px Arial";
     var bolden_text = 2;
@@ -2248,7 +2253,7 @@ function displayStorageQuantity() {
         /* Returns a number rounded to 4 decimal places, but since JavaScipt does not store trailing zeros for integers you might not see 4 digits */ 
     } 
 
-    const both_storage_info_x_pos = 472;
+    const both_storage_info_x_pos = 1102;
     const both_storage_info_y_pos = 620;
 
     ctx.shadowColor = "black";
