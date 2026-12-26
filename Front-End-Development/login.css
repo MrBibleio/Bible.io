@@ -295,17 +295,40 @@ to the parent assuming the parent is position relative */
 
 #guest-redirect button {
     transition: 0.3s ease;
-    background-color: white;
+    /* background-color: white; */
     font-size: 20px;
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#guest-redirect button::after {
+    content: '';
+    background: linear-gradient(rgb(111, 255, 0), rgb(4, 255, 0));
+    height: 100%;
+    width: 0px;
+    left: 0;
+    top: 0;
+    position: absolute;
+    z-index: -1;
+    transition: 1s ease-in-out;
+}
+
+#guest-redirect button:hover::after {
+    width: 100%;
 }
 
 #guest-redirect button:hover {
     cursor: pointer;
-    box-shadow: inset black 0px 0px 2px;
-    border: 2px solid black;
-    color: orange;
-    text-shadow: black 0.2px 0.2px 1px;
+    box-shadow: black 0px 0px 10px;
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    color: white;
+    text-shadow: black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px;
+    border-radius: 30px;
+    filter: brightness(150%);
 }
+
 
 .guest-redirect:hover {
     /* for some reason cursor:pointer doesn't work here, so I use it in the one above */
