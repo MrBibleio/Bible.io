@@ -302,6 +302,7 @@ let my_history = {
     /* 24 hour minutes log for last time online number was changed 0-1439, this helps with preventing
     a user from spamming online and making it inaccurate */
     day_minutes_online_changed_log: 0,
+    seconds_spent: 0,
 };
 
 var box_x_pos = 1;
@@ -780,6 +781,9 @@ function reset_all_data_in_backup_history() {
     if (my_history.day_minutes_online_changed_log !== undefined) {
         my_history.day_minutes_online_changed_log = -30;
     }
+    if (my_history.seconds_spent !== undefined) {
+        my_history.seconds_spent = 0;
+    }
     // resets your friends points to 0
     for (let i = 0; i < friends.points.length; i++) {
         friends.points[i] = 0;
@@ -827,6 +831,11 @@ function use_backups_from_history_if_needed () {
     }
 
     if (my_history.day_minutes_online_changed_log !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.seconds_spent !== undefined) {
         // nothing
     } else {
         delete_my_history();

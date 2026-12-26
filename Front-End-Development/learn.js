@@ -117,6 +117,7 @@ let my_history = {
     /* 24 hour minutes log for last time online number was changed 0-1439, this helps with preventing
     a user from spamming online and making it inaccurate */
     day_minutes_online_changed_log: 0,
+    seconds_spent: 0,
 };
 
 var friends = {
@@ -553,6 +554,9 @@ function reset_all_data_in_backup_history() {
     if (my_history.day_minutes_online_changed_log !== undefined) {
         my_history.day_minutes_online_changed_log = -30;
     }
+    if (my_history.seconds_spent !== undefined) {
+        my_history.seconds_spent = 0;
+    }
     // resets your friends points to 0
     for (let i = 0; i < friends.points.length; i++) {
         friends.points[i] = 0;
@@ -577,7 +581,7 @@ function use_backups_from_history_if_needed () {
     setting a different variable to it's value */
     if (my_points == 0) {
         /** If my_points equals 0 then we need to use our BACKUPS for points and highscores, remember that this is
-         * the MOST EFFECTIVE WAY to know whether backups specifically for points and highscores are needed, which is
+         * the MOST EFFECTIVE WAY to know whether backups SPECIFICALLY for points and highscores are needed, which is
          * if your points equals 0
          */
         // cookies failed because site is blocking cookies, use data from back ups
@@ -600,6 +604,11 @@ function use_backups_from_history_if_needed () {
     }
 
     if (my_history.day_minutes_online_changed_log !== undefined) {
+        // nothing
+    } else {
+        delete_my_history();
+    }
+    if (my_history.seconds_spent !== undefined) {
         // nothing
     } else {
         delete_my_history();
@@ -764,8 +773,13 @@ function drawGameAssets () {
 }
 
 var new_second = 0;
-var seconds_spent = 0;
+var seconds_spent = my_history.seconds_spent;
 function showTimeSpent() {
+    if (my_history.seconds_spent !== undefined) {
+        if (my_history.seconds_spent > seconds_spent) { 
+            seconds_spent = my_history.seconds_spent; 
+        }
+    }
 
     // timer background
     ctx.fillStyle = 'rgba(3, 3, 3, 0.5)';
@@ -810,6 +824,7 @@ function showTimeSpent() {
     if (seconds != new_second) {
         new_second = seconds;
         seconds_spent += 1;
+        my_history.seconds_spent = seconds_spent;
     }
 
     formatted_time = formatDisplayTimeSpent(seconds_spent);
