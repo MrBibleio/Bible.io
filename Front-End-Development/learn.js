@@ -772,6 +772,38 @@ function drawGameAssets () {
     ctx.font = "25px Arial";
 }
 
+function formatDisplayTimeSpent(seconds_spent) {
+    var min_spent = 0;
+    var hr_spent = 0;
+
+    if (seconds_spent > 59) {
+        min_spent = Math.floor(seconds_spent/60);
+        seconds_spent -= (min_spent * 60);
+    }
+    if (min_spent > 59) {
+        hr_spent = Math.floor(min_spent/60);
+        min_spent -= (hr_spent * 60);
+    }
+    if (seconds_spent < 10 && min_spent > 0) {
+        seconds_spent = "0" + seconds_spent;
+    }
+    if (min_spent < 10 && hr_spent > 0) {
+        min_spent = "0" + min_spent;
+    }
+    if (hr_spent < 10) {
+        hr_spent = "0" + hr_spent;
+    }
+    if (hr_spent > 0) {
+        return (hr_spent + ": " + min_spent + ": " + seconds_spent);
+    } else {
+        if (min_spent > 0) {
+            return (min_spent + ": " + seconds_spent);
+        } else {
+            return (seconds_spent);
+        }
+    }
+}
+
 var new_second = 0;
 var seconds_spent = my_history.seconds_spent;
 function showTimeSpent() {
@@ -787,37 +819,6 @@ function showTimeSpent() {
     ctx.fillStyle = 'rgba(7, 116, 146, 0.5)';
     ctx.fillRect(1200, 100, 300, 120);
 
-    function formatDisplayTimeSpent(seconds_spent) {
-        var min_spent = 0;
-        var hr_spent = 0;
-
-        if (seconds_spent > 59) {
-            min_spent = Math.floor(seconds_spent/60);
-            seconds_spent -= (min_spent * 60);
-        }
-        if (min_spent > 59) {
-            hr_spent = Math.floor(min_spent/60);
-            min_spent -= (hr_spent * 60);
-        }
-        if (seconds_spent < 10 && min_spent > 0) {
-            seconds_spent = "0" + seconds_spent;
-        }
-        if (min_spent < 10 && hr_spent > 0) {
-            min_spent = "0" + min_spent;
-        }
-        if (hr_spent < 10) {
-            hr_spent = "0" + hr_spent;
-        }
-        if (hr_spent > 0) {
-            return (hr_spent + ": " + min_spent + ": " + seconds_spent);
-        } else {
-            if (min_spent > 0) {
-                return (min_spent + ": " + seconds_spent);
-            } else {
-                return (seconds_spent);
-            }
-        }
-    }
 
     const date = new Date();
     const seconds = date.getSeconds();
@@ -827,7 +828,7 @@ function showTimeSpent() {
         my_history.seconds_spent = seconds_spent;
     }
 
-    formatted_time = formatDisplayTimeSpent(seconds_spent);
+    var formatted_time = formatDisplayTimeSpent(seconds_spent);
 
 
     ctx.fillStyle = 'rgb(14, 53, 77)';
@@ -1865,40 +1866,10 @@ function draw_Background () {
 
 }
 
-function show_points_display () {
-    const points_box_x_pos = 1190;
-    const points_box_y_pos = 140;
-    const points_box_width = 110;
-    const points_box_height = 50;
-    ctx.fillStyle = 'rgb(120, 120, 120)';
-    ctx.fillRect(points_box_x_pos - 2, points_box_y_pos - 2, points_box_width + 4, points_box_height + 4);
-
-    var gradient = ctx.createLinearGradient(0, points_box_y_pos, 0, (points_box_y_pos + points_box_height));
-    gradient.addColorStop(0, 'rgb(142, 142, 142)');
-    gradient.addColorStop(1, 'rgb(212, 212, 212)')
-    ctx.fillStyle = gradient;
-    ctx.fillRect(points_box_x_pos, points_box_y_pos, points_box_width, points_box_height);
-
-    // black shadow add
-    ctx.shadowColor = 'rgb(8, 8, 8)';
-    ctx.shadowBlur = 2;
-    ctx.shadowOffsetX = 0.5;
-    ctx.shadowOffsetY = 0.5;
-
-    ctx.font = "20px Arial";
-    ctx.fillStyle = 'rgb(255, 255, 255)';
-    var bolden_text = 3;
-    for (let i = 0; i < bolden_text; i++) {
-        ctx.fillText("Points: ", points_box_x_pos + 20, points_box_y_pos + 20);
-        // sends points text back half of the with of one number, that way it always stays in the center
-        ctx.fillText(my_points, points_box_x_pos + 45 - (((my_points).toString().length - 1) * 16), points_box_y_pos + 40);
-    }
-
-    // black shadow remove
-    ctx.shadowColor = "white";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+function update_user_stats () {
+    document.getElementById('name-text').innerText = my_name;
+    document.getElementById('time-spent-text').innerText = formatDisplayTimeSpent(my_history.seconds_spent);
+    document.getElementById('my-points-text').innerText = my_points;
 }
 
 function show_or_hide_html_elements() {
@@ -1908,10 +1879,12 @@ function show_or_hide_html_elements() {
         go_back_button.style.display = "none";
         big_text.style.display = "block";
         small_text.style.display = "block";
+        document.getElementById('stats-display').style.display = "block";
     } else if (learn_page == 2) {
         go_back_button.style.display = "block";
         big_text.style.display = "none";
         small_text.style.display = "none";
+        document.getElementById('stats-display').style.display = "none";
     }
 }
 
@@ -1931,7 +1904,7 @@ function drawGame() {
     takeCareOfText();
     show_or_hide_html_elements();
     if (learn_page == 1) {
-        show_points_display();
+        update_user_stats();
     }
     if (learn_page == 2) {
         drawGameAssets();

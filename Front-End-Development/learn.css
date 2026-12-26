@@ -918,6 +918,19 @@ table takes up the full width of it's parent the scrollable table */
     filter: brightness(170%);
 }
 
+.stats-display {
+    background-color: green;
+    position: fixed;
+    left:1180px;
+    top:220px;
+    z-index: 1;
+    padding: 5px;
+    border-radius: 5px;
+    border: 5px solid rgba(0, 0, 0, 0.5);
+    font-size: 18px;
+    text-align: center;
+}
+
 .advertisements {
     background-color: #c90000;
     box-shadow: inset 1px 1px 15px #0b0b0b;

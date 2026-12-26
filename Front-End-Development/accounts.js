@@ -808,7 +808,7 @@ function use_backups_from_history_if_needed () {
     setting a different variable to it's value */
     if (my_points == 0) {
         /** If my_points equals 0 then we need to use our BACKUPS for points and highscores, remember that this is
-         * the MOST EFFECTIVE WAY to know whether backups specifically for points and highscores are needed, which is
+         * the MOST EFFECTIVE WAY to know whether backups SPECIFICALLY for points and highscores are needed, which is
          * if your points equals 0
          */
         // cookies failed because site is blocking cookies, use data from back ups
