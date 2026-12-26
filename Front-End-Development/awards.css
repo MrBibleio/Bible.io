@@ -60,6 +60,23 @@ a:hover {
     color: #ffb700;
 }
 
+.certificate {
+    background-color: white;
+    width: 1000px;
+    /* height: 600px; */
+    color:black;
+    padding: 20px;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    text-align: center;
+}
+
+.certificate h1 {
+    color:black;
+}
+
 #myCanvas {
     position: fixed;
     left: 0px;
