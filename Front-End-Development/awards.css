@@ -12,7 +12,7 @@
 @font-face {
     font-family: 'Passion';
     /* I got this font from google fonts
-    https://fonts.google.com/selection
+    https://fonts.google.com/specimen/Passions+Conflict?preview.script=Latn&preview.lang=en_Latn
      */
     src: url(./fonts/PassionsConflict-Regular.ttf);
     font-weight: normal;
@@ -224,7 +224,9 @@ a:hover {
     font-size: 30px;
     margin-left: 100px;
     text-align: left;
-    font-family: 'Passion';
+    /* cursive is a fall back just in case the Passion font doesn't load, and then Arial is the last back up
+    just in case both Passion and cursive don't load */
+    font-family: 'Passion', cursive, Arial;
 }
 .certificate #user-name-text {
     font-size: 40px;
