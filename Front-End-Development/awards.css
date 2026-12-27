@@ -9,6 +9,16 @@
     --login-color: rgb(72, 9, 72);
 }
 
+@font-face {
+    font-family: 'Passion';
+    /* I got this font from google fonts
+    https://fonts.google.com/selection
+     */
+    src: url(./fonts/PassionsConflict-Regular.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -211,9 +221,10 @@ a:hover {
 }
 
 .certificate #user-name {
-    font-size: 20px;
+    font-size: 30px;
     margin-left: 100px;
     text-align: left;
+    font-family: 'Passion';
 }
 .certificate #user-name-text {
     font-size: 40px;
