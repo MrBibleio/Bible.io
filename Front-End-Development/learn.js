@@ -910,6 +910,19 @@ function showTimeSpent() {
 
 }
 
+var show_awards_alert = true;
+function check_if_eligible_for_an_award () {
+    if (show_awards_alert == true) {
+        if (my_points >= my_history.amount_of_points_needed_to_recieve_an_award && my_history.received_award == false) {
+            document.getElementById('awards-alert').style.display = "block";
+            show_awards_alert = false;
+        }
+    }
+}
+function hide_awards_alert () {
+    document.getElementById('awards-alert').style.display = "none";
+}
+
 function start_timer() {
     const date = new Date();
     const hours = date.getHours();
@@ -928,6 +941,9 @@ function start_timer() {
                 check_if_data_in_backup_history_needs_to_be_reset();
                 // if the player is actually learning something, not just looking at the front page then give them points
                 my_points += 1;
+                /* check to receive if the user has received an award right after they've earned a point and 
+                before my_history.received_award is set to true */
+                check_if_eligible_for_an_award();
                 // back up points, check if the variable exists first
                 if (my_history.my_points !== undefined) {
                     my_history.my_points = my_points;

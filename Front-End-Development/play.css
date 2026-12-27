@@ -801,13 +801,44 @@ form input::placeholder {
     font-weight: bold;
 }
 
-
-
 .custom-alert-box button:hover {
     filter: brightness(150%);
 }
 
+/* awards alert message telling the user that they have received a certificate */
+.awards-alert {
+    background-color: rgba(255, 255, 255, 1);
+    z-index: 1;
+    position: fixed;
+    left: 500px;
+    top: 300px;
+    border: 10px solid rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    padding: 20px;
+    display: none;
+}
 
+.awards-alert button {
+    font-size: 30px;
+}
+
+.awards-alert button:hover {
+    cursor: pointer;
+}
+
+.awards-alert #side-to-side-awards-stuff {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}   
+
+.awards-alert #side-to-side-awards-stuff img {
+    border-radius: 5px;
+    box-shadow: black 0px 0px 3px;
+}
 
 .building-faith {
     position: fixed;

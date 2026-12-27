@@ -7213,6 +7213,10 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
 
 }
 
+function hide_awards_alert () {
+    document.getElementById('awards-alert').style.display = "none";
+}
+
 const alertBox = document.getElementById('custom-alert')
 const alertButton = document.getElementById('custom-alert-button');
 
@@ -7229,7 +7233,7 @@ alertButton.addEventListener("click", function() {
 })
 
 
-
+var show_awards_alert = true;
 var show_accomplishment = true;
 var bonus_money = 0;
 
@@ -7542,6 +7546,14 @@ function show_results() {
         // ctx.fillText("Congrats, you got 1st place and you earned a bonus of $ " + bonus_money + " dollars", 212, 602);
     }
 
+    if (show_awards_alert == true) {
+        /* this game points is only added to my points once the button save & continue is pressed so I have to add it here in the if statement */
+        if ((my_points + this_game_points) >= my_history.amount_of_points_needed_to_recieve_an_award && my_history.received_award == false) {
+            document.getElementById('awards-alert').style.display = "block";
+            show_awards_alert = false;
+        }
+    }
+
     const date = new Date();
     const year = date.getFullYear();
 
@@ -7556,7 +7568,6 @@ function show_results() {
     ctx.fillStyle = 'rgb(0, 0, 0)';
     ctx.fillText(year + " Bibleio | Bible.io Corporation", 1050, corporation_text_y_pos);
 }
-
 
 
 function check_if_answer_is_correct(my_answer_html) {
