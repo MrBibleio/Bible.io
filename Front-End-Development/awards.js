@@ -66,6 +66,8 @@ var my_name = "Guest Player";
 var my_points = 0;
 var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 var my_country = "America";
+var i_am_a_boy = true;
+var i_am_a_girl = false;
 /* While it is true that my_highscores is not actually really used in awards.js, I'm just keeping it here
 just in case I accidentally forget to comment out declarations for it, to prevent the entire script
 from crashing, since sometimes I just directly copy and paste code from play.js that is the same thing
@@ -1398,6 +1400,17 @@ function myBibletar() {
     resizeImageByPixels_and_draw(img_hair, 1097 + shift_bibletar_x_over, 135 + shift_bibletar_y_over, 44, 10);
     resizeImageByPixels_and_draw(img_hats, 1150 + shift_bibletar_x_over, 140 + shift_bibletar_y_over, 50, 5);
 
+}
+
+figure_out_whether_i_am_a_boy_or_a_girl();
+function figure_out_whether_i_am_a_boy_or_a_girl () {
+    if (my_bibletar_svg[0]  == 1) {
+        i_am_a_boy = true;
+        i_am_a_girl = false;
+    } else {
+        i_am_a_girl = true;
+        i_am_a_boy = false;
+    }
 }
 
 function update_users_certificate () {
