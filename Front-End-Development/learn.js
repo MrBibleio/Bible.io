@@ -941,7 +941,7 @@ function start_timer() {
                 check_if_data_in_backup_history_needs_to_be_reset();
                 // if the player is actually learning something, not just looking at the front page then give them points
                 my_points += 1;
-                /* check to receive if the user has received an award right after they've earned a point and 
+                /* check to see if the user has received an award right after they've earned a point(s) and 
                 before my_history.received_award is set to true */
                 check_if_eligible_for_an_award();
                 // back up points, check if the variable exists first

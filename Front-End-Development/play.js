@@ -826,6 +826,9 @@ function update_Data_And_Continue_Game() {
 
     // updates my total points
     my_points += this_game_points;
+    /* check to see if the user has received an award right after they've earned a point(s) and 
+    before my_history.received_award is set to true */
+    check_if_eligible_for_an_award();
     // back up points, check if the variable exists first
     if (my_history.my_points !== undefined) {
         my_history.my_points += this_game_points;
@@ -7213,6 +7216,15 @@ function broadcast_game_is_over (time_alloted_for_each_game) {
 
 }
 
+var show_awards_alert = true;
+function check_if_eligible_for_an_award () {
+    if (show_awards_alert == true) {
+        if (my_points >= my_history.amount_of_points_needed_to_recieve_an_award && my_history.received_award == false) {
+            document.getElementById('awards-alert').style.display = "block";
+            show_awards_alert = false;
+        }
+    }
+}
 function hide_awards_alert () {
     document.getElementById('awards-alert').style.display = "none";
 }
@@ -7227,13 +7239,12 @@ window.alert = function(message) {
     alertBox.style.display = 'flex';
     alertButton.style.fontSize = "12px";
 
-}
+};
 alertButton.addEventListener("click", function() {
     alertBox.style.display = "none";
-})
+});
 
 
-var show_awards_alert = true;
 var show_accomplishment = true;
 var bonus_money = 0;
 
@@ -7544,14 +7555,6 @@ function show_results() {
         alert("You got 1st place and earned $" + bonus_money + " dollars");
         show_accomplishment = false;
         // ctx.fillText("Congrats, you got 1st place and you earned a bonus of $ " + bonus_money + " dollars", 212, 602);
-    }
-
-    if (show_awards_alert == true) {
-        /* this game points is only added to my points once the button save & continue is pressed so I have to add it here in the if statement */
-        if ((my_points + this_game_points) >= my_history.amount_of_points_needed_to_recieve_an_award && my_history.received_award == false) {
-            document.getElementById('awards-alert').style.display = "block";
-            show_awards_alert = false;
-        }
     }
 
     const date = new Date();
