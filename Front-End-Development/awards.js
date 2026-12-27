@@ -1518,9 +1518,9 @@ function certificate_blind() {
             // visible but slightly opaque
             certificateBlind.style.backgroundColor = slightly_opaque;
             certificateBlind.style.display = "flex";
+            certificateBlind.style.display = "none";
         } else {
             // invisible
-            certificateBlind.style.display = "none";
         }
     }
 }
