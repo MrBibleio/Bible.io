@@ -1513,15 +1513,13 @@ function certificate_blind() {
     user receives their first award, than it will be fully transparent */
     const certificateBlind = document.getElementById('certificate-blind');
     const slightly_opaque = 'rgba(255, 255, 255, 0.85)';
-    const transparent = 'rgba(255, 255, 255, 0)';
     if (my_history.awards !== undefined) {
         if (my_history.awards < 1) {
-            // slightly opaque
+            // visible but slightly opaque
             certificateBlind.style.backgroundColor = slightly_opaque;
             certificateBlind.style.display = "flex";
         } else {
-            // fully transparent
-            certificateBlind.style.backgroundColor = transparent;
+            // invisible
             certificateBlind.style.display = "none";
         }
     }
