@@ -93,10 +93,22 @@ a:hover {
 .certificate #inner-rect {
     background-color: rgb(255, 255, 255);
     padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 900px;
+    position: relative;
+    left: 40px;
 }
 
 .certificate #inner-rect::after {
     content: '';
+    width: 102%;
+    height: 102%;
+    position: absolute;
+    z-index: -1;
+    background: linear-gradient(to bottom right, rgb(251, 255, 0), rgb(116, 75, 0));
+    place-self: center;
 }
 
 .certificate-blind h1 {
