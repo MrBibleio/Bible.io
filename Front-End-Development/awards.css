@@ -100,6 +100,15 @@ a:hover {
     justify-content: center;
 }
 
+.certificate-blind h1 {
+    margin: 0;
+}
+
+.certificate-blind p {
+    margin: 0;
+    font-size: 20px;
+}
+
 .certificate #inner-rect {
     background-color: rgb(255, 255, 255);
     padding: 5px;
@@ -138,7 +147,7 @@ a:hover {
 
 .certificate h1 {
     margin: 0;
-    margin-top: 20px;
+    margin-top: 5px;
     color:black;
     font-size: 70px;
     text-decoration: underline;
