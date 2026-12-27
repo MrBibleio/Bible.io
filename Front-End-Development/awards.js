@@ -1404,7 +1404,7 @@ function myBibletar() {
 
 figure_out_whether_i_am_a_boy_or_a_girl();
 function figure_out_whether_i_am_a_boy_or_a_girl () {
-    if (my_bibletar_svg[0]  == 1) {
+    if (my_bibletar_svg[0] == 1) {
         i_am_a_boy = true;
         i_am_a_girl = false;
     } else {
