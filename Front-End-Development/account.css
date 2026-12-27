@@ -479,7 +479,7 @@ form div.incorrect input {
     background: linear-gradient(rgb(0, 217, 255), rgb(2, 120, 224));
     z-index: 1;
     position: fixed;
-    top: 690px;
+    top: 680px;
     left: 480px;
     font-size: 40px;
     color:white;

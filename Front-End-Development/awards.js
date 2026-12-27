@@ -1426,21 +1426,103 @@ function update_users_certificate () {
     if (my_history.awards !== undefined) {
         document.getElementById('awards-text').innerText = my_history.awards;
     }
+    document.getElementById('date-printed').innerText = get_and_format_date();
+}
+
+function get_and_format_date() {
+    const date = new Date();
+    const month = date.getMonth();
+    /** Returns an integer, between 0 and 11, representing the month for the given date according to local time: 0 
+     * for January, 1 for February, and so on */
+    const day_of_month = date.getDate();
+    /** Returns an integer, between 0 and 6, representing the day of the week for the given date according 
+     * to local time: 0 for Sunday, 1 for Monday, 2 for Tuesday, and so on */
+    const day_week = date.getDay();
+    const year = date.getFullYear();
+
+    var month_in_text = "January";
+    var day_of_the_week = "Sunday";
+
+    if (day_week == 0) {
+        day_of_the_week = "Sunday";
+    }
+    if (day_week == 1) {
+        day_of_the_week = "Monday";
+    }
+    if (day_week == 2) {
+        day_of_the_week = "Tuesday";
+    }
+    if (day_week == 3) {
+        day_of_the_week = "Wednesday";
+    }
+    if (day_week == 4) {
+        day_of_the_week = "Thursday";
+    }
+    if (day_week == 5) {
+        day_of_the_week = "Friday";
+    }
+    if (day_week == 6) {
+        day_of_the_week = "Saturday";
+    }
+
+
+    if (month == 0) {
+        month_in_text = "January";
+    }
+    if (month == 1) {
+        month_in_text = "February";
+    }
+    if (month == 2) {
+        month_in_text = "March";
+    }
+    if (month == 3) {
+        month_in_text = "April";
+    }
+    if (month == 4) {
+        month_in_text = "May";
+    }
+    if (month == 5) {
+        month_in_text = "June";
+    }
+    if (month == 6) {
+        month_in_text = "July";
+    }
+    if (month == 7) {
+        month_in_text = "August";
+    }
+    if (month == 8) {
+        month_in_text = "September";
+    }
+    if (month == 9) {
+        month_in_text = "October";
+    }
+    if (month == 10) {
+        month_in_text = "November";
+    }
+    if (month == 11) {
+        month_in_text = "December";
+    }
+    
+    var display_date = (day_of_the_week + ", " + month_in_text + " " +  day_of_month + ", " + year);
+    return display_date;
+
 }
 
 function certificate_blind() {
     /* the certificate will be slightly transparent if the user has NOT yet received any awards, but once the
     user receives their first award, than it will be fully transparent */
     const certificateBlind = document.getElementById('certificate-blind');
-    const slightly_opaque = 'rgba(255, 255, 255, 0.7)';
+    const slightly_opaque = 'rgba(255, 255, 255, 0.85)';
     const transparent = 'rgba(255, 255, 255, 0)';
     if (my_history.awards !== undefined) {
         if (my_history.awards < 1) {
             // slightly opaque
             certificateBlind.style.backgroundColor = slightly_opaque;
+            certificateBlind.style.display = "flex";
         } else {
             // fully transparent
             certificateBlind.style.backgroundColor = transparent;
+            certificateBlind.style.display = "none";
         }
     }
 }

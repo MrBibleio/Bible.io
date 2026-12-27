@@ -84,19 +84,26 @@ a:hover {
     top: 10px;
     left: 100px;
     z-index: 1;
-    display: flex;
     align-items: center;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+    display: flex;
 }
 
 .certificate-blind h1 {
     display: flex;
     color:red;
-    text-shadow: black 0.5px 0.5px 3px,
-                 black 0.5px 0.5px 3px;
+    text-shadow: black 0.5px 0.5px 5px,
+                 black 0.5px 0.5px 5px;
     font-size: 100px;
     padding: 100px;
     text-align: center;
+    margin: 0;
+}
+
+.certificate-blind p {
+    margin: 0;
 }
 
 .certificate h1 {
@@ -156,6 +163,7 @@ a:hover {
     margin-left: 100px;
     margin-bottom: 10px;
     text-align: left;
+    max-width: 500px;
 }
 
 .certificate #bibleio-message {
@@ -164,6 +172,26 @@ a:hover {
     text-align: left;
 }
 
+.certificate #bibleio-thumbnail {
+    justify-content: none;
+    text-align: left;
+    margin-top: 10px;
+    margin-left: 100px;
+    /* makes the image black and white, but I don't want that */
+    /* filter: grayscale(100%); */
+}
+
+.certificate #bibleio-thumbnail img {
+    border-radius: 10px;
+    border: 3px solid rgba(0, 0, 0, 0.5);
+    box-shadow: black 0px 0px 5px;
+}
+
+.certificate #date-printed {
+    text-align: left;
+    margin-top: 10px;
+    margin-left: 100px;
+}
 
 #myCanvas {
     position: fixed;
