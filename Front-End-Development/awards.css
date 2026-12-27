@@ -141,9 +141,13 @@ a:hover {
 
 .certificate #user-name {
     font-size: 20px;
+    margin-left: 100px;
+    text-align: left;
 }
 .certificate #user-name-text {
     font-size: 40px;
+    margin-left: 100px;
+    text-align: left;
     margin-bottom: 20px;
 }
 

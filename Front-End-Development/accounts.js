@@ -2028,10 +2028,10 @@ function display_my_progress_info() {
     var bolden_text = 2;
     for (let i = 0; i < bolden_text; i++) {
         ctx.fillStyle = 'rgb(0, 0, 0)';
-        ctx.fillText("Try to reach " + goal_points + " points!", score_and_goal_xpos, score_and_goal_y_pos + 25);
+        ctx.fillText(goal_points + " points for an award!", score_and_goal_xpos, score_and_goal_y_pos + 25);
     }
     ctx.fillStyle = 'rgb(253, 253, 253)';
-    ctx.fillText("Try to reach " + goal_points + " points!", score_and_goal_xpos, score_and_goal_y_pos + 25);
+    ctx.fillText(goal_points + " points for an award!", score_and_goal_xpos, score_and_goal_y_pos + 25);
 
     // win rate is showed up to 2 decimal places
     figure_out_my_recent_games_won_and_played();

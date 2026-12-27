@@ -1406,7 +1406,7 @@ function update_users_certificate () {
     }
     if (my_history.my_record_highscores !== undefined) {
         for (let i = 0; i < my_history.my_record_highscores.length; i++) {
-            document.getElementById(`personal-best-level-${(i+1)}`).innerText = my_history.my_record_highscores[i];
+            document.getElementById(`personal-best-level-${(i+1)}`).innerText = `Level ${(i+1)}: ${my_history.my_record_highscores[i]}`;
         }
     }
     document.getElementById('user-name-text').innerText = my_name;
