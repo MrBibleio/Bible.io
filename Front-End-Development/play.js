@@ -12046,11 +12046,16 @@ function gameLoop() {
     /**Wiping the entire screen clear is important before drawing your next batch */
     resizeCanvas();
     wipeOutEntireScreen();
-    ctx.imageSmoothingEnabled = false;
+    /* I'm only using the smoothing here to get the bibletars to look cleaner and have the appearance of high
+    resolution when you zoom in on them, because I've noticed that when I stream videos on youtube, the bibletars
+    look super fuzzy and blurry, which is also due to the fact that youtube drops the resolution of my video
+    which I guess is one of the reason why people use different type of softwares to capture video sometimes
+    but apart from that I want to have the highest resolution I possibly can on play.js especially because it is
+    the only place where the bibletars are drawn in mini size which is in search mode where other players drop
+    into your room and in the live game. And because I don't want to change canvas.width this is pretty much my
+    only option unless I want to try and use an external library */
+    ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.webkitImageSmoothingEnabled = false;
-    ctx.mozImageSmoothingEnabled = false;
-    ctx.msImageSmoothingEnabled = false;
     drawGame(60);
     /** All that requestAnimationFrame does it create a forever loop that can help me make
      * games or animations also, you can't control the fps it specifically hooked to match your
