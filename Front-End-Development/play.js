@@ -7802,7 +7802,7 @@ function choose_Random_Question () {
 
     const amount_of_question_in_level_1 = 92;
     const amount_of_question_in_level_2 = 209;
-    const amount_of_question_in_level_3 = 86;
+    const amount_of_question_in_level_3 = 89;
     const amount_of_question_in_level_4 = 56;
 
 
@@ -10995,6 +10995,30 @@ function level_3_Questions () {
         answer3.innerText += `41 `;
         answer4.innerText += `44 `;
         correct_answer = 1;
+    }
+    if (randomQuestion == 87) {
+        question.innerText = `How many verses are in Exodus 36? `;
+        answer1.innerText += `36 `;
+        answer2.innerText += `38 `;
+        answer3.innerText += `40 `;
+        answer4.innerText += `42 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 88) {
+        question.innerText = `How many verses are in Exodus 37? `;
+        answer1.innerText += `23 `;
+        answer2.innerText += `26 `;
+        answer3.innerText += `29 `;
+        answer4.innerText += `32 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 89) {
+        question.innerText = `How many verses are in Exodus 38? `;
+        answer1.innerText += `22 `;
+        answer2.innerText += `25 `;
+        answer3.innerText += `28 `;
+        answer4.innerText += `31 `;
+        correct_answer = 4;
     }
 }
 
