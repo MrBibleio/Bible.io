@@ -258,6 +258,12 @@ a:hover {
     text-align: left;
 }
 
+.certificate #side-to-side-thumb-sign {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
 .certificate #bibleio-thumbnail {
     justify-content: none;
     text-align: left;
