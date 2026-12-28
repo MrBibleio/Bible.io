@@ -156,7 +156,7 @@ from crashing, since sometimes I just directly copy and paste code from play.js 
 here in learn.js and account.js */
 var my_highscores = [0, 0, 0, 0];
 var my_cash = 0;
-var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 var my_country = "America";
 
 var server_source = 'https://bible-io-backend-server.onrender.com';

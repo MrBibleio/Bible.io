@@ -171,7 +171,7 @@ var data_brokers;
 
 
 var my_cash = 0;
-var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 
 var timer = 0;
 var different_second = 0;

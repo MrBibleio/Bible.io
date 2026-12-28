@@ -64,7 +64,7 @@ if (developer_tools) {
 
 var my_name = "Guest Player";
 var my_points = 0;
-var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 var my_country = "America";
 var i_am_a_boy = true;
 var i_am_a_girl = false;

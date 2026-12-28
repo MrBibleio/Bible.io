@@ -324,7 +324,7 @@ var my_country = "America";
 var my_points = 0;
 var my_highscores = [0, 0, 0, 0];
 var my_cash = 0;
-var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+var my_bibletar_svg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 
 // games played in player's lifetime, also known as "races"
 var games_played = 0;
