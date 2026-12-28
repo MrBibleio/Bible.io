@@ -1860,7 +1860,7 @@ function myBibletar () {
         ctx.filter = 'brightness(150%)';
         document.body.style.cursor = "pointer";
     }
-
+    
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
     resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
