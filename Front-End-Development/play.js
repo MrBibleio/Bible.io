@@ -12046,6 +12046,11 @@ function gameLoop() {
     /**Wiping the entire screen clear is important before drawing your next batch */
     resizeCanvas();
     wipeOutEntireScreen();
+    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.webkitImageSmoothingEnabled = false;
+    ctx.mozImageSmoothingEnabled = false;
+    ctx.msImageSmoothingEnabled = false;
     drawGame(60);
     /** All that requestAnimationFrame does it create a forever loop that can help me make
      * games or animations also, you can't control the fps it specifically hooked to match your
