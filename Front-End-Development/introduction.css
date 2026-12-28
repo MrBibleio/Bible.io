@@ -154,6 +154,10 @@ a:hover {
     position: absolute;
     z-index: -1;
     translate: -50%;
+    /* i'm moving the video up a bit I don't want the Bible.io Header to show again from the video because we already
+    have the real one on our website, which makes the video look weird */
+    /* top:-100px; */
+    transform: translateY(-90px);
 }
 
 .welcoming button {
@@ -170,29 +174,26 @@ a:hover {
 
 .welcoming h1 {
     color: white;
-    /* background-color: rgba(114, 114, 114, 0.8); */
-    /* background: linear-gradient(rgba(19, 255, 255, 0.7), rgba(255, 255, 255, 0.7)); */
     padding: 5px 20px;
     border-radius: 100px;
     /* box-shadow: black 0px 0px 20px; */
     font-weight: bold;
-    text-shadow: black 0.5px 0.5px 4px,
-                 rgba(0, 0, 0, 0.8) 0.5px 0.5px 100px,
-                 rgba(0, 0, 0, 0.8) 0.5px 0.5px 100px,
-                 rgba(0, 0, 0, 0.3) 0.5px 0.5px 100px;
+    text-shadow: rgba(0, 0, 0, 1) 0.5px 0.5px 5px,
+                 rgba(0, 0, 0, 1) 0.5px 0.5px 5px;
+    background-color: rgba(143, 143, 143, 0.5);
+    border: 10px solid rgba(0, 0, 0, 0.2);
 }
 
 #instructions {
     color: black;
-    background-color: white;
     text-align: left;
     border: 2px solid black;
     overflow-y: auto;
     width: 1000px;
-    height: 450px;
+    height: 400px;
     z-index: 1;
-    /* background-color: rgb(244, 244, 244); */
-    background-color: rgba(255, 255, 255, 0.9);
+    /* background-color: rgb(244, 244, 244); */;
+    background-color: rgba(255, 255, 255, 0.8);
     margin: 10px;
     white-space: pre-line;
     font-size: 20px;
