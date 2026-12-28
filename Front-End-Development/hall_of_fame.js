@@ -1881,7 +1881,7 @@ function drawGame() {
     additional_text_display();
     show_time_left();
     display_date();
-    displayMouseX_and_MouseY(1100, canvas.height - 15);
+    // displayMouseX_and_MouseY(1100, canvas.height - 15);
     how_to_print_saved_photo_of_the_bibleio_hall_of_fame();
 
     if(get_first_place_person_to_show < dont_overwhelm_site) {

@@ -463,11 +463,14 @@ to the parent assuming the parent is position relative */
 #learning-kids-middle-header {
     background-color: rgba(196, 199, 18, 0.5);
     border-radius: 20px 20px;
+    margin: 0;
+    margin-top: 10px;
+    margin-bottom: 15px;
 }
 
 #learning-kids-appeal {
     background-color: rgba(0, 0, 0, 0.5);
-    max-height: 200px;
+    max-height: 220px;
     overflow-x: hidden;
     overflow-y: auto;
     white-space: pre-wrap;
@@ -481,7 +484,12 @@ to the parent assuming the parent is position relative */
     /* box-shadow: inset 1.5px 1.5px 10px #e42108; */
     box-shadow: 1.5px 1.5px 10px #023a7f;
     font-weight: normal;
+    margin: 0;
 
+}
+
+#learning-kids-appeal p {
+    margin: 0;
 }
 
 #learning-kids-right {
