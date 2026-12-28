@@ -396,6 +396,14 @@ window.addEventListener('mousemove', (event) => {
     mouseY -= top_border;
 })
 
+var touching_bibletar = (mouseX > 30 && mouseX < 388 && mouseY > 95 && mouseY < 392);
+
+canvas.addEventListener('click', (event) => {
+    if (touching_bibletar) {
+        window.location.href = "shop.html";
+    }
+})
+
 /* On most mobile devices, window.screen.width reports the physical/default screen width
 rather than the rotated width, this means sometimes window.screen.width doesn't change
 when the user rotates their mobile device into portrait or landscape mode, and it always
@@ -1844,6 +1852,15 @@ function myBibletar () {
     var shift_bibletar_x_over = -950;
     var shift_bibletar_y_over = 0;
 
+    // must continually update the variable, so I know when the user is touching his or her bibletar
+    touching_bibletar = (mouseX > 30 && mouseX < 388 && mouseY > 95 && mouseY < 392);
+
+    if (touching_bibletar) {
+        ctx.save();
+        ctx.filter = 'brightness(150%)';
+        document.body.style.cursor = "pointer";
+    }
+
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
     resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
@@ -1855,6 +1872,10 @@ function myBibletar () {
     resizeImageByPixels_and_draw(img_glasses, 1150 + shift_bibletar_x_over, 230 + shift_bibletar_y_over, 50, 4);
     resizeImageByPixels_and_draw(img_hair, 1097 + shift_bibletar_x_over, 135 + shift_bibletar_y_over, 44, 10);
     resizeImageByPixels_and_draw(img_hats, 1150 + shift_bibletar_x_over, 140 + shift_bibletar_y_over, 50, 5);
+
+    if (touching_bibletar) {
+        ctx.restore();
+    }
 
 }
 
@@ -2280,6 +2301,8 @@ function displayStorageQuantity() {
 
 
 function drawGame() {
+    // before you draw anything set cursor to auto
+    document.body.style.cursor = "auto";
     // blue background
     var gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
     gradient.addColorStop(0, 'rgb(121, 121, 121)');     // Start color (0%)

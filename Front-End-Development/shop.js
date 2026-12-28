@@ -539,6 +539,7 @@ function update_bibletar_svg_numbers() {
 
 function mouseDetections() {
     document.addEventListener("click", function (event) {
+        // always reset cursor to auto
         if (bibletar_maker_page == 2 ) {
         // Save and Exit
         if (mouseX > 1127 && mouseX < 1330 && mouseY < (83 + 610) && mouseY > (53 + 610)) {
@@ -2364,6 +2365,7 @@ function bibletarShopPage () {
     ctx.fillRect(1130 -353, 52, 176, 36);
     if (mouseX > 774 && mouseX < 948 && mouseY > 50 && mouseY < 83) {
         ctx.fillStyle = 'rgb(236, 16, 247)';
+        document.body.style.cursor = "pointer";
     } else {
         ctx.fillStyle = 'rgb(147, 6, 154)';
     }
@@ -2473,6 +2475,7 @@ function bibletarMakerHome() {
     // Leave / Cancel
     if (mouseX > 980 && mouseX < 1106 && mouseY > 662 && mouseY < 691) {
         ctx.fillStyle = 'rgb(246, 23, 11)';
+        document.body.style.cursor = "pointer";
     } else {
         ctx.fillStyle = 'rgb(154, 14, 6)';
     }
@@ -2500,6 +2503,7 @@ function bibletarMakerHome() {
     // Save and Exit
     if (mouseX > 1127 && mouseX < 1326 && mouseY > 663 && mouseY < 691) {
         ctx.fillStyle = 'rgb(13, 250, 17)';
+        document.body.style.cursor = "pointer";
     } else {
         ctx.fillStyle = 'rgb(6, 154, 8)';
     }
@@ -2592,6 +2596,7 @@ function bibletarMakerHome() {
         gradient2.addColorStop(0, 'rgb(164, 220, 255)');
         gradient2.addColorStop(1, 'rgb(39, 176, 255)');
         ctx.fillStyle = gradient2;
+        document.body.style.cursor = "pointer";
     } else {
         // mouse OFF
         // ctx.fillStyle = 'rgb(157, 16, 8)';
@@ -2789,6 +2794,8 @@ function displayMouseX_and_MouseY () {
 }
 
 function drawSomething() {
+    // before you draw anything also reset cursor to auto
+    document.body.style.cursor = "auto";
     /**HIDE OR SHOW HTML ELEMENTS
      * Makes the text appear and disappear once the user clicks to go their section
      */ 
@@ -2834,7 +2841,7 @@ function drawSomething() {
     }
 
     /**HIDE OR SHOW JAVASCRIPT ELEMENTS */
-    if (bibletar_maker_page ==2) {
+    if (bibletar_maker_page == 2) {
         bibletarMakerHome();
     }
     if (bibletar_maker_page == 3) {
