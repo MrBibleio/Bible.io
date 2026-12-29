@@ -8683,6 +8683,22 @@ function level_1_Questions () {
         answer4.innerText += `he had a son named Methuselah  `;
         correct_answer = 1;
     }
+    if (randomQuestion == 101) {
+        question.innerText = `How many churches in Asia did Jesus send messages to in John's Revelation?  `;
+        answer1.innerText += `2   `;
+        answer2.innerText += `5   `;
+        answer3.innerText += `7    `;
+        answer4.innerText += `10  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 102) {
+        question.innerText = `Moses and Aaron were ___________  `;
+        answer1.innerText += `shepherds   `;
+        answer2.innerText += `friends   `;
+        answer3.innerText += `brothers    `;
+        answer4.innerText += `Judahites  `;
+        correct_answer = 3;
+    }
 }
 
 function level_2_Questions () {
@@ -10366,6 +10382,30 @@ function level_2_Questions () {
         answer3.innerText += `Zebulun    `;
         answer4.innerText += `Dinah   `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 211) {
+        question.innerText = `Which tribe was Moses of?  `;
+        answer1.innerText += `Levi   `;
+        answer2.innerText += `Judah   `;
+        answer3.innerText += `Simeon    `;
+        answer4.innerText += `Benjamin   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 212) {
+        question.innerText = `Which of these people lived in similar time periods?  `;
+        answer1.innerText += `Job and Moses   `;
+        answer2.innerText += `Ezra and Nehemiah   `;
+        answer3.innerText += `Elijah and Cyrus    `;
+        answer4.innerText += `Saul and Daniel   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 213) {
+        question.innerText = `How old was Joseph when he died  `;
+        answer1.innerText += `90   `;
+        answer2.innerText += `100   `;
+        answer3.innerText += `110    `;
+        answer4.innerText += `120   `;
+        correct_answer = 3;
     }
 }
 
