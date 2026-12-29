@@ -14,7 +14,7 @@ body {
     padding: 0;
     /* background-color: rgb(255, 255, 255); */
     background: linear-gradient(rgb(255, 255, 255), rgb(175, 175, 175));
-    /* background-image:url(./images/bibleio_introduction.png); */
+    /* background-image:url(./images/bibleio_introduction_thumbnail.png); */
     background-size: cover;
     scroll-behavior: smooth;
     /* align-items: center; */
