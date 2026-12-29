@@ -169,32 +169,32 @@ a:hover {
 
 .big-text {
     position: fixed;
-    top: 30px;
-    left: 400px;
+    top: 90px;
+    left: 60px;
     /* z index pushs it forward 1 layer */
     z-index: 1;
     color:#fefefe;
     font-weight: bold;
-    font-size: 60px;
     /* text-align: center; */
     text-shadow: #000000 1px 1px 1px;
     background-color: rgba(1, 1, 1, 0.1);
-    padding: 0px 300px;
+    text-align: center;
+    width: 830px;
+    height: 120px;
+    /* padding: 0px 200px; */
 }
 
-.small-text {
-    position: fixed;
-    top: 150px;
-    left: 550px;
-    padding: 0px 20px;
-    /* z index pushs it forward 1 layer */
-    z-index: 1;
+.big-text #big-text {
+    font-size: 60px;
+    margin: 0;
+}
+
+#small-text {
+    margin: 0;
     font-size: 20px;
-    text-align: center;
     color: rgb(251, 249, 249);
     text-shadow: #010101 1px 1px 1px;
-    /* background-color: rgba(1, 1, 1, 0.1); */
-    padding: 0px 0px 5px 0px;
+    margin-top: 10px;
 }
 
 .container2 {

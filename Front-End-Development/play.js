@@ -10407,6 +10407,14 @@ function level_2_Questions () {
         answer4.innerText += `120   `;
         correct_answer = 3;
     }
+    if (randomQuestion == 214) {
+        question.innerText = `How many years did the Egyptians afflict the children of Israel for?  `;
+        answer1.innerText += `100 years   `;
+        answer2.innerText += `200 years   `;
+        answer3.innerText += `300 years    `;
+        answer4.innerText += `400 years   `;
+        correct_answer = 4;
+    }
 }
 
 function level_3_Questions () {

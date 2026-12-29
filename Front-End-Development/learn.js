@@ -722,36 +722,6 @@ function titleText() {
     }
 }
 
-function goBackSign () {
-    if (learn_page == 2) {
-        ctx.fillStyle = 'rgb(12, 12, 12)';
-        ctx.fillRect(1130 -53, 52, 146, 36);
-        if (mouseX > 1077 && mouseX < 1227 && mouseY < 83 && mouseY > 50) {
-            ctx.fillStyle = 'rgb(255, 132, 0)';
-        } else {
-            ctx.fillStyle = 'rgb(110, 57, 0)';
-        }
-        ctx.fillRect(1130 -50, 55, 140, 30);
-        
-        ctx.font = "30px Arial";
-
-        // black shadow add
-        ctx.shadowColor = "black";
-        ctx.shadowBlur = 3;
-        ctx.shadowOffsetX = 2;
-        ctx.shadowOffsetY = 2;
-
-        ctx.fillStyle = 'rgb(252, 250, 250)';
-        ctx.fillText("Go Back", 1150 -57, 79);
-        
-        // black shadow remove
-        ctx.shadowColor = "white";
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-    }
-}
-
 function loadingBox() {
     // looading box
     ctx.fillStyle = 'rgba(255, 26, 104, 1)';
@@ -1985,13 +1955,15 @@ function show_or_hide_html_elements() {
 
     if (learn_page == 1) {
         go_back_button.style.display = "none";
-        big_text.style.display = "block";
-        small_text.style.display = "block";
+        // big_text.style.display = "block";
+        // small_text.style.display = "block";
+        document.getElementById('big-text-parent').style.display = "block";
         document.getElementById('stats-display').style.display = "block";
     } else if (learn_page == 2) {
         go_back_button.style.display = "block";
-        big_text.style.display = "none";
-        small_text.style.display = "none";
+        // big_text.style.display = "none";
+        // small_text.style.display = "none";
+        document.getElementById('big-text-parent').style.display = "none";
         document.getElementById('stats-display').style.display = "none";
     }
 }
@@ -1999,16 +1971,11 @@ function show_or_hide_html_elements() {
 
 function drawGame() {
     draw_Background();
-
-    // ctx.fillStyle = 'rgb(176, 223, 255)';
-    // ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
     mouseDetections();
     displayMouseX_and_MouseY();
     loadingBox();
     titleText();
     show_table_or_hide_table();
-    // goBackSign();
     takeCareOfText();
     show_or_hide_html_elements();
     if (learn_page == 1) {
