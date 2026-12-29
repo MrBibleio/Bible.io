@@ -1082,6 +1082,30 @@ function myBibletar () {
             increase_width_by = 1.7;
 
             if (i_am_a_boy == true) {
+                if (specific_drawing >= 18 && specific_drawing <= 20) {
+                    my_pixels_height += 15;
+                    x_pos_ribp -= 1;
+                    y_pos_ribp -= 7;
+                    increase_width_by = 1.5;
+                }
+                if (specific_drawing == 21 || specific_drawing >= 23 && specific_drawing <= 26) {
+                    my_pixels_height += 0;
+                    x_pos_ribp -= 3;
+                    y_pos_ribp += 0;
+                    increase_width_by = 1.8;
+                }
+                 if (specific_drawing == 22) {
+                    my_pixels_height += 10;
+                    x_pos_ribp -= 4;
+                    y_pos_ribp += 0;
+                    increase_width_by = 1.65;
+                }
+                if (specific_drawing >= 27 && specific_drawing <= 29) {
+                    my_pixels_height += 0;
+                    x_pos_ribp -= 5;
+                    y_pos_ribp += 0;
+                    increase_width_by = 1.8;
+                }
                 if (specific_drawing >= 38 && specific_drawing <= 62 || specific_drawing == 30) {
                      my_pixels_height += 15;
                      x_pos_ribp += -6;

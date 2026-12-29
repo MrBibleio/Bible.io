@@ -182,7 +182,7 @@ var acquired_stuff_closet = [
  * have the placements set
  */
 var not_acquired_stuff_shop = [
-    [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
     [0, 0, 0],
     [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130],
     [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
@@ -1127,20 +1127,20 @@ function item_Chosen(item_clicked_html) {
 
     if (bibletar_maker_page == 2) {
         images_closet.forEach((img, index)=> {
-            if (((index -1) + acquired_stuff_closet[closet_section - 1][1]) == item_clicked_html) {
-                /**instead of just doing img.src I am doing img.src.split('/').pop() 
-                 * .split splits all of the stuff into an array based of of what you are spliting it off
-                 * in this case it is '/' the slash, then pop return the last element of an array, so I don't
-                 * want the entire img.src link, I just want the last part after the slash which is NaN
-                 */
-                if (img.src.split('/').pop() == "NaN") {
-                    item_is_accessible = false;
-                }
-            }
+            // if (((index -1) + acquired_stuff_closet[closet_section - 1][1]) == item_clicked_html) {
+            //     /**instead of just doing img.src I am doing img.src.split('/').pop() 
+            //      * .split splits all of the stuff into an array based of of what you are spliting it off
+            //      * in this case it is '/' the slash, then pop return the last element of an array, so I don't
+            //      * want the entire img.src link, I just want the last part after the slash which is NaN
+            //      */
+            //     if (img.src.split('/').pop() == "NaN") {
+            //         item_is_accessible = false;
+            //     }
+            // }
             if (acquired_stuff_closet[closet_section - 1][item_clicked_html] == 0) {
                     // if it equals 0 that means nothing is there so the item should not even be accessible
                     item_is_accessible = false;
-                }
+            }
         });
     } else {
         if (bibletar_maker_page == 3) {
@@ -1151,23 +1151,17 @@ function item_Chosen(item_clicked_html) {
                  * stuff you get more, so the difference will no longer remain 3, this should only be 
                  * happening in the shop and NOT in the closet
                  */
-                if ((index + not_acquired_stuff_shop[shop_section - 1][1] -1) == (item_clicked_html + (acquired_stuff_closet[shop_section - 1].length - 3))) {
-                    if (img.src.split('/').pop() == "NaN") {
-                        item_is_accessible = false;
-                    }
-                }
+
+                // if ((index + not_acquired_stuff_shop[shop_section - 1][1] -1) == (item_clicked_html + (acquired_stuff_closet[shop_section - 1].length - 3))) {
+                //     if (img.src.split('/').pop() == "NaN") {
+                //         item_is_accessible = false;
+                //     }
+                // }
+
                 if (not_acquired_stuff_shop[shop_section - 1][(item_clicked_html + (acquired_stuff_closet[shop_section - 1].length - 3))] == 0) {
                     // if it equals 0 that means nothing is there so the item should not even be accessible
                     item_is_accessible = false;
                 }
-                // console.log("index: " + (index + not_acquired_stuff_shop[shop_section - 1][1] -1));
-                // console.log("img.src is: " + img.src.split('/').pop());
-                // console.log("item clicked html: " + (item_clicked_html + (acquired_stuff_closet[shop_section - 1].length - 3)));
-                // if(index == (item_clicked_html + (acquired_stuff_closet[shop_section - 1].length - 3))) {
-                //     console.log("true");
-                // }
-                // console.log("item is accessible: " + item_is_accessible);
-                // console.log("");
             });
         }
     }
@@ -1430,6 +1424,30 @@ function drawUsersBibletar() {
             increase_width_by = 1.7;
 
             if (i_am_a_boy == true) {
+                if (specific_drawing >= 18 && specific_drawing <= 20) {
+                    my_pixels_height += 15;
+                    x_pos_ribp -= 1;
+                    y_pos_ribp -= 7;
+                    increase_width_by = 1.5;
+                }
+                if (specific_drawing == 21 || specific_drawing >= 23 && specific_drawing <= 26) {
+                    my_pixels_height += 0;
+                    x_pos_ribp -= 3;
+                    y_pos_ribp += 0;
+                    increase_width_by = 1.8;
+                }
+                 if (specific_drawing == 22) {
+                    my_pixels_height += 10;
+                    x_pos_ribp -= 4;
+                    y_pos_ribp += 0;
+                    increase_width_by = 1.65;
+                }
+                if (specific_drawing >= 27 && specific_drawing <= 29) {
+                    my_pixels_height += 0;
+                    x_pos_ribp -= 5;
+                    y_pos_ribp += 0;
+                    increase_width_by = 1.8;
+                }
                 if (specific_drawing >= 38 && specific_drawing <= 62 || specific_drawing == 30) {
                      my_pixels_height += 15;
                      x_pos_ribp += -6;
