@@ -486,7 +486,7 @@ because they are not theh same thing, at least the parameters aren't */
     width: 250px;
     position: fixed;
     /* margin-left: 50px; */
-    left: 300px;
+    left: 340px;
     top: 250px;
     z-index: 1;
 }
@@ -494,7 +494,7 @@ because they are not theh same thing, at least the parameters aren't */
 /* when the image gets bigger, the x and y coordinates need to change by half the size which the image enlarges by */
 .modes_assets #choice1:hover {
     width: 270px;
-    left: 290px;
+    left: 330px;
     top: 240px;
 }
 

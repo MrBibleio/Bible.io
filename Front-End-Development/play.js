@@ -3500,7 +3500,10 @@ function displayLevels() {
     display_mode_type(920, 610);
 }
 
+var selected_position_x = 500;
+var selected_position_y = 500;
 function challenge_selector_display () {
+    // the selector looks like the sun, and that's deliberate
 
     const selector_cicle_size = 90;
 
@@ -3527,23 +3530,34 @@ function challenge_selector_display () {
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
-    var speed_x_and_y = 10;
+    const speed_x_and_y = 10;
 
-    if (type_of_challenge == 1) {
-        if (challenge_selector_x_pos > 425) {
-            challenge_selector_x_pos -= speed_x_and_y;
-        }
-        if (challenge_selector_y_pos > 260) {
-            challenge_selector_y_pos -= speed_x_and_y
-        }
+    // selector will go to the right place
+    if (challenge_selector_x_pos > selected_position_x) {
+        challenge_selector_x_pos -= speed_x_and_y;
     }
-    if (type_of_challenge == 2){
-        if (challenge_selector_x_pos < 980) {
-            challenge_selector_x_pos += speed_x_and_y;
-        }
-        if (challenge_selector_y_pos > 260) {
-            challenge_selector_y_pos -= speed_x_and_y
-        }
+    if (challenge_selector_y_pos > selected_position_y) {
+        challenge_selector_y_pos -= speed_x_and_y
+    }
+    if (challenge_selector_x_pos < selected_position_x) {
+        challenge_selector_x_pos += speed_x_and_y;
+    }
+    if (challenge_selector_y_pos < selected_position_y) {
+        challenge_selector_y_pos += speed_x_and_y
+    }
+
+    // place where selector has to go
+    if (type_of_challenge == 1) {
+        selected_position_x = 460;
+        selected_position_y = 250;
+    }
+    if (type_of_challenge == 2) {
+        selected_position_x = 980;
+        selected_position_y = 250;
+    }
+    if (type_of_challenge == 3) {
+        selected_position_x = 970;
+        selected_position_y = 480;
     }
 }
 
