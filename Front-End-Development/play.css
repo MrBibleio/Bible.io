@@ -483,6 +483,7 @@ because they are not theh same thing, at least the parameters aren't */
 }
 
 .modes_assets #choice1 {
+    width: 250px;
     position: fixed;
     /* margin-left: 50px; */
     left: 300px;
@@ -492,12 +493,13 @@ because they are not theh same thing, at least the parameters aren't */
 
 /* when the image gets bigger, the x and y coordinates need to change by half the size which the image enlarges by */
 .modes_assets #choice1:hover {
-    width: 320px;
+    width: 270px;
     left: 290px;
-    top: 390px;
+    top: 240px;
 }
 
 .modes_assets #choice2 {
+    width: 200px;
     position: fixed;
     /* margin-left: 25px; */
     left: 625px;
@@ -509,10 +511,11 @@ because they are not theh same thing, at least the parameters aren't */
 .modes_assets #choice2:hover {
     width: 220px;
     left: 615px;
-    top: 415px;
+    top: 345px;
 }
 
 .modes_assets #choice3 {
+    width: 160px;
     position: fixed;
     /* margin-left: 50px; */
     left: 900px;
@@ -522,9 +525,9 @@ because they are not theh same thing, at least the parameters aren't */
 
 /* when the image gets bigger, the x and y coordinates need to change by half the size which the image enlarges by */
 .modes_assets #choice3:hover {
-    width: 220px;
-    left: 860px;
-    top: 400px;
+    width: 180px;
+    left: 890px;
+    top: 255px;
 }
 
 .modes_assets #choice2:hover {

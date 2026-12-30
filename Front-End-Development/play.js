@@ -3501,7 +3501,7 @@ function displayLevels() {
 function challenge_selector_display () {
 
     const challenge_selector_y_pos = 425;
-    const selector_cicle_size = 100;
+    const selector_cicle_size = 90;
 
     // yellow shadow add
     ctx.shadowColor = 'rgba(246, 255, 0, 0.9)';
@@ -3529,7 +3529,7 @@ function challenge_selector_display () {
     var speed_x = 10;
 
     if (type_of_challenge == 1) {
-        if (challenge_selector_x_pos > 455) {
+        if (challenge_selector_x_pos > 445) {
             challenge_selector_x_pos -= speed_x;
         }
     }
@@ -3544,8 +3544,8 @@ function otherTextDisplay() {
     var baseline_y = 170
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(6, 6, 6)';
-    ctx.fillText("Go Global", 400, baseline_y);
-    ctx.fillText("Verse Friends", 910, baseline_y);
+    ctx.fillText("Go Global", 380, baseline_y);
+    ctx.fillText("Verse Friends", 920, baseline_y);
 
     // black shadow add
     ctx.shadowColor = 'rgb(255, 255, 255)';
@@ -3556,7 +3556,7 @@ function otherTextDisplay() {
     var bolden_text = 2;
     for (let i = 0; i < bolden_text; i++) {
         ctx.fillStyle = 'rgb(255, 0, 0)';
-        ctx.fillText("Under Construction", 885, baseline_y + 230);
+        ctx.fillText("Under Construction", 895, baseline_y + 187);
     }
 
     // black shadow remove
