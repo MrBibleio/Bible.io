@@ -186,6 +186,7 @@ a:hover {
     /* z index pushs it forward 1 layer */
     z-index: 1;
     left: 270px;
+    box-shadow: white 0px 0px 20px;
 }
 
 .big-text #big-text {
@@ -195,7 +196,8 @@ a:hover {
     font-size: 30px;
     color: white;
     /* font-weight: bold; */
-    text-shadow: black 1px 1px 3px;
+    text-shadow: black 0.5px 0.5px 3px,
+                 black 0.5px 0.5px 3px;
     box-shadow: inset white 0px 0px 10px;
     border: 2px solid rgba(0, 0, 0, 0.2);
     margin: 0;
@@ -203,8 +205,8 @@ a:hover {
 
 .play-info {
     position: fixed;
-    top: 94px;
-    left: 1020px;
+    top: 134px;
+    left: 1040px;
     z-index: 1;
     font-size: 25px;
     font-weight: bold;
@@ -229,7 +231,7 @@ a:hover {
     box-shadow: black 0px 0px 20px;
     top: 220px;
     left: 280px;
-    z-index: 3;
+    z-index: 4;
     width: 820px;
     height: 520px;
     border-radius: 20px;
@@ -280,7 +282,7 @@ a:hover {
     box-shadow: black 0px 0px 20px;
     top: 230px;
     left: 280px;
-    z-index: 2;
+    z-index: 3;
     width: 820px;
     height: 520px;
     border-radius: 20px;
@@ -439,7 +441,7 @@ because they are not theh same thing, at least the parameters aren't */
     box-shadow: black 0px 0px 20px;
     top: 230px;
     left: 280px;
-    z-index: 2;
+    z-index: 3;
     width: 820px;
     height: 520px;
     border-radius: 20px;
@@ -954,7 +956,7 @@ form input::placeholder {
 }
 
 .building-faith-box {
-    background-color: rgba(41, 98, 158, 0.8);
+    background-color: rgba(41, 98, 158, 0.95);
     font-size: 30px;
     max-width: 250px;
     text-align: center;

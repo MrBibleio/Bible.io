@@ -12486,6 +12486,58 @@ function organize_friends_places_based_off_of_points () {
     }
 }
 
+var live_x_pos = [];
+function live_board_display () {
+    const live_banner_height = 25;
+
+    ctx.fillStyle = 'rgb(239, 0, 0)';    
+    ctx.fillRect(0, 0, canvas.width, live_banner_height);
+    
+    const live_text_spacing = 60;
+    const live_y_pos = 20;
+    const live_speed_x = 0.3;
+    const end_of_screen = 0;
+    const amount_of_live_text = 100;
+
+    while (live_x_pos.length < amount_of_live_text) {
+        live_x_pos.push(live_text_spacing * live_x_pos.length);
+    }
+
+    for (let i = 0; i < live_x_pos.length; i++) {
+        live_x_pos[i] -= live_speed_x;
+        
+        var farthest_live_text = live_x_pos[0];
+        if (live_x_pos[i] < end_of_screen) {
+            for (let j = 0; j < live_x_pos.length; j++) {
+                if (live_x_pos[j] > farthest_live_text) {
+                    farthest_live_text = live_x_pos[j];
+                }
+            }
+            live_x_pos[i] = (farthest_live_text + live_text_spacing);
+        }
+
+        ctx.font = "20px Arial";
+
+        // black shadow add
+        ctx.shadowColor = 'rgba(0, 0, 0, 1)';
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        ctx.fillStyle = 'rgb(255, 255, 255)';
+        var bolden_text = 2;
+        for (let k = 0; k < bolden_text; k++) {
+            ctx.fillText("LIVE", live_x_pos[i], live_y_pos);
+        }
+
+        // black shadow remove
+        ctx.shadowColor = "white";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+    }
+}
+
 
 function drawGame(time_alloted_for_each_game) {
     // before you draw anything set cursor to auto
@@ -12495,6 +12547,7 @@ function drawGame(time_alloted_for_each_game) {
     draw_Background();
     
     if (home_page == 1) {
+        live_board_display();
         challenge_selector_display();
         titleText();
         friendsBoard();
