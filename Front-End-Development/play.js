@@ -7864,10 +7864,10 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 92;
-    const amount_of_question_in_level_2 = 209;
-    const amount_of_question_in_level_3 = 89;
-    const amount_of_question_in_level_4 = 56;
+    const amount_of_question_in_level_1 = 109;
+    const amount_of_question_in_level_2 = 250;
+    const amount_of_question_in_level_3 = 93;
+    const amount_of_question_in_level_4 = 67;
 
 
     if (level == 1) {
@@ -10727,6 +10727,38 @@ function level_2_Questions () {
         answer4.innerText += `Amaziah   `;
         correct_answer = 2;
     }
+    if (randomQuestion == 247) {
+        question.innerText = `How did Jehoram of Judah die?  `;
+        answer1.innerText += `he was killed in battle   `;
+        answer2.innerText += `he was shot with an arrow   `;
+        answer3.innerText += `his intestines came out    `;
+        answer4.innerText += `he fell through the lattice of his upper room   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 248) {
+        question.innerText = `How did Ahaziah of Judah die?  `;
+        answer1.innerText += `he was killed in battle   `;
+        answer2.innerText += `he was shot with an arrow   `;
+        answer3.innerText += `his intestines came out    `;
+        answer4.innerText += `he fell through the lattice of his upper room   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 249) {
+        question.innerText = `How did Jehoram of Israel die?  `;
+        answer1.innerText += `he was killed in battle   `;
+        answer2.innerText += `he was shot with an arrow   `;
+        answer3.innerText += `his intestines came out    `;
+        answer4.innerText += `he fell through the lattice of his upper room   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 250) {
+        question.innerText = `How did Ahaziah of Israel die?  `;
+        answer1.innerText += `he was killed in battle   `;
+        answer2.innerText += `he was shot with an arrow   `;
+        answer3.innerText += `his intestines came out    `;
+        answer4.innerText += `he fell through the lattice of his upper room   `;
+        correct_answer = 4;
+    }
 
 }
 
@@ -11443,6 +11475,38 @@ function level_3_Questions () {
         answer2.innerText += `25 `;
         answer3.innerText += `28 `;
         answer4.innerText += `31 `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 90) {
+        question.innerText = `How many verses are in Exodus 39? `;
+        answer1.innerText += `43 `;
+        answer2.innerText += `46 `;
+        answer3.innerText += `49 `;
+        answer4.innerText += `52 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 91) {
+        question.innerText = `How many verses are in Exodus 40? `;
+        answer1.innerText += `35 `;
+        answer2.innerText += `38 `;
+        answer3.innerText += `41 `;
+        answer4.innerText += `44 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 92) {
+        question.innerText = `How many chapter are there in the book of Exodus? `;
+        answer1.innerText += `38 `;
+        answer2.innerText += `39 `;
+        answer3.innerText += `40 `;
+        answer4.innerText += `41 `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 93) {
+        question.innerText = `How many verses are the in Leviticus 1? `;
+        answer1.innerText += `8 `;
+        answer2.innerText += `11 `;
+        answer3.innerText += `14 `;
+        answer4.innerText += `17 `;
         correct_answer = 4;
     }
 }
