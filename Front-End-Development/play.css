@@ -553,25 +553,31 @@ because they are not theh same thing, at least the parameters aren't */
 .my-live-stats {
     position: fixed;
     z-index: 1;
-    top: 470px;
-    left: 370px;
+    top: 466px;
+    left: 368px;
     color:black;
     text-align: center;
     display: flex;
     flex-direction: column;
-    font-size: 20px;
+    font-size: 19px;
     width: 180px;
     height:180px;
-    background-color: rgba(255, 255, 255, 0.2);
+    /* background-color: rgba(255, 255, 255, 0.2); */
+    box-shadow: inset rgba(255, 255, 255, 0.9) 0px 0px 60px;
     place-items: center;
     align-items: center;
     justify-content: center;
     border-radius: 1000px;
-    border: 2px solid rgba(0, 0, 0, 0.2);
+    border: 7px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+}
+
+.my-live-stats:hover {
+    cursor: pointer;
 }
 
 .my-live-stats #live-stats-0 {
-    font-size: 25px;
+    font-size: 23px;
     font-weight: bold;
 }
 

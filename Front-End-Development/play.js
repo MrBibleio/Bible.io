@@ -3310,7 +3310,11 @@ function myBibletar () {
 
 function onlineDisplay() {
     // for home page 1
-    document.getElementById('live-stats-0').innerText = ("Online: " + online);
+    if (online < 1) {
+        document.getElementById('live-stats-0').innerText = "OFFLINE";
+    } else {
+        document.getElementById('live-stats-0').innerText = ("Online: " + online);
+    }
 }
 
 function myScoresDisplay () {
@@ -3318,6 +3322,28 @@ function myScoresDisplay () {
     document.getElementById('live-stats-1').innerText = ("Points: " + my_points);
     document.getElementById('live-stats-2').innerText = ("Highscore: " + my_highscores[level - 1]);
     
+    const award_size = 170;
+    const stats_x_pos_background = 461;
+    const stats_y_pos_background = 475;
+    // ctx.beginPath();
+    // // x, y, radius, start point circumference, end point circumference
+    // ctx.arc(stats_x_pos, stats_y_pos, award_size, 0, 2 * Math.PI);
+    // ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
+    // ctx.lineWidth = 1;                     // Set outline thickness
+    // ctx.fill();  
+    
+    // ctx.beginPath();
+    // // x, y, radius, start point circumference, end point circumference
+    // ctx.arc(stats_x_pos, stats_y_pos, award_size, 0, 2 * Math.PI);
+    // ctx.fillStyle = 'rgba(74, 255, 2, 0.9)';
+    // ctx.lineWidth = 1;                     // Set outline thickness
+    // ctx.fill();  
+
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
+    ctx.roundRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size, 1000);
+    ctx.fill();
+
     ctx.font = "20px Arial";
     
     // black shadow add
