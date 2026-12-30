@@ -8715,6 +8715,46 @@ function level_1_Questions () {
         answer4.innerText += `33  `;
         correct_answer = 4;
     }
+    if (randomQuestion == 105) {
+        question.innerText = `A disciple is not ______ his teacher  `;
+        answer1.innerText += `above   `;
+        answer2.innerText += `beneath   `;
+        answer3.innerText += `equal to    `;
+        answer4.innerText += `like  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 106) {
+        question.innerText = `It is enough for a disciple that he be ________ his teacher  `;
+        answer1.innerText += `above   `;
+        answer2.innerText += `like   `;
+        answer3.innerText += `with    `;
+        answer4.innerText += `beneath  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 107) {
+        question.innerText = `What was the name of Solomon's father?  `;
+        answer1.innerText += `David   `;
+        answer2.innerText += `Paul   `;
+        answer3.innerText += `Jesse    `;
+        answer4.innerText += `Noah  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 108) {
+        question.innerText = `What was the name of Solomon's mother?  `;
+        answer1.innerText += `Jezebel   `;
+        answer2.innerText += `Bathsheba   `;
+        answer3.innerText += `Athaliah    `;
+        answer4.innerText += `Maachah  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 109) {
+        question.innerText = `Who wrote the book of Ecclesiastes?  `;
+        answer1.innerText += `Shaphan   `;
+        answer2.innerText += `Bildad   `;
+        answer3.innerText += `Korah    `;
+        answer4.innerText += `Solomon  `;
+        correct_answer = 4;
+    }
 }
 
 function level_2_Questions () {
@@ -10559,6 +10599,30 @@ function level_2_Questions () {
         answer4.innerText += `2800 shekels   `;
         correct_answer = 3;
     }
+    if (randomQuestion == 231) {
+        question.innerText = `The poor man is hated even by his own ____________  `;
+        answer1.innerText += `children   `;
+        answer2.innerText += `enemies   `;
+        answer3.innerText += `neighbor    `;
+        answer4.innerText += `friends   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 232) {
+        question.innerText = `A true witness delivers ________, But a deceitful witness speaks lies  `;
+        answer1.innerText += `souls   `;
+        answer2.innerText += `truth   `;
+        answer3.innerText += `help    `;
+        answer4.innerText += `love   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 233) {
+        question.innerText = `He who is slow to wrath has great __________, But he who is impulsive exalts folly  `;
+        answer1.innerText += `temperament   `;
+        answer2.innerText += `control   `;
+        answer3.innerText += `patience    `;
+        answer4.innerText += `understanding   `;
+        correct_answer = 4;
+    }
 
 }
 
@@ -11802,6 +11866,22 @@ function level_4_Questions () {
         answer3.innerText += `Ecclesiastes 11:9  `;
         answer4.innerText += `Ecclesiastes 12:5  `;
         correct_answer = 2;
+    }
+    if (randomQuestion == 66) {
+        question.innerText = `Yea, surely God will not do wickedly, neither will the Almighty pervert judgment.   `;
+        answer1.innerText += `Job 31:12  `;
+        answer2.innerText += `Job 32:12  `;
+        answer3.innerText += `Job 33:12  `;
+        answer4.innerText += `Job 34:12  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 67) {
+        question.innerText = `Fools make a mock at sin: but among the righteous there is favour.   `;
+        answer1.innerText += `Proverbs 12:3  `;
+        answer2.innerText += `Proverbs 13:9  `;
+        answer3.innerText += `Proverbs 14:9  `;
+        answer4.innerText += `Proverbs 15:3  `;
+        correct_answer = 3;
     }
     
 }
