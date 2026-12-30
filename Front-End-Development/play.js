@@ -3310,33 +3310,23 @@ function myBibletar () {
 
 function onlineDisplay() {
     // for home page 1
-    ctx.font = "30px Arial";
-    ctx.fillStyle = 'rgb(4, 4, 4)';
-    ctx.fillText("Online: " + online, 470, 32.5);
+    document.getElementById('live-stats-0').innerText = ("Online: " + online);
 }
 
 function myScoresDisplay () {
     // for home page 1
-    var x_shift = -80;
-    const display_x_pos = 350;
-    const display_y_pos = 400;
-    const display_vertical_space_between = 25;
-
-    ctx.font = "20px Arial";
-    ctx.fillStyle = 'rgb(6, 6, 6)';
-    // ctx.fillText("Points: " + my_points, display_x_pos, display_y_pos);
     document.getElementById('live-stats-1').innerText = ("Points: " + my_points);
-
-    ctx.fillStyle = 'rgb(6, 6, 6)';
-    // ctx.fillText("Highscore: " + my_highscores[level - 1], display_x_pos, display_y_pos + display_vertical_space_between);
     document.getElementById('live-stats-2').innerText = ("Highscore: " + my_highscores[level - 1]);
-
+    
+    ctx.font = "20px Arial";
+    
     // black shadow add
     ctx.shadowColor = "white";
     ctx.shadowBlur = 20;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
-
+    
+    var x_shift = -80;
     const server_message_y_pos = 75;
     const server_message_x_pos = 490;
 

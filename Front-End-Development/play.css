@@ -570,6 +570,11 @@ because they are not theh same thing, at least the parameters aren't */
     border: 2px solid rgba(0, 0, 0, 0.2);
 }
 
+.my-live-stats #live-stats-0 {
+    font-size: 25px;
+    font-weight: bold;
+}
+
 .questions {
     z-index: 1;
     position: absolute;
