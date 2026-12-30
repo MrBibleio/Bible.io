@@ -11787,6 +11787,22 @@ function level_4_Questions () {
         answer4.innerText += `Psalm 60:1  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 64) {
+        question.innerText = `When He assigned to the sea its limit, So that the waters would not transgress His command, When He marked out the foundations of the earth,   `;
+        answer1.innerText += `Proverbs 8:29  `;
+        answer2.innerText += `Proverbs 9:16  `;
+        answer3.innerText += `Proverbs 10:29  `;
+        answer4.innerText += `Proverbs 11:29  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 65) {
+        question.innerText = `Cast thy bread upon the waters: for thou shalt find it after many days.   `;
+        answer1.innerText += `Ecclesiastes 10:1  `;
+        answer2.innerText += `Ecclesiastes 11:1  `;
+        answer3.innerText += `Ecclesiastes 11:9  `;
+        answer4.innerText += `Ecclesiastes 12:5  `;
+        correct_answer = 2;
+    }
     
 }
 
