@@ -8699,6 +8699,22 @@ function level_1_Questions () {
         answer4.innerText += `Judahites  `;
         correct_answer = 3;
     }
+    if (randomQuestion == 103) {
+        question.innerText = `What was Jesus doing on the boat when the storm came?  `;
+        answer1.innerText += `eating   `;
+        answer2.innerText += `praying   `;
+        answer3.innerText += `panicking    `;
+        answer4.innerText += `sleeping  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 104) {
+        question.innerText = `How old was Jesus when he died?  `;
+        answer1.innerText += `30   `;
+        answer2.innerText += `31   `;
+        answer3.innerText += `32    `;
+        answer4.innerText += `33  `;
+        correct_answer = 4;
+    }
 }
 
 function level_2_Questions () {
@@ -10535,6 +10551,14 @@ function level_2_Questions () {
         answer4.innerText += `ten   `;
         correct_answer = 4;
     }
+    if (randomQuestion == 230) {
+        question.innerText = `How many shekels of silver did Micah's mother place a curse on?  `;
+        answer1.innerText += `60 shekels   `;
+        answer2.innerText += `769 shekels   `;
+        answer3.innerText += `1100 shekels    `;
+        answer4.innerText += `2800 shekels   `;
+        correct_answer = 3;
+    }
 
 }
 
@@ -11729,6 +11753,38 @@ function level_4_Questions () {
         answer2.innerText += `Proverbs 13:23  `;
         answer3.innerText += `Proverbs 14:1  `;
         answer4.innerText += `Proverbs 14:5  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 60) {
+        question.innerText = `A good man leaveth an inheritance to his children's children   `;
+        answer1.innerText += `Proverbs 13:22  `;
+        answer2.innerText += `Proverbs 14:22  `;
+        answer3.innerText += `Proverbs 11:2  `;
+        answer4.innerText += `Proverbs 12:2  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 61) {
+        question.innerText = `The harvest truly is plenteous, but the labourers are few;   `;
+        answer1.innerText += `Matthew 8:37  `;
+        answer2.innerText += `Matthew 9:37  `;
+        answer3.innerText += `Matthew 12:3  `;
+        answer4.innerText += `Matthew 12:4  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 62) {
+        question.innerText = `Foxes have holes, and the birds of the air have nests; but the Son of man hath not where to lay his head.   `;
+        answer1.innerText += `Matthew 8:26  `;
+        answer2.innerText += `Matthew 8:20  `;
+        answer3.innerText += `Matthew 7:26  `;
+        answer4.innerText += `Matthew 7:20  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 63) {
+        question.innerText = `The mighty God, even the LORD, hath spoken, and called the earth from the rising of the sun unto the going down thereof.   `;
+        answer1.innerText += `Psalm 30:1  `;
+        answer2.innerText += `Psalm 40:1  `;
+        answer3.innerText += `Psalm 50:1  `;
+        answer4.innerText += `Psalm 60:1  `;
         correct_answer = 3;
     }
     
