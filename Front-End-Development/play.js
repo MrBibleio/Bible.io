@@ -3307,17 +3307,17 @@ function myBibletar () {
 }
 
 function onlineDisplay() {
+    // for home page 1
     ctx.font = "30px Arial";
     ctx.fillStyle = 'rgb(4, 4, 4)';
-    // ctx.fillText("Online: " + online, ((canvas.width)/2) - 60, 100);
-    ctx.fillText("Online: " + online, 630, 50);
+    ctx.fillText("Online: " + online, 470, 32.5);
 }
 
 function myScoresDisplay () {
     // for home page 1
     var x_shift = -80;
-    const display_x_pos = 820;
-    const display_y_pos = 33;
+    const display_x_pos = 690;
+    const display_y_pos = 22;
     const display_vertical_space_between = 25;
 
     ctx.font = "20px Arial";
@@ -3334,7 +3334,7 @@ function myScoresDisplay () {
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
-    const server_message_y_pos = 105;
+    const server_message_y_pos = 75;
     const server_message_x_pos = 490;
 
     ctx.fillStyle = 'rgb(0, 0, 0)';
@@ -3541,7 +3541,7 @@ function challenge_selector_display () {
 }
 
 function otherTextDisplay() {
-    var baseline_y = 310
+    var baseline_y = 170
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(6, 6, 6)';
     ctx.fillText("Go Global", 400, baseline_y);
@@ -3761,8 +3761,8 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
 var day_time = true;
 var global_date_display;
 function extra_info_and_images () {
-    flag_size_x = 250;
-    ctx.drawImage(img_racing_flags, 600, 250, flag_size_x, (flag_size_x)/1.8);
+    flag_size_x = 200;
+    ctx.drawImage(img_racing_flags, 625, 198, flag_size_x, (flag_size_x)/1.8);
     
     const date = new Date();
     const month = date.getMonth();
