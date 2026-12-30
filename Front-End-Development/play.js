@@ -1452,10 +1452,17 @@ function prepare_the_game () {
         my_game.bibletar[0][i] = my_bibletar_svg[i];
     }
     
-    makeA_Patch_Request_entered_waiting_room_data();
+    if (type_of_challenge !== 3) {
+        makeA_Patch_Request_entered_waiting_room_data();            
+    } else {
+        // type of challenge equals 3 - Computer Battle
+        game_is_prepared = true;
+        startGame();
+    }
     
 }
 function startGame() {
+    choose_Random_Question();
     print_corrupted_image_alert = 0;
     audience_already_clapped = false;
     delete_countries_and_bibletars();
@@ -1464,6 +1471,8 @@ function startGame() {
     if (my_game.num_of_people_in_room <= 1) {
         randomRobotModes();
     }
+
+    timer = -6;
 }
 
 function wipeOutEntireScreen() {
@@ -3698,6 +3707,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "flex";
         document.getElementById('choice3').style.display = "flex";
         document.getElementById('choice4').style.display = "flex";
+        document.getElementById('my-live-stats').style.display = "flex";
         document.getElementById('building-faith').style.display = "block";
         document.getElementById('play-info').style.display = "block";
         document.getElementById('history-info').style.display = "block";
@@ -3720,6 +3730,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
+        document.getElementById('my-live-stats').style.display = "none";
         document.getElementById('building-faith').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
@@ -3769,6 +3780,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
+        document.getElementById('my-live-stats').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
@@ -3784,6 +3796,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
+        document.getElementById('my-live-stats').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
@@ -4708,7 +4721,9 @@ function start_timer() {
                         real people, push my data and get there's, otherwise I'll be versing robots and
                          this function will always reset the robot's scores and consume unnecessary
                          server energy */
-                        makePost_or_Patch_Request_in_game_data_edits();
+                         if (type_of_challenge !== 3) {
+                             makePost_or_Patch_Request_in_game_data_edits();
+                         }
                     }
                 }
             }
@@ -4717,7 +4732,9 @@ function start_timer() {
             /* make a PATCH request every second in the waiting room to check whether the room is closed and check 
             how many people are in your room and set other game start up data accordingly into our game object */
             if (home_page == 2) {
-                makeA_Patch_Request_to_see_waiting_room_data_frequently();
+                if (type_of_challenge !== 3) {
+                    makeA_Patch_Request_to_see_waiting_room_data_frequently();
+                }
                 // I delete it everyone second to ensure that the countries and bibletars display are always accurate
                 delete_countries_and_bibletars();
             }
@@ -4730,7 +4747,9 @@ function start_timer() {
                     /* Sometimes people join last minute and I don't have enough time to receive their
                     data such as bibletars, names, and countries, that's why I have to receive their
                     data again around the very start of the game */
-                    makeA_Patch_Request_to_see_waiting_room_data_frequently();
+                    if (type_of_challenge !== 3) {
+                        makeA_Patch_Request_to_see_waiting_room_data_frequently();
+                    }
                     // ensures data is accurate for last minute joins
                     delete_countries_and_bibletars();
                 }
@@ -4740,7 +4759,9 @@ function start_timer() {
         if ((time_alloted_for_each_game - timer) < -4) {
             if (home_page == 3) {
                 // must happen after all makePost_or_Patch_Request_in_game_data_edits function calls have been done
-                makeA_Patch_Request_check_whether_to_clean_room();
+                if (type_of_challenge !== 3) {
+                    makeA_Patch_Request_check_whether_to_clean_room();
+                }
             }
         }
         // END OF STUFF HAPPENING EACH SECOND, WARNING!!!!
@@ -4749,11 +4770,11 @@ function start_timer() {
     if (home_page == 2) {
         /* the game can only start once the game is prepared */
         if (timer >= my_game.new_game_wait_time || my_game.room_closed == 1 && game_is_prepared == true) {
-            choose_Random_Question();
             startGame();
-            timer = -3;
             // set your room to closed
-            makePost_or_Patch_Request_set_room_to_closed();
+            if (type_of_challenge !== 3) {
+                makePost_or_Patch_Request_set_room_to_closed();    
+            }
         }
     }
 }
@@ -7738,7 +7759,11 @@ function questions_background() {
 }
 
 function tell_players_to_get_ready () {
-    const get_ready_message = ["On your marks", "Get set", "GO!!"];
+    const date = new Date();
+    const second = date.getSeconds();
+    const loading_dots = [".", "..", "..."];
+    const race_starting_message = ("The race is starting" + loading_dots[second % loading_dots.length]);
+    const get_ready_message = [race_starting_message, race_starting_message, race_starting_message, "On your marks", "Get set", "GO!!"];
     const get_ready_message_x = 100;
     const get_ready_message_y = 600;
     const get_ready_message_color = 'rgb(255, 255, 255)';
@@ -7749,8 +7774,12 @@ function tell_players_to_get_ready () {
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
 
-    // timer starts as -3 at the start so I add three to it here
-    const adjust_apparent_timer_time = (timer + 3);
+    /* timer starts as -6 at the start so I add 6 here to it here, the reason why I am doing -4 instead of
+    just -3 anymore, is because I have noticed that there is a bit of inconsistencies with -3 due to milisecond
+    differences, it might not seem to matter but paired down with the countdown sounds it does matter, so I've 
+    added an extra few seconds just to make sure that it's proper and the sounds are elapsed exactly 1 second apart
+    for the countdown sounds and also just to give the players a bit more extra time before the race starts */
+    const adjust_apparent_timer_time = (timer + get_ready_message.length);
 
     ctx.font = "130px Arial"
     ctx.strokeStyle = get_ready_message_color;
@@ -7758,22 +7787,23 @@ function tell_players_to_get_ready () {
     ctx.fillStyle = get_ready_message_color;
     ctx.fillText(get_ready_message[adjust_apparent_timer_time], get_ready_message_x, get_ready_message_y);
 
+    const adjust_apparent_timer_for_sounds = (timer + 3);
 
     function stop_searching_mode_sound () {
         /* sometimes the searching mode sound plays the first second into the game, so I stop it before
-        I play the first sound for on your marks */
+        I play the first sound for on your marks, which is kind of obsolete now */
         sound_search_mode.pause();
         sound_search_mode.currentTime = 0;
     }
-    if (adjust_apparent_timer_time == 0) {
+    if (adjust_apparent_timer_for_sounds == 0) {
         stop_searching_mode_sound();
 
         sound_on_your_marks.play();
     }
-    if (adjust_apparent_timer_time == 1) {
+    if (adjust_apparent_timer_for_sounds == 1) {
         sound_get_set.play();
     }
-    if (adjust_apparent_timer_time == 2) {
+    if (adjust_apparent_timer_for_sounds == 2) {
         sound_go.play();
     }
     
