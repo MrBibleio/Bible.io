@@ -10623,6 +10623,110 @@ function level_2_Questions () {
         answer4.innerText += `understanding   `;
         correct_answer = 4;
     }
+    if (randomQuestion == 234) {
+        question.innerText = `All these ___________ took with the captives who were brought from Babylon to Jerusalem  `;
+        answer1.innerText += `Zerubbabel   `;
+        answer2.innerText += `Sheshbazzar   `;
+        answer3.innerText += `Sennacherib    `;
+        answer4.innerText += `Shimshai   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 235) {
+        question.innerText = `In the reign of __________, in the beginning of his reign, they wrote an accusation against the inhabitants of Judah and Jerusalem  `;
+        answer1.innerText += `Ahasuerus   `;
+        answer2.innerText += `Artaxerxes   `;
+        answer3.innerText += `Osnapper    `;
+        answer4.innerText += `Tattenai   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 236) {
+        question.innerText = `In which year of Jehoiakim's reign did King Nebuchadnezzar beseige Jerusalem?  `;
+        answer1.innerText += `his first year   `;
+        answer2.innerText += `his second year   `;
+        answer3.innerText += `his third year    `;
+        answer4.innerText += `his fourth year   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 237) {
+        question.innerText = `In which land did King Nebuchadnezzar put the treasure of Jerusalem in?  `;
+        answer1.innerText += `Babel   `;
+        answer2.innerText += `Shinar   `;
+        answer3.innerText += `Ur of the Chaldeans    `;
+        answer4.innerText += `Pekod   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 238) {
+        question.innerText = `Who was the master of the eunuchs in the book of Daniel?  `;
+        answer1.innerText += `Arioch   `;
+        answer2.innerText += `Belshazzar   `;
+        answer3.innerText += `Belteshazzar    `;
+        answer4.innerText += `Ashpenaz   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 239) {
+        question.innerText = `What was the first church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Laodicea   `;
+        answer2.innerText += `Smyrna   `;
+        answer3.innerText += `Ephesus    `;
+        answer4.innerText += `Pergamos   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 240) {
+        question.innerText = `What was the second church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Smyrna   `;
+        answer2.innerText += `Sardis   `;
+        answer3.innerText += `Laodicea    `;
+        answer4.innerText += `Pergamos   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 241) {
+        question.innerText = `What was the third church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Thyatira   `;
+        answer2.innerText += `Ephesus   `;
+        answer3.innerText += `Laodicea    `;
+        answer4.innerText += `Pergamos   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 242) {
+        question.innerText = `What was the fourth church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Smyrna   `;
+        answer2.innerText += `Thyatira   `;
+        answer3.innerText += `Laodicea    `;
+        answer4.innerText += `Pergamos   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 243) {
+        question.innerText = `What was the fifth church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Sardis   `;
+        answer2.innerText += `Laodicea   `;
+        answer3.innerText += `Thyatira    `;
+        answer4.innerText += `Philadelphia   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 244) {
+        question.innerText = `What was the sixth church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Philadelphia   `;
+        answer2.innerText += `Thyatira   `;
+        answer3.innerText += `Pergamos    `;
+        answer4.innerText += `Sardis   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 245) {
+        question.innerText = `What was the seventh church in Asia that Jesus sent a message to in Revelation?  `;
+        answer1.innerText += `Philadelphia   `;
+        answer2.innerText += `Sardis   `;
+        answer3.innerText += `Laodicea    `;
+        answer4.innerText += `Thyatira   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 246) {
+        question.innerText = `What was the name of Jehu's father?  `;
+        answer1.innerText += `Jehoram   `;
+        answer2.innerText += `Nimshi   `;
+        answer3.innerText += `Jehoiada    `;
+        answer4.innerText += `Amaziah   `;
+        correct_answer = 2;
+    }
 
 }
 
