@@ -550,6 +550,60 @@ because they are not theh same thing, at least the parameters aren't */
     cursor: pointer;
 }
 
+.modes_names {
+    font-size: 20px;
+    z-index: 2;
+    font-weight: bold;
+    /* background-color: rgba(255, 255, 255, 0.8); */
+    /* padding: 1px 5px; */
+    /* border-radius: 20px; */
+    /* box-shadow: black 0px 0px 3px; */
+    text-shadow: white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px;
+                 
+}
+
+.modes_names #modes-name-1 {
+    position: fixed;
+    top: 235px;
+    left: 413px;
+    /* inhert for the parent element - remember that z-index is not inherited by default */
+    z-index: inherit;
+    background-color: inherit;
+    padding: inherit;
+    border-radius: inherit;
+    box-shadow: inherit;
+}
+
+.modes_names #modes-name-2 {
+    position: fixed;
+    top: 235px;
+    left: 923px;
+    /* inhert for the parent element - remember that z-index is not inherited by default */
+    z-index: inherit;
+    background-color: inherit;
+    padding: inherit;
+    border-radius: inherit;
+    box-shadow: inherit;
+}
+
+.modes_names #modes-name-3 {
+    position: fixed;
+    top: 495px;
+    left: 908px;
+    /* inhert for the parent element - remember that z-index is not inherited by default */
+    z-index: inherit;
+    background-color: inherit;
+    padding: inherit;
+    border-radius: inherit;
+    box-shadow: inherit;
+}
+
 .my-live-stats {
     position: fixed;
     z-index: 1;

@@ -3602,33 +3602,6 @@ function challenge_selector_display () {
     }
 }
 
-function otherTextDisplay() {
-    var baseline_y = 170
-    ctx.font = "20px Arial";
-    ctx.fillStyle = 'rgb(6, 6, 6)';
-    ctx.fillText("Go Global", 420, baseline_y);
-    ctx.fillText("Verse Friends", 920, baseline_y);
-    ctx.fillText("Computer Battle", 910, baseline_y + 210);
-
-    // black shadow add
-    ctx.shadowColor = 'rgb(255, 255, 255)';
-    ctx.shadowBlur = 2;
-    ctx.shadowOffsetX = 0.5;
-    ctx.shadowOffsetY = 0.5;
-
-    var bolden_text = 2;
-    for (let i = 0; i < bolden_text; i++) {
-        ctx.fillStyle = 'rgb(255, 0, 0)';
-        ctx.fillText("Under Construction", 895, baseline_y - 20);
-    }
-
-    // black shadow remove
-    ctx.shadowColor = "white";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
-}
-
 function showBuildingFaithInSocietyInformation () {
     document.getElementById('building-faith-text').style.display = "block";
 }
@@ -3722,6 +3695,7 @@ function show_or_hide_worlds_bible_day_contest () {
 function show_or_hide_html_elements (time_alloted_for_each_game) {
     if (home_page == 1) {
         document.getElementById('big-text').style.display = "block";
+        document.getElementById('modes_names').style.display = "block";
         document.getElementById('choice1').style.display = "flex";
         document.getElementById('choice2').style.display = "flex";
         document.getElementById('choice3').style.display = "flex";
@@ -3745,6 +3719,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('sermon-on-the-mount').style.display = "none";
     } else if (home_page == 2) {
         document.getElementById('big-text').style.display = "none";
+        document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
@@ -3795,6 +3770,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         }
         
         document.getElementById('big-text').style.display = "none";
+        document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
@@ -3811,6 +3787,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('sermon-on-the-mount').style.display = "none";
     } else if (home_page == 4) {
         document.getElementById('big-text').style.display = "none";
+        document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
@@ -12524,7 +12501,6 @@ function drawGame(time_alloted_for_each_game) {
         onlineDisplay();
         myScoresDisplay();
         displayLevels();
-        otherTextDisplay();
         myBibletar();
         extra_info_and_images();
         rotate_world_and_friend_challenge();
