@@ -567,7 +567,7 @@ because they are not theh same thing, at least the parameters aren't */
     place-items: center;
     align-items: center;
     justify-content: center;
-    border-radius: 1000px;
+    /* border-radius: 1000px; */
     border: 7px solid rgba(255, 255, 255, 0.9);
     overflow: hidden;
 }

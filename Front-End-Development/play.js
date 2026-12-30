@@ -3322,27 +3322,23 @@ function myScoresDisplay () {
     document.getElementById('live-stats-1').innerText = ("Points: " + my_points);
     document.getElementById('live-stats-2').innerText = ("Highscore: " + my_highscores[level - 1]);
     
-    const award_size = 170;
-    const stats_x_pos_background = 461;
-    const stats_y_pos_background = 475;
-    // ctx.beginPath();
-    // // x, y, radius, start point circumference, end point circumference
-    // ctx.arc(stats_x_pos, stats_y_pos, award_size, 0, 2 * Math.PI);
-    // ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
-    // ctx.lineWidth = 1;                     // Set outline thickness
-    // ctx.fill();  
-    
-    // ctx.beginPath();
-    // // x, y, radius, start point circumference, end point circumference
-    // ctx.arc(stats_x_pos, stats_y_pos, award_size, 0, 2 * Math.PI);
-    // ctx.fillStyle = 'rgba(74, 255, 2, 0.9)';
-    // ctx.lineWidth = 1;                     // Set outline thickness
-    // ctx.fill();  
+    const award_size = 180;
+    const stats_x_pos_background = 373.5;
+    const stats_y_pos_background = 565.5;
 
-    ctx.beginPath();
     ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
-    ctx.roundRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size, 1000);
-    ctx.fill();
+    ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size * - 1, 1000);
+
+    /* amount needed till award - box fills up with green when you get more points, 
+    when it's full it means you've earned an award */
+    var amount_in_percentage_needed_till_award = ( my_points /my_history.amount_of_points_needed_to_recieve_an_award);
+    if (my_points >= my_history.amount_of_points_needed_to_recieve_an_award) {
+        // already hit the 1000 points
+        amount_in_percentage_needed_till_award = 1;
+    }
+    // console.log(amount_in_percentage_needed_till_award);
+    ctx.fillStyle = 'rgba(74, 255, 2, 0.9)';
+    ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, (award_size * amount_in_percentage_needed_till_award) * - 1, 1000);
 
     ctx.font = "20px Arial";
     
