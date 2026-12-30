@@ -3318,17 +3318,18 @@ function onlineDisplay() {
 function myScoresDisplay () {
     // for home page 1
     var x_shift = -80;
-    const display_x_pos = 690;
-    const display_y_pos = 22;
+    const display_x_pos = 350;
+    const display_y_pos = 400;
     const display_vertical_space_between = 25;
 
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(6, 6, 6)';
-    ctx.fillText("Points: " + my_points, display_x_pos, display_y_pos);
+    // ctx.fillText("Points: " + my_points, display_x_pos, display_y_pos);
+    document.getElementById('live-stats-1').innerText = ("Points: " + my_points);
 
     ctx.fillStyle = 'rgb(6, 6, 6)';
-    ctx.fillText("Highscore: " + my_highscores[level - 1], display_x_pos, display_y_pos + display_vertical_space_between);
-
+    // ctx.fillText("Highscore: " + my_highscores[level - 1], display_x_pos, display_y_pos + display_vertical_space_between);
+    document.getElementById('live-stats-2').innerText = ("Highscore: " + my_highscores[level - 1]);
 
     // black shadow add
     ctx.shadowColor = "white";
@@ -3565,8 +3566,9 @@ function otherTextDisplay() {
     var baseline_y = 170
     ctx.font = "20px Arial";
     ctx.fillStyle = 'rgb(6, 6, 6)';
-    ctx.fillText("Go Global", 380, baseline_y);
+    ctx.fillText("Go Global", 420, baseline_y);
     ctx.fillText("Verse Friends", 920, baseline_y);
+    ctx.fillText("Computer Battle", 910, baseline_y + 210);
 
     // black shadow add
     ctx.shadowColor = 'rgb(255, 255, 255)';
@@ -3577,7 +3579,7 @@ function otherTextDisplay() {
     var bolden_text = 2;
     for (let i = 0; i < bolden_text; i++) {
         ctx.fillStyle = 'rgb(255, 0, 0)';
-        ctx.fillText("Under Construction", 895, baseline_y + 187);
+        ctx.fillText("Under Construction", 895, baseline_y - 20);
     }
 
     // black shadow remove
