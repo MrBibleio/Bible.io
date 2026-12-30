@@ -10415,6 +10415,127 @@ function level_2_Questions () {
         answer4.innerText += `400 years   `;
         correct_answer = 4;
     }
+    if (randomQuestion == 215) {
+        question.innerText = `In which year did Chedorlaomer and Sodom confront each other in war?  `;
+        answer1.innerText += `the twelfth year   `;
+        answer2.innerText += `the thirteenth year   `;
+        answer3.innerText += `the fourteenth year    `;
+        answer4.innerText += `the fifteenth year   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 216) {
+        question.innerText = `What type of pits did the Valley of Siddim have?  `;
+        answer1.innerText += `asphalt pits   `;
+        answer2.innerText += `stone pits   `;
+        answer3.innerText += `refuse pits    `;
+        answer4.innerText += `sinkholes   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 217) {
+        question.innerText = `Did Sodom and Gomorrah win the war against Chedorlaomer?  `;
+        answer1.innerText += `Yes   `;
+        answer2.innerText += `No   `;
+        answer3.innerText += `Partially    `;
+        answer4.innerText += `they didn't have a war   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 218) {
+        question.innerText = `How many trained servants did Abraham have born in his own house which he armed for war?  `;
+        answer1.innerText += `37   `;
+        answer2.innerText += `126   `;
+        answer3.innerText += `216    `;
+        answer4.innerText += `318   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 219) {
+        question.innerText = `How far did Abraham and his trained servants pursue Chedorlaomer?  `;
+        answer1.innerText += `up to Gerar   `;
+        answer2.innerText += `up to Shechem   `;
+        answer3.innerText += `up to Dan    `;
+        answer4.innerText += `up to Beersheba   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 220) {
+        question.innerText = `In which place did Jesus meet the madman?  `;
+        answer1.innerText += `Gadarenes   `;
+        answer2.innerText += `Capernaum   `;
+        answer3.innerText += `Jezreel    `;
+        answer4.innerText += `Ramoth Gilead   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 221) {
+        question.innerText = `However this kind does not go out except by prayer and _______  `;
+        answer1.innerText += `fasting   `;
+        answer2.innerText += `holy living   `;
+        answer3.innerText += `good works    `;
+        answer4.innerText += `the Word of God   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 222) {
+        question.innerText = `In Matthew 10, which animal is referred to as harmless?  `;
+        answer1.innerText += `a lamb   `;
+        answer2.innerText += `a pigeon   `;
+        answer3.innerText += `a dove    `;
+        answer4.innerText += `a sparrow   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 223) {
+        question.innerText = `To whom did Jesus send his disciples to preach to?  `;
+        answer1.innerText += `the Gentiles   `;
+        answer2.innerText += `the Israelites   `;
+        answer3.innerText += `the Samaritans    `;
+        answer4.innerText += `the Romans   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 224) {
+        question.innerText = `Freely you have received, freely give  `;
+        answer1.innerText += `Matthew 10:8   `;
+        answer2.innerText += `Matthew 10:23   `;
+        answer3.innerText += `Luke 10:8    `;
+        answer4.innerText += `Luke 10:23   `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 225) {
+        question.innerText = `What was Lebbaeus' surname?  `;
+        answer1.innerText += `Thomas   `;
+        answer2.innerText += `Bartholomew   `;
+        answer3.innerText += `Thaddaeus    `;
+        answer4.innerText += `Boanerges   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 226) {
+        question.innerText = `What does the name "Boanerges" mean?  `;
+        answer1.innerText += `Our Provider   `;
+        answer2.innerText += `Our Healer   `;
+        answer3.innerText += `Sons of Light    `;
+        answer4.innerText += `Sons of Thunder   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 227) {
+        question.innerText = `How much denarii did the Samaritan give to the innkeeper?  `;
+        answer1.innerText += `one denarii   `;
+        answer2.innerText += `two denarii   `;
+        answer3.innerText += `three denarii    `;
+        answer4.innerText += `four denarii   `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 228) {
+        question.innerText = `A man went down from Jerusalem to Jericho and was robbed and beaten by thieves but who helped him?  `;
+        answer1.innerText += `A Sadducee   `;
+        answer2.innerText += `A Pharisee   `;
+        answer3.innerText += `A Levite    `;
+        answer4.innerText += `A Samaritan   `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 229) {
+        question.innerText = `How many virgins awaited the master's coming in Jesus' parable?  `;
+        answer1.innerText += `two   `;
+        answer2.innerText += `five   `;
+        answer3.innerText += `seven    `;
+        answer4.innerText += `ten   `;
+        correct_answer = 4;
+    }
+
 }
 
 function level_3_Questions () {
@@ -11585,6 +11706,30 @@ function level_4_Questions () {
         answer3.innerText += `Proverbs 4:6  `;
         answer4.innerText += `Proverbs 4:8  `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 57) {
+        question.innerText = `All the ways of a man are clean in his own eyes; but the LORD weigheth the spirits.   `;
+        answer1.innerText += `Proverbs 16:2  `;
+        answer2.innerText += `Proverbs 17:2  `;
+        answer3.innerText += `Proverbs 16:5  `;
+        answer4.innerText += `Porverbs 17:5  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 58) {
+        question.innerText = `The preparations of the heart in man, and the answer of the tongue, is from the LORD.   `;
+        answer1.innerText += `Proverbs 15:1  `;
+        answer2.innerText += `Proverbs 16:1  `;
+        answer3.innerText += `Proverbs 17:1  `;
+        answer4.innerText += `Proverbs 18:1  `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 59) {
+        question.innerText = `The wise woman builds her house, But the foolish pulls it down with her hands.   `;
+        answer1.innerText += `Proverbs 13:14  `;
+        answer2.innerText += `Proverbs 13:23  `;
+        answer3.innerText += `Proverbs 14:1  `;
+        answer4.innerText += `Proverbs 14:5  `;
+        correct_answer = 3;
     }
     
 }
