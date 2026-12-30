@@ -101,6 +101,8 @@ var mouseY = 0;
 
 var type_of_challenge = 1;
 var challenge_selector_x_pos = 740;
+var challenge_selector_y_pos = 425;
+
 var online = 0;
 
 // games played in player's lifetime, also known as "races"
@@ -3500,7 +3502,6 @@ function displayLevels() {
 
 function challenge_selector_display () {
 
-    const challenge_selector_y_pos = 425;
     const selector_cicle_size = 90;
 
     // yellow shadow add
@@ -3526,16 +3527,22 @@ function challenge_selector_display () {
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
-    var speed_x = 10;
+    var speed_x_and_y = 10;
 
     if (type_of_challenge == 1) {
-        if (challenge_selector_x_pos > 445) {
-            challenge_selector_x_pos -= speed_x;
+        if (challenge_selector_x_pos > 425) {
+            challenge_selector_x_pos -= speed_x_and_y;
+        }
+        if (challenge_selector_y_pos > 260) {
+            challenge_selector_y_pos -= speed_x_and_y
         }
     }
     if (type_of_challenge == 2){
-        if (challenge_selector_x_pos < 970) {
-            challenge_selector_x_pos += speed_x;
+        if (challenge_selector_x_pos < 980) {
+            challenge_selector_x_pos += speed_x_and_y;
+        }
+        if (challenge_selector_y_pos > 260) {
+            challenge_selector_y_pos -= speed_x_and_y
         }
     }
 }
@@ -3662,6 +3669,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice1').style.display = "flex";
         document.getElementById('choice2').style.display = "flex";
         document.getElementById('choice3').style.display = "flex";
+        document.getElementById('choice4').style.display = "flex";
         document.getElementById('building-faith').style.display = "block";
         document.getElementById('play-info').style.display = "block";
         document.getElementById('history-info').style.display = "block";
@@ -3683,6 +3691,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice1').style.display = "none";
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
+        document.getElementById('choice4').style.display = "none";
         document.getElementById('building-faith').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
@@ -3728,6 +3737,10 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         }
         
         document.getElementById('big-text').style.display = "none";
+        document.getElementById('choice1').style.display = "none";
+        document.getElementById('choice2').style.display = "none";
+        document.getElementById('choice3').style.display = "none";
+        document.getElementById('choice4').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";
@@ -3739,6 +3752,10 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('sermon-on-the-mount').style.display = "none";
     } else if (home_page == 4) {
         document.getElementById('big-text').style.display = "none";
+        document.getElementById('choice1').style.display = "none";
+        document.getElementById('choice2').style.display = "none";
+        document.getElementById('choice3').style.display = "none";
+        document.getElementById('choice4').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
         document.getElementById('bible-day-contest-info').style.display = "none";

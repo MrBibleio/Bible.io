@@ -530,6 +530,22 @@ because they are not theh same thing, at least the parameters aren't */
     top: 255px;
 }
 
+.modes_assets #choice4 {
+    width: 200px;
+    position: fixed;
+    /* margin-left: 50px; */
+    left: 880px;
+    top: 465px;
+    z-index: 1;
+}
+
+/* when the image gets bigger, the x and y coordinates need to change by half the size which the image enlarges by */
+.modes_assets #choice4:hover {
+    width: 220px;
+    left: 870px;
+    top: 455px;
+}
+
 .modes_assets #choice2:hover {
     cursor: pointer;
 }
