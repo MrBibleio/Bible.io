@@ -224,7 +224,15 @@ window.addEventListener('mousemove', (event) => {
     // This is to counter for where the canvas is actually created on the screen
     mouseX -= side_border;
     mouseY -= top_border;
-})
+});
+
+var touching_bibletar = (mouseX > 1149 && mouseX < 1506 && mouseY > 347 && mouseY < 647);
+canvas.addEventListener('click', (event) => {
+    if (touching_bibletar && learn_page == 1) {
+        // if learn_page does NOT equal 1, and you get redirected, you will lose progress
+        window.location.href = "shop.html";
+    }
+});
 
 /* On most mobile devices, window.screen.width reports the physical/default screen width
 rather than the rotated width, this means sometimes window.screen.width doesn't change
@@ -376,9 +384,9 @@ function displayMouseX_and_MouseY () {
     if (i_am_a_developer == true) {
         ctx.font = "30px Arial";
         ctx.strokeStyle = 'rgb(190, 36, 36)';
-        ctx.strokeText("MouseX: " + mouseX + " MouseY: " + mouseY, canvas.width - 600, 30);
+        ctx.strokeText("MouseX: " + mouseX + " MouseY: " + mouseY, 750, 30);
         ctx.fillStyle = 'rgb(190, 36, 36)';
-        ctx.fillText("MouseX: " + mouseX + " MouseY: " + mouseY, canvas.width - 600, 30);
+        ctx.fillText("MouseX: " + mouseX + " MouseY: " + mouseY, 750, 30);
     }
 
 }
@@ -1904,6 +1912,14 @@ function myBibletar () {
     var shift_bibletar_x_over = 170;
     var shift_bibletar_y_over = 250;
 
+    touching_bibletar = (mouseX > 1149 && mouseX < 1506 && mouseY > 347 && mouseY < 647);
+
+    if (touching_bibletar && learn_page == 1) {
+        ctx.save();
+        ctx.filter = 'brightness(150%)';
+        document.body.style.cursor = "pointer";
+    }
+
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
     resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
@@ -1915,6 +1931,10 @@ function myBibletar () {
     resizeImageByPixels_and_draw(img_glasses, 1150 + shift_bibletar_x_over, 230 + shift_bibletar_y_over, 50, 4);
     resizeImageByPixels_and_draw(img_hair, 1097 + shift_bibletar_x_over, 135 + shift_bibletar_y_over, 44, 10);
     resizeImageByPixels_and_draw(img_hats, 1150 + shift_bibletar_x_over, 140 + shift_bibletar_y_over, 50, 5);
+
+    if (touching_bibletar) {
+        ctx.restore();
+    }
 
 }
 
@@ -1970,6 +1990,9 @@ function show_or_hide_html_elements() {
 
 
 function drawGame() {
+    // before you draw anything set cursor to auto
+    document.body.style.cursor = "auto";
+
     draw_Background();
     mouseDetections();
     displayMouseX_and_MouseY();

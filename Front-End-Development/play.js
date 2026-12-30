@@ -467,7 +467,14 @@ window.addEventListener('mousemove', (event) => {
     // This is to counter for where the canvas is actually created on the screen
     mouseX -= side_border;
     mouseY -= top_border;
-})
+});
+
+var touching_bibletar = (mouseX > 1149 && mouseX < 1506 && mouseY > 347 && mouseY < 647);
+canvas.addEventListener('click', (event) => {
+    if (touching_bibletar && home_page == 1) {
+        window.location.href = "shop.html";
+    }
+});
 
 window.addEventListener('wheel', (event) => {
     if (mouseX < 260) {
@@ -3303,6 +3310,14 @@ function myBibletar () {
     var shift_bibletar_x_over = 170;
     var shift_bibletar_y_over = 250;
 
+    touching_bibletar = (mouseX > 1149 && mouseX < 1506 && mouseY > 347 && mouseY < 647);
+
+    if (touching_bibletar && home_page == 1) {
+        ctx.save();
+        ctx.filter = 'brightness(150%)';
+        document.body.style.cursor = "pointer";
+    }
+
     resizeImageByPixels_and_draw(img_background, 980 + shift_bibletar_x_over, 100 + shift_bibletar_y_over, 300, 1);
     resizeImageByPixels_and_draw(img_face, 1067.5 + shift_bibletar_x_over, 145 + shift_bibletar_y_over, 175, 2);
     resizeImageByPixels_and_draw(img_freckles, 1106 + shift_bibletar_x_over, 223 + shift_bibletar_y_over, 30, 11);
@@ -3314,6 +3329,10 @@ function myBibletar () {
     resizeImageByPixels_and_draw(img_glasses, 1150 + shift_bibletar_x_over, 230 + shift_bibletar_y_over, 50, 4);
     resizeImageByPixels_and_draw(img_hair, 1097 + shift_bibletar_x_over, 135 + shift_bibletar_y_over, 44, 10);
     resizeImageByPixels_and_draw(img_hats, 1150 + shift_bibletar_x_over, 140 + shift_bibletar_y_over, 50, 5);
+
+    if (touching_bibletar) {
+        ctx.restore();
+    }
 
 }
 
@@ -12492,6 +12511,8 @@ function organize_friends_places_based_off_of_points () {
 
 
 function drawGame(time_alloted_for_each_game) {
+    // before you draw anything set cursor to auto
+    document.body.style.cursor = "auto";
     
     
     draw_Background();

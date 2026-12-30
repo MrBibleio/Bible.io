@@ -1076,7 +1076,7 @@ table takes up the full width of it's parent the scrollable table */
 .go-back {
     position: fixed;
     top: 100px;
-    left: 1350px;
+    left: 1250px;
     font-size: 35px;
     background-color: #7f1302;
     z-index: 1;
