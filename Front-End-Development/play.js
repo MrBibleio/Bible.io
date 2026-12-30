@@ -6432,6 +6432,10 @@ function draw_players_bibletars(index_loop, unchanged_loop) {
                     x_pos_ribp -= -1;
                     y_pos_ribp += 44;
                 }
+                if (specific_drawing == 28) {
+                    x_pos_ribp += 4;
+                    y_pos_ribp += 64.5;
+                }
                 if (specific_drawing == 29) {
                     x_pos_ribp -= 3;
                     y_pos_ribp += 46;

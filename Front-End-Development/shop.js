@@ -554,6 +554,7 @@ function mouseDetections() {
                 old_bibletar[i] = current_bibletar[i];
             }
             save_Data_to_Local_or_Session_Storage();
+            window.location.href = 'account.html';
         }
         // Leave or Cancel
         if (mouseX > 979 && mouseX < 1110 && mouseY < (83 + 610) && mouseY > (53 + 610)) {
@@ -564,6 +565,7 @@ function mouseDetections() {
             for(let i = 0; i < current_bibletar.length; i++) {
                 current_bibletar[i] = old_bibletar[i];
             }
+            window.location.href = 'account.html';
         }
     }
     // Open SHOP
@@ -1351,7 +1353,7 @@ function drawUsersBibletar() {
         if (type_of_drawing == 1) {
             increase_width_by = 1.2;
         }
-        //face
+        // face
         if (type_of_drawing == 2) {
             increase_width_by = 1.1;
         }
