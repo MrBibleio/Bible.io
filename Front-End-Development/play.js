@@ -679,9 +679,6 @@ function connect_to_a_new_web_socket () {
     return socket;
 }
 
-connect_to_a_new_web_socket();
-console.log(socket);
-
 
 function change_type_of_challenge(type_of_challenge_html) {
     type_of_challenge = type_of_challenge_html;
@@ -1067,6 +1064,8 @@ async function makeA_Patch_Request_figure_out_how_many_people_are_online() {
      * is a server error represented by a http status of 500-599 and a client error of 400-499
      */
     online_measures_and_rules();
+    // the web socket connection is called once a successful connection to the server via http response has been made
+    connect_to_a_new_web_socket();
   } catch (error) {
     console.error('Error making PATCH request:', error);
     online = 0; // helps user know that there is a connection issue and they are playing offline now
@@ -4642,6 +4641,7 @@ function web_socket_in_game_data_edits () {
       socket.send(JSON.stringify(socket_data));
   } catch (error) {
     console.log("Error with sending data to server via web socket, Error: " + error);
+    connect_to_a_new_web_socket();
   }
 }
 
