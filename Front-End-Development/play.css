@@ -606,6 +606,28 @@ because they are not theh same thing, at least the parameters aren't */
     box-shadow: inherit;
 }
 
+.under-construction-text {
+    position: fixed;
+    z-index: 2;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px,
+                 white 0px 0px 10px;
+    color:rgb(213, 0, 0);
+}
+
+.under-construction-text #under-construction-1 {
+    top: 212px;
+    left: 892px;
+    position: inherit;
+    z-index: inherit;
+}
+
 .my-live-stats {
     position: fixed;
     z-index: 1;

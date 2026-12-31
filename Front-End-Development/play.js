@@ -3443,8 +3443,18 @@ function myScoresDisplay () {
     document.getElementById('live-stats-2').innerText = ("Highscore: " + my_highscores[level - 1]);
     
     const award_size = 180;
-    const stats_x_pos_background = 373.5;
-    const stats_y_pos_background = 565.5;
+    /* get the css left and top number from div 'my-live-stats' and remove px from it and convert 
+    the string to a number/integer, this way I never have to update them separately, I just have to update
+    everything in once place, which is just in play.css */
+    const element_box = document.getElementById('my-live-stats');
+    const num1 = window.getComputedStyle(element_box).left;
+    const num2 = window.getComputedStyle(element_box).top;
+    const minor_x_pos_change = 6;
+    const minor_y_pos_change = 100;
+    const stats_x_pos_background = (Number(num1.split("px")[0]) + minor_x_pos_change);
+    const stats_y_pos_background = (Number(num2.split("px")[0]) + minor_y_pos_change);
+    // const stats_x_pos_background = 373.5;
+    // const stats_y_pos_background = 565.5;
 
     ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
     ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size * - 1);
