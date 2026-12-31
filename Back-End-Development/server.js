@@ -1014,7 +1014,10 @@ wss.on('connection', (ws) => {
   var global_parsed_chunk;
 
   // Send an initial payload to just this client
-  ws.send(JSON.stringify({ type: 'welcome', message: 'Connected' }));
+  const around_the_world_reduced_bandwidth = {
+    online: around_the_world.online,
+  };
+  ws.send(JSON.stringify(around_the_world_reduced_bandwidth));
   
   ws.on('message', (message) => {
     const parsed_chunk = JSON.parse(message);

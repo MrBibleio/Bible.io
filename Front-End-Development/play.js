@@ -612,6 +612,7 @@ const host = server_source?.split("https://")[1] || server_source?.split("http:/
 const server_url = `${protocol}//${host}`
 let socket = null;
 
+var failed_attempts_to_open_new_web_socket_connection = 0;
 function connect_to_a_new_web_socket () {
     /* the web sockets are only used for the live game, so in game data edits, that really the only place that I need them
     another thing I need to remind you about is that it isn't even smart to replace all HTTP responses with WebSockets,
@@ -649,18 +650,20 @@ function connect_to_a_new_web_socket () {
             console.log("Message from Server:", server_message);
 
             online = data.online;
-            var my_room = (my_game.my_room - 1);
-            var my_spot = (my_game.my_spot - 1);
-            // set counter to 1 so it's not changing my score
-            var counter = 1;
-            for (let i = 0; i < 4; i++) {
-                if (i !== my_spot) {
-                    /* copy everyone's points and amount of questions wrong except my score and my # questions wrong 
-                    into our game object           
-                    */
-                my_game.everyones_points[counter] = data.points[i];
-                my_game.questions_wrong[counter] = data.questions_wrong[i];
-                    counter += 1;
+            if (home_page == 3) {
+                var my_room = (my_game.my_room - 1);
+                var my_spot = (my_game.my_spot - 1);
+                // set counter to 1 so it's not changing my score
+                var counter = 1;
+                for (let i = 0; i < 4; i++) {
+                    if (i !== my_spot) {
+                        /* copy everyone's points and amount of questions wrong except my score and my # questions wrong 
+                        into our game object           
+                        */
+                    my_game.everyones_points[counter] = data.points[i];
+                    my_game.questions_wrong[counter] = data.questions_wrong[i];
+                        counter += 1;
+                    }
                 }
             }
         } catch (error) {
@@ -669,10 +672,16 @@ function connect_to_a_new_web_socket () {
     });
 
     nextSocket.addEventListener("close", (event) => {
+        if (failed_attempts_to_open_new_web_socket_connection > 100) {
+            return;
+        }
         // whenver the websocket connection closes we open a new connection
         console.log("Disconnected: ", event.code, event.reason);
         console.log("Opening a new web socket connection:");
         connect_to_a_new_web_socket();
+        /* you might not think this should be here, but I've checked the console.log on inspect so 
+        I know that is should be here */
+        failed_attempts_to_open_new_web_socket_connection += 1;
     });
 
     socket = nextSocket;
@@ -1478,6 +1487,7 @@ var move_players_places_up_and_down = [0, 1, 2, 3];
 var live_places_organized = [];
 var live_points_recreated = [];
 function prepare_the_game () {
+    failed_attempts_to_open_new_web_socket_connection = 0;
     /* the game is not prepared until makeA_Patch_Request_entered_waiting_room_data has finished 
     receiving all it's data, until then, acting on any information can cause bugs and problems, they're
     hard to notice sometimes, but believe me, they are there, the most important bug would be that
