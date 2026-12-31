@@ -15,6 +15,9 @@
 
 // 1. Import the built-in HTTP module
 const http = require('http');
+// import the websocket server class from the Node.js ws package
+const { WebSocketServer } = require('ws');
+
 // const { type } = require('os');
 
 /** Because access to fetch has been blocked by CORS policy, I can change that, I already did npm install cors
@@ -453,6 +456,8 @@ const around_the_world = {
 
     ],
 };
+
+/** HTTP RESPONSES */
 
 const server = http.createServer((req, res) => {
   /** The Bible.io server is able to handle POST requests which act as PATCH requests and it is also
@@ -986,8 +991,135 @@ const server = http.createServer((req, res) => {
 
 // server.use(cors()); // Enable CORS globally for all routes and origins
 
+/** WEB SOCKETS */
+
+// attach the WebSocket server to the same HTTP server
+const wss = new WebSocketServer({ server });
+
+function broadcast(payload) {
+  // Convert the JavaScript object into a JSON string to send over the network
+  const messageString = JSON.stringify(payload);
+
+  // Loop through every connected user and send them the data
+  wss.clients.forEach((client) => {
+    if (client.readyState === WebSocket.OPEN) {
+      client.send(messageString);
+    }
+  });
+}
+
+wss.on('connection', (ws) => {
+  console.log('Secure WebSocket client connected');
+
+  var global_parsed_chunk;
+
+  // Send an initial payload to just this client
+  ws.send(JSON.stringify({ type: 'welcome', message: 'Connected' }));
+  
+  ws.on('message', (message) => {
+    const parsed_chunk = JSON.parse(message);
+    global_parsed_chunk = parsed_chunk;
+
+
+    if (parsed_chunk.length > 2) {
+      // room number must be included first as their request
+      players_room = parsed_chunk[1];
+      players_room -= 1;
+    }
+    if (parsed_chunk.length > 4) {
+      // spot must be included as second thing in their request
+      players_spot = parsed_chunk[3];
+      players_spot -= 1;
+    }
+
+    // Bible.io LIVE Data
+    for (let i = 0; i < Math.ceil((parsed_chunk.length)/2); i++) {
+
+      const decoded_name = parsed_chunk[i * 2];
+      var decoded_value = parsed_chunk[(i * 2)+ 1];
+
+      if (decoded_name == "names") {
+        around_the_world.names[players_room][players_spot] = decoded_value;
+      }
+      if (decoded_name == "points") {
+        around_the_world.points[players_room][players_spot] = decoded_value;
+      }
+      if (decoded_name == "questions_wrong") {
+        around_the_world.questions_wrong[players_room][players_spot] = decoded_value;
+      }
+      if (decoded_name == "countries") {
+        around_the_world.countries[players_room][players_spot] = decoded_value;
+      }
+      if (decoded_name == "players_room") {
+        /* I don't actually really need to do this, might only be useful if I'm auditing the server | OBSOLETE
+          because it refers the room of the player who made the request */
+        around_the_world.players_room = decoded_value;
+      }
+
+    }
+
+
+    const around_the_world_reduced_bandwidth = {
+        online: around_the_world.online,
+        
+        /* Grabbing the specific room data directly, avoid previous mistake 
+        of destroying original values by turning things into a pointer with an equal sign,
+        when you turned a variable into a pointer and set a different value to it,
+        it will modify the original variable or object as well, BE CAREFUL, this one
+        doesn't because it's not an "=" it's an ":"  !!!! */
+        points: around_the_world.points[players_room],
+        questions_wrong: around_the_world.questions_wrong[players_room],
+        
+    };
+
+    // reply to sender
+    ws.send(JSON.stringify(around_the_world_reduced_bandwidth));
+    // Or broadcast to everyone
+    // const text = message.toString();
+    // broadcast({ type: 'message', data: text });
+  });
+
+  // 60 seconds
+  const max_session = 60000;
+  // 5 seconds
+  const grace_period = 5000;
+  // rememeber that the close reason string must always be less than 123 bytes
+  let forceKillTimer;
+
+  /* close all connection after 60 seconds, we cannot depend on the client to close the connection because sometimes
+  they might leave the page, idle, or close the tab, in that case, the server has to handle all of that */
+  const sessionTimer = setTimeout(() => {
+    // client completed the handshake
+    if (ws.readyState === ws.OPEN) {
+      ws.close(1001, 'Connection time limit reached');
+    }
+
+    // give the client 5 seconds to close the handshake before terminating
+    forceKillTimer = setTimeout(() => {
+      // client might NOT have completed the handshake
+      if (ws.readyState !== ws.CLOSED) {
+        ws.terminate();
+      }
+      // runs after 5 seconds
+    }, grace_period);
+
+    // runs after 60 seconds
+  }, max_session);
+
+
+  // cancel the session timer and force kill timer if the user has already closed the connection
+  const cleanup = () => {
+    clearTimeout(sessionTimer);
+    clearTimeout(forceKillTimer);
+  };
+
+  ws.once('close', cleanup);
+  ws.once('error', cleanup);
+
+});
+
 server.listen(PORT, () => {
-    console.log(`The Bible.io server is running on ${server_source} and listening on port ${PORT}`);
+    console.log(`The Bible.io server is running on ${server_source} and wss://localhost:${PORT} and listening on port ${PORT}`);
 });
 
 

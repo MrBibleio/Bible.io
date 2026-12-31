@@ -603,6 +603,86 @@ function set_mobile_keyboard_to_off() {
     }
 }
 
+// won't work if you are running your code on file://
+const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+// use .host instead if running code on file://
+// added ? mark, it's safer just in case server_source is completely undefined or null
+const host = server_source?.split("https://")[1] || server_source?.split("http://")[1] || window.location.host;
+// dynamically builds a client to server url for the websocket
+const server_url = `${protocol}//${host}`
+let socket = null;
+
+function connect_to_a_new_web_socket () {
+    /* the web sockets are only used for the live game, so in game data edits, that really the only place that I need them
+    another thing I need to remind you about is that it isn't even smart to replace all HTTP responses with WebSockets,
+    web sockets are really good especially if you have to update information a lot within a short period */
+    function close_old_web_socket_connection () {
+        if (socket) {
+            // only close the old socket connection if the old one exists
+            try {
+                socket.close(1000, "work complete");
+            } catch (error) {
+
+            }
+        }
+    }
+    // before you connect to a web socket connection close the old one if it exists
+    close_old_web_socket_connection();
+
+    // guard against opening a duplicate active socket
+    if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
+        return socket;
+    }
+
+    // opens a persistent, two-way WebSocket connection from client to server using a prebuilt URL
+    const nextSocket = new WebSocket(server_url);
+
+    nextSocket.addEventListener("open", () => {
+        console.log("Connected");
+        console.log(socket);
+    });
+
+    nextSocket.addEventListener("message", (event) => {
+        try {
+            const server_message = JSON.parse(event.data);
+            const data = server_message;
+            console.log("Message from Server:", server_message);
+
+            online = data.online;
+            var my_room = (my_game.my_room - 1);
+            var my_spot = (my_game.my_spot - 1);
+            // set counter to 1 so it's not changing my score
+            var counter = 1;
+            for (let i = 0; i < 4; i++) {
+                if (i !== my_spot) {
+                    /* copy everyone's points and amount of questions wrong except my score and my # questions wrong 
+                    into our game object           
+                    */
+                my_game.everyones_points[counter] = data.points[i];
+                my_game.questions_wrong[counter] = data.questions_wrong[i];
+                    counter += 1;
+                }
+            }
+        } catch (error) {
+            console.log("Error with receiving web socket message", error);
+        }
+    });
+
+    nextSocket.addEventListener("close", (event) => {
+        // whenver the websocket connection closes we open a new connection
+        console.log("Disconnected: ", event.code, event.reason);
+        console.log("Opening a new web socket connection:");
+        connect_to_a_new_web_socket();
+    });
+
+    socket = nextSocket;
+    return socket;
+}
+
+connect_to_a_new_web_socket();
+console.log(socket);
+
+
 function change_type_of_challenge(type_of_challenge_html) {
     type_of_challenge = type_of_challenge_html;
 }
@@ -4492,6 +4572,8 @@ async function makePost_or_Patch_Request_issue_clean() {
 }
 
 async function makePost_or_Patch_Request_in_game_data_edits() {
+    /* Important NOTE:
+    This function has become OBSOLETE and has been REPLACED WITH: web_socket_in_game_data_edits(); */
   /** edits data for everyone's points, during game, well specifically mine, everyone will do this on their side
    */
   
@@ -4546,6 +4628,20 @@ async function makePost_or_Patch_Request_in_game_data_edits() {
   } catch (error) {
     console.error('Error making PATCH request:', error.message);
     online = 0; // helps user know that there is a connection issue and they are playing offline now
+  }
+}
+
+function web_socket_in_game_data_edits () {
+    // this function replaced makePost_or_Patch_Request_in_game_data_edits
+    /* element 1 tells the server which part of the object to change, element 2 tells the server what to change it to,
+  you can have as many elements as you want that are necessary, but remember if you are not changing the amount
+  of people online or requesting to clean up the room, player's room must come first, then player's spot, 
+  and then all other additional information, */
+  const socket_data = ["players_room", my_game.my_room, "players_spot", my_game.my_spot, "points", my_game.everyones_points[0], "questions_wrong", my_game.questions_wrong[0]];
+  try {
+      socket.send(JSON.stringify(socket_data));
+  } catch (error) {
+    console.log("Error with sending data to server via web socket, Error: " + error);
   }
 }
 
@@ -4718,7 +4814,8 @@ function start_timer() {
                          this function will always reset the robot's scores and consume unnecessary
                          server energy */
                          if (type_of_challenge !== 3) {
-                             makePost_or_Patch_Request_in_game_data_edits();
+                            //  makePost_or_Patch_Request_in_game_data_edits();
+                             web_socket_in_game_data_edits();
                          }
                     }
                 }
@@ -4754,7 +4851,7 @@ function start_timer() {
         
         if ((time_alloted_for_each_game - timer) < -4) {
             if (home_page == 3) {
-                // must happen after all makePost_or_Patch_Request_in_game_data_edits function calls have been done
+                // must happen after all web_socket_in_game_data_edits function calls have been done
                 if (type_of_challenge !== 3) {
                     makeA_Patch_Request_check_whether_to_clean_room();
                 }
