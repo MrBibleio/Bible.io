@@ -3355,7 +3355,7 @@ function myScoresDisplay () {
     const stats_y_pos_background = 565.5;
 
     ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
-    ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size * - 1, 1000);
+    ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size * - 1);
 
     /* amount needed till award - box fills up with green when you get more points, 
     when it's full it means you've earned an award */
@@ -3366,7 +3366,7 @@ function myScoresDisplay () {
     }
     // console.log(amount_in_percentage_needed_till_award);
     ctx.fillStyle = 'rgba(74, 255, 2, 0.9)';
-    ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, (award_size * amount_in_percentage_needed_till_award) * - 1, 1000);
+    ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, (award_size * amount_in_percentage_needed_till_award) * - 1);
 
     ctx.font = "20px Arial";
     
