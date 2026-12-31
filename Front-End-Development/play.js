@@ -609,7 +609,8 @@ const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
 // added ? mark, it's safer just in case server_source is completely undefined or null
 const host = server_source?.split("https://")[1] || server_source?.split("http://")[1] || window.location.host;
 // dynamically builds a client to server url for the websocket
-const server_url = `${protocol}//${host}`
+// const server_url = `${protocol}//${host}`
+const server_url = server_source;
 let socket = null;
 
 var failed_attempts_to_open_new_web_socket_connection = 0;
