@@ -603,13 +603,15 @@ function set_mobile_keyboard_to_off() {
     }
 }
 
+/* I'm not using this stuff anymore because we only have 1 server url, and it's causing more problems that solutions
 // won't work if you are running your code on file://
 const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
 // use .host instead if running code on file://
 // added ? mark, it's safer just in case server_source is completely undefined or null
 const host = server_source?.split("https://")[1] || server_source?.split("http://")[1] || window.location.host;
 // dynamically builds a client to server url for the websocket
-// const server_url = `${protocol}//${host}`
+const server_url = `${protocol}//${host}`
+*/
 const server_url = server_source;
 let socket = null;
 
