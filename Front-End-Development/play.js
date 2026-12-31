@@ -3802,6 +3802,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "flex";
         document.getElementById('choice3').style.display = "flex";
         document.getElementById('choice4').style.display = "flex";
+        document.getElementById('under-construction-text').style.display = "flex";
         document.getElementById('my-live-stats').style.display = "flex";
         document.getElementById('building-faith').style.display = "block";
         document.getElementById('play-info').style.display = "block";
@@ -3826,6 +3827,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
+        document.getElementById('under-construction-text').style.display = "none";
         document.getElementById('my-live-stats').style.display = "none";
         document.getElementById('building-faith').style.display = "none";
         document.getElementById('play-info').style.display = "none";
@@ -3877,6 +3879,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
+        document.getElementById('under-construction-text').style.display = "none";
         document.getElementById('my-live-stats').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
@@ -3894,6 +3897,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
+        document.getElementById('under-construction-text').style.display = "none";
         document.getElementById('my-live-stats').style.display = "none";
         document.getElementById('play-info').style.display = "none";
         document.getElementById('history-info').style.display = "none";
