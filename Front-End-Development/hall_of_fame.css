@@ -687,6 +687,22 @@ because they are not theh same thing, at least the parameters aren't */
     box-shadow: white 0px 0px 20px;
 }
 
+/* child element turns black and it's text turns white when the user's mouse hovers over the parent
+element */
+.world-records-box:hover .world-records-name {
+    background-color: black;
+    color:white;
+}
+
+.world-records-box:hover .world-records-level {
+    /* background-color: black; */
+    color:white;
+    text-shadow: black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px;
+}
+
 .world-records-score {
     font-size: 70px;
 }
@@ -700,11 +716,6 @@ because they are not theh same thing, at least the parameters aren't */
     font-size: 20px;
     background-color: rgba(255, 255, 255, 0.9);
     border-radius: 10px;
-}
-
-.world-records-name:hover {
-    background-color: black;
-    color:white;
 }
 
 .news {
