@@ -8001,12 +8001,7 @@ function questions_Display() {
 
     ctx.font = "18px Arial";
     ctx.fillStyle = 'rgb(255, 255, 255)';
-    var click_or_type_message_y_pos = 696;
-    if ((canvas.height - 20) < click_or_type_message_y_pos) {
-        // nothing
-    } else {
-        click_or_type_message_y_pos = (canvas.height - 20);
-    }
+    var click_or_type_message_y_pos = 690;
     ctx.fillText("Click or Enter via keyboard", 1220, click_or_type_message_y_pos);
 
     // black shadow remove
@@ -8048,7 +8043,7 @@ function questions_Display() {
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 0;
     }
-    write_text_vertically(1523, 710);
+    write_text_vertically(1523, 700);
     
 
 
@@ -12496,7 +12491,8 @@ async function makeA_Patch_Request_updating_online_frequently() {
 }
 
 var fps = 0;
-var device_fps = 0;
+var average_out_fps_array = [];
+var average_out_fps = 0;
 var different_second2 = 0;
 // tells me the amount of time the user has spent in play.js in seconds
 var stop_watch_in_seconds = 0;
@@ -12531,24 +12527,50 @@ function calculate_screen_fps () {
             console.log("Updated Online Count");
         }
         different_second2 = seconds;
-        fps = 0;
         stop_watch_in_seconds += 1;
+        
+        // store up to 5 different fps at 5 different seconds
+        average_out_fps_array.push(fps);
+        if (average_out_fps_array.length > 5) {
+            // delete the first item
+            average_out_fps_array.splice(0, 1);
+        }
+        fps = 0;
+
     }
+
+    // happens every frame rate
 
     // frame rate / Hz
     fps += 1;
-    if (fps > device_fps) {
-        // tells me the user's device's fps
-        device_fps = fps;
-    }
 
-    if (i_am_a_developer == true) {
-        if (home_page == 1) {
-            ctx.font = "20px Arial";
-            ctx.fillStyle = 'rgb(0, 0, 0)';
-            ctx.fillText("Fps: " + device_fps, 1400, 715);
-        }
+    // average out the fps to get an accurate fps of the last 5 seconds
+    average_out_fps = 0;
+    for (let i = 0; i < average_out_fps_array.length; i++) {
+        average_out_fps += average_out_fps_array[i];
     }
+    average_out_fps /= average_out_fps_array.length;
+    average_out_fps = Math.round(average_out_fps);
+
+    // black shadow add
+    ctx.shadowColor = 'rgb(255, 255, 255)';
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 1;
+    ctx.shadowOffsetY = 1;
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+    ctx.fillRect(1438, 710, 100, 24);
+
+    // displaying the user's device fps whether they are a developer or not, it is sort of important information
+    ctx.font = "18px Arial";
+    ctx.fillStyle = 'rgb(0, 0, 0)';
+    ctx.fillText("Fps: " + average_out_fps, 1442, 728);
+
+    // black shadow remove
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
 
 }
 function update_friends_data_using_data_broker_data () {
