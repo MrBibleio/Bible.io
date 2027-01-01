@@ -8072,9 +8072,9 @@ function choose_Random_Question () {
 
     // Return a random integer between 1 and 10 (both included): Math.floor(Math.random() * 10) + 1;
 
-    const amount_of_question_in_level_1 = 109;
+    const amount_of_question_in_level_1 = 111;
     const amount_of_question_in_level_2 = 250;
-    const amount_of_question_in_level_3 = 93;
+    const amount_of_question_in_level_3 = 96;
     const amount_of_question_in_level_4 = 67;
 
 
@@ -8961,6 +8961,22 @@ function level_1_Questions () {
         answer2.innerText += `Bildad   `;
         answer3.innerText += `Korah    `;
         answer4.innerText += `Solomon  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 110) {
+        question.innerText = `What were the names of the 3 Hebrew men that were thrown into the fiery furnace?  `;
+        answer1.innerText += `Shadrach, Meshach, and Abed-Nego   `;
+        answer2.innerText += `Belteshazzar, Mishael, and Azariah   `;
+        answer3.innerText += `Darius, Belshazzar, and Cyrus    `;
+        answer4.innerText += `Ahasuerus, Michael, and Zimmah  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 111) {
+        question.innerText = `Which city did Jonah say would be destroyed?  `;
+        answer1.innerText += `Gath   `;
+        answer2.innerText += `Maroth   `;
+        answer3.innerText += `Shushan    `;
+        answer4.innerText += `Nineveh  `;
         correct_answer = 4;
     }
 }
@@ -11716,6 +11732,30 @@ function level_3_Questions () {
         answer3.innerText += `14 `;
         answer4.innerText += `17 `;
         correct_answer = 4;
+    }
+    if (randomQuestion == 94) {
+        question.innerText = `How many verses are the in Leviticus 2? `;
+        answer1.innerText += `16 `;
+        answer2.innerText += `19 `;
+        answer3.innerText += `22 `;
+        answer4.innerText += `25 `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 95) {
+        question.innerText = `How many verses are the in Leviticus 3? `;
+        answer1.innerText += `14 `;
+        answer2.innerText += `17 `;
+        answer3.innerText += `20 `;
+        answer4.innerText += `23 `;
+        correct_answer = 2;
+    }
+    if (randomQuestion == 96) {
+        question.innerText = `How many verses are the in Leviticus 4? `;
+        answer1.innerText += `29 `;
+        answer2.innerText += `32 `;
+        answer3.innerText += `35 `;
+        answer4.innerText += `38 `;
+        correct_answer = 3;
     }
 }
 
