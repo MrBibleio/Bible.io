@@ -288,6 +288,9 @@ sound_go.src = "./sounds/go_sound.mp3";
 const sound_race_finished_cheering = new Audio();
 sound_race_finished_cheering.src = "./sounds/cheering_race_finished.mp3";
 
+const sound_changed_level = new Audio();
+sound_changed_level.src = "./sounds/changed_level_sound.mp3";
+
 var img_world_map = new Image();
 img_world_map.src = "./images/world_map.svg"; // Set source URL
 img_world_map.alt = "world map image";
@@ -574,6 +577,11 @@ window.addEventListener('click', (event) => {
                     var levels_width = 110;
                     if (mouseX > (300 + (i * spacing_between_level_boxes)) && mouseX < (300 + levels_width + (i*spacing_between_level_boxes))) {
                         level = (i+1);
+                        /* pause sound and reset it to the start (sometimes a previous one is still in session),
+                        so I have to pause it in order for sound_changed_level.play to play it again */
+                        sound_changed_level.pause();
+                        sound_changed_level.currentTime = 0;
+                        sound_changed_level.play();
                     }
                 }
             }
