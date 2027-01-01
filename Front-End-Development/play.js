@@ -829,7 +829,7 @@ function format_colors_properly_for_history_game_logs() {
             if (td.textContent <= 1) {
                 td.style.backgroundColor = 'rgb(255, 255, 0)';
             } else {
-                td.style.backgroundColor = 'rgb(0, 255, 255)';
+                td.style.backgroundColor = 'rgb(0, 255, 60)';
             }
         }
         if (index % cells_in_each_row == 5) {
@@ -3456,6 +3456,7 @@ function myScoresDisplay () {
     // const stats_x_pos_background = 373.5;
     // const stats_y_pos_background = 565.5;
 
+    
     ctx.fillStyle = 'rgba(255, 2, 2, 0.9)';
     ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, award_size * - 1);
 
@@ -3469,7 +3470,7 @@ function myScoresDisplay () {
     // console.log(amount_in_percentage_needed_till_award);
     ctx.fillStyle = 'rgba(74, 255, 2, 0.9)';
     ctx.fillRect(stats_x_pos_background, stats_y_pos_background, award_size, (award_size * amount_in_percentage_needed_till_award) * - 1);
-
+    
     ctx.font = "20px Arial";
     
     // black shadow add
@@ -3799,7 +3800,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "block";
         document.getElementById('modes_names').style.display = "block";
         document.getElementById('choice1').style.display = "flex";
-        document.getElementById('choice2').style.display = "flex";
+        // document.getElementById('choice2').style.display = "flex";
         document.getElementById('choice3').style.display = "flex";
         document.getElementById('choice4').style.display = "flex";
         document.getElementById('under-construction-text').style.display = "flex";
@@ -3824,7 +3825,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "none";
         document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
-        document.getElementById('choice2').style.display = "none";
+        // document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
         document.getElementById('under-construction-text').style.display = "none";
@@ -3876,7 +3877,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "none";
         document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
-        document.getElementById('choice2').style.display = "none";
+        // document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
         document.getElementById('under-construction-text').style.display = "none";
@@ -3894,7 +3895,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "none";
         document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
-        document.getElementById('choice2').style.display = "none";
+        // document.getElementById('choice2').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
         document.getElementById('under-construction-text').style.display = "none";

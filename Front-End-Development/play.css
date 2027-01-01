@@ -618,7 +618,59 @@ because they are not theh same thing, at least the parameters aren't */
                  white 0px 0px 10px,
                  white 0px 0px 10px,
                  white 0px 0px 10px;
-    color:rgb(213, 0, 0);
+    color:rgb(255, 0, 0);
+}
+
+.go-button {
+    background-color: rgb(0, 255, 0);
+    z-index: 1;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    left: 630px;
+    top: 360px;
+    width: 120px;
+    height: 100px;
+    font-size: 90px;
+    color: white;
+    font-weight: bold;
+    border: 15px solid white;
+    text-shadow: black 0.5px 0.5px 3px,
+                 black 0.5px 0.5px 3px;
+    border-radius: 1000px;
+    padding: 20px;
+    background-color: rgb(2, 212, 2);
+    box-shadow: black 0px 0px 10px;
+    overflow: hidden;
+}
+
+.go-button::after {
+    content: '';
+    height: 0%;
+    width: 0%;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(251, 255, 0, 0.8));
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    z-index: -1;
+    transition: 0.3s ease-in-out;
+    filter: brightness(150%);
+    border-radius: 1000px;
+}
+
+.go-button:hover::after {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.go-button:hover {
+    cursor: pointer;
+    filter: brightness(140%);
+    background-color: rgb(8, 255, 8);
 }
 
 .under-construction-text #under-construction-1 {
@@ -652,6 +704,8 @@ because they are not theh same thing, at least the parameters aren't */
 
 .my-live-stats:hover {
     cursor: pointer;
+    color:orange;
+    text-shadow: black 0.5px 0.5px 2px;
 }
 
 .my-live-stats #live-stats-0 {
@@ -991,6 +1045,7 @@ form input::placeholder {
     color:#fcfbfb;
     /* right or left, down or up, blur radius, color */
     text-shadow: 2px 2px 3px rgb(14, 14, 14);
+    border: 5px solid rgba(0, 0, 0, 0.5);
 }
 
 .side-arrow {
@@ -1017,6 +1072,7 @@ form input::placeholder {
     left: 860px;
     top: 95px;
     display: none;
+    box-shadow: white 0px 0px 20px;
 }
 
 /* I hate default scroll bars, they look ugly and are to skinny, so I made my own custom scroll bars */
