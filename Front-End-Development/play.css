@@ -632,7 +632,7 @@ because they are not theh same thing, at least the parameters aren't */
     left: 630px;
     top: 360px;
     width: 120px;
-    height: 100px;
+    height: 105px;
     font-size: 90px;
     color: white;
     font-weight: bold;
@@ -644,6 +644,7 @@ because they are not theh same thing, at least the parameters aren't */
     background-color: rgb(2, 212, 2);
     box-shadow: black 0px 0px 10px;
     overflow: hidden;
+    transition: 0.35s;
 }
 
 .go-button::after {
@@ -671,6 +672,7 @@ because they are not theh same thing, at least the parameters aren't */
     cursor: pointer;
     filter: brightness(140%);
     background-color: rgb(8, 255, 8);
+    transform: rotate(360deg);
 }
 
 .under-construction-text #under-construction-1 {
