@@ -2698,34 +2698,34 @@ function bibleMaker_background () {
     ctx.shadowOffsetY = 0;
 
 
-    var center_gender_section_text_x = 540;
+    // var center_gender_section_text_x = 540;
 
     
-    ctx.font = "35px Arial";
-    ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillText("Boy", (center_gender_section_text_x) + 0 +10, 582);
-    ctx.strokeStyle = 'rgb(5, 5, 5)';
-    ctx.strokeText("Boy", (center_gender_section_text_x) + 1 +10, 581);
-    ctx.strokeStyle = 'rgb(33, 0, 153)';
-    ctx.strokeText("Boy", (center_gender_section_text_x) + 2 +10, 580);
-    ctx.fillStyle = 'rgb(33, 0, 153)';
-    ctx.fillText("Boy", (center_gender_section_text_x) + 2 +10, 580);
+    // ctx.font = "35px Arial";
+    // ctx.fillStyle = 'rgb(0, 0, 0)';
+    // ctx.fillText("Boy", (center_gender_section_text_x) + 0 +10, 582);
+    // ctx.strokeStyle = 'rgb(5, 5, 5)';
+    // ctx.strokeText("Boy", (center_gender_section_text_x) + 1 +10, 581);
+    // ctx.strokeStyle = 'rgb(33, 0, 153)';
+    // ctx.strokeText("Boy", (center_gender_section_text_x) + 2 +10, 580);
+    // ctx.fillStyle = 'rgb(33, 0, 153)';
+    // ctx.fillText("Boy", (center_gender_section_text_x) + 2 +10, 580);
 
-    ctx.font = "35px Arial";
-    ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillText("Girl",  (center_gender_section_text_x) + 417 +35, 582);
-    ctx.strokeStyle = 'rgb(13, 13, 13)';
-    ctx.strokeText("Girl", (center_gender_section_text_x) + 418 +35, 581);
-    ctx.strokeStyle = 'rgb(244, 15, 190)';
-    ctx.strokeText("Girl", (center_gender_section_text_x) + 419 +35, 580);
-    ctx.fillStyle = 'rgb(244, 15, 190)';
-    ctx.fillText("Girl",  (center_gender_section_text_x) + 419 +35, 580);
+    // ctx.font = "35px Arial";
+    // ctx.fillStyle = 'rgb(0, 0, 0)';
+    // ctx.fillText("Girl",  (center_gender_section_text_x) + 417 +35, 582);
+    // ctx.strokeStyle = 'rgb(13, 13, 13)';
+    // ctx.strokeText("Girl", (center_gender_section_text_x) + 418 +35, 581);
+    // ctx.strokeStyle = 'rgb(244, 15, 190)';
+    // ctx.strokeText("Girl", (center_gender_section_text_x) + 419 +35, 580);
+    // ctx.fillStyle = 'rgb(244, 15, 190)';
+    // ctx.fillText("Girl",  (center_gender_section_text_x) + 419 +35, 580);
 
-    // white shadow remove
-    ctx.shadowColor = "white";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+    // // white shadow remove
+    // ctx.shadowColor = "white";
+    // ctx.shadowBlur = 0;
+    // ctx.shadowOffsetX = 0;
+    // ctx.shadowOffsetY = 0;
 
 }
 
@@ -2760,8 +2760,8 @@ function drawSomething() {
      */ 
     if (bibletar_maker_page == 1) {
         bibleMaker_background();
-        document.getElementById('bibletar_girl_or_boy').style.visibility = "visible";
-        document.getElementById('bibletar_page_1_text').style.visibility = "visible";
+        document.getElementById('bibletar_boy_or_girl').style.display = "flex";
+        document.getElementById('bibletar_page_1_text').style.display = "block";
         // none for display means hidden or invisible
         document.getElementById('bibletar_designs').style.display = "none";
         document.getElementById('choose_bibletar_stuff').style.display = "none";
@@ -2770,8 +2770,8 @@ function drawSomething() {
         document.getElementById('shop_page_background').style.display = "none";
         document.getElementById('choose_shop_stuff').style.display = "none";
     } else if (bibletar_maker_page == 2) {
-        document.getElementById('bibletar_girl_or_boy').style.visibility = "hidden";
-        document.getElementById('bibletar_page_1_text').style.visibility = "hidden";
+        document.getElementById('bibletar_boy_or_girl').style.display = "none";
+        document.getElementById('bibletar_page_1_text').style.display = "none";
         // block in display means visible, in simple words, YOU CAN SEE IT!!!
         document.getElementById('bibletar_designs').style.display = "block";
         document.getElementById('choose_bibletar_stuff').style.display = "block";

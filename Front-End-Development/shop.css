@@ -184,28 +184,19 @@ a:hover {
 
 .boy-or-girl {
     font-family: Arial, Helvetica, sans-serif;
-    position: relative;
-    top: 50px;
+    position: fixed;
     /* z index pushs it forward 1 layer */
     z-index: 3;
     font-size: 60px;
     text-align: center;
     color:#020202;
     font-weight: bolder;
-    /* text-shadow: -7px 7px #060606; */
-    /* display: inline-block; */
-    /* display: block; */
-    /* padding-left: 100px; */
     /* TRBL: Top, Right, Bottom, Left */
     /* padding: 0px 0px 0px 200px;  */
     display: flex;
     gap: 145px;
-    /* left: 50%;
-    translate: -37%; */
     left: 425px;
-    /* right: 20%; */
-    max-width: 900px;
-    overflow-x: hidden;
+    top: 340px;
 }
 
 .boy-or-girl img {
@@ -216,8 +207,8 @@ a:hover {
     filter: brightness(120%);
 }
 
-#bibletar_girl_or_boy {
-    visibility: visible;
+#bibletar_boy_or_girl {
+    display: flex;
 }
 
 #bibletar_girl_or_boy img {
@@ -235,9 +226,79 @@ a:hover {
     cursor: pointer;
 }
 
+.boy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.girl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#boy-text {
+    font-size: 50px;
+    color:rgb(33, 0, 153);
+    text-shadow: black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.boy:hover #boy-text {
+    color: orange;
+}
+
+#boy-text::after {
+    content: 'Boy';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    text-shadow: white 0px 0px 20px,
+                 white 0px 0px 20px;
+    /* background-color: red; */
+    left: 0;
+    top: 0;
+    z-index: -1;
+    /* padding: 10px; */
+    border-radius: 10px;
+}
+
+
+#girl-text {
+    font-size: 50px;
+    color: rgb(244, 15, 190);
+    text-shadow: black 0.5px 0.5px 2px,
+                 black 0.5px 0.5px 2px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.girl:hover #girl-text {
+    color:orange;
+}
+
+#girl-text::after {
+    content: 'Girl';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    text-shadow: white 0px 0px 20px,
+                 white 0px 0px 20px;
+    /* background-color: red; */
+    left: 0;
+    top: 0;
+    z-index: -1;
+    /* padding: 10px; */
+    border-radius: 10px;
+}
+
 #bibletar_page_1_text {
     display: block;
-    visibility: visible;
 }
 
 
