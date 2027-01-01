@@ -644,7 +644,7 @@ because they are not theh same thing, at least the parameters aren't */
     background-color: rgb(2, 212, 2);
     box-shadow: black 0px 0px 10px;
     overflow: hidden;
-    transition: 0.35s;
+    transition: 0.8s ease-in-out;
 }
 
 .go-button::after {
@@ -672,7 +672,14 @@ because they are not theh same thing, at least the parameters aren't */
     cursor: pointer;
     filter: brightness(140%);
     background-color: rgb(8, 255, 8);
-    transform: rotate(360deg);
+    /* shift left and top over and increase width and height and fontsize by a bit in order to make the go button
+    stay in the center when it enlarges*/
+    left: 620px;
+    top: 350px;
+    width: 140px;
+    height: 125px;
+    font-size: 110px;
+    transform: rotate(2160deg);
 }
 
 .under-construction-text #under-construction-1 {
