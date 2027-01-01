@@ -3571,6 +3571,7 @@ function displayLevels() {
                     } else {
                         ctx.fillStyle = 'rgb(251, 255, 0)';
                     }
+                    document.body.style.cursor = "pointer";
                 }
             }
         }
