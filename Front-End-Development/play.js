@@ -12529,6 +12529,14 @@ function calculate_screen_fps () {
         device_fps = fps;
     }
 
+    if (i_am_a_developer == true) {
+        if (home_page == 1) {
+            ctx.font = "20px Arial";
+            ctx.fillStyle = 'rgb(0, 0, 0)';
+            ctx.fillText("Fps: " + device_fps, 1400, 715);
+        }
+    }
+
 }
 function update_friends_data_using_data_broker_data () {
     organize_friends_places_based_off_of_points();
