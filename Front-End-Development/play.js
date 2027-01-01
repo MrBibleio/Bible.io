@@ -2241,7 +2241,11 @@ function friendsBoard() {
 
     function actual_scroll_bars_and_back_layer () {
         // friends scroll bar back layer
-        ctx.fillStyle = 'rgba(116, 116, 116, 0.5)';
+        if (scroll_bar_light_up) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        } else {
+            ctx.fillStyle = 'rgba(116, 116, 116, 0.5)';
+        }
         ctx.fillRect(240, 0, 20, canvas.height);
     
         // friends scroll bar
