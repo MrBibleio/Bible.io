@@ -97,34 +97,56 @@ header {
     display: flex;
     align-items: center;
     color:#ffffff;
-    /* color: hsl(63, 100%, 50%); */
     min-width:fit-content;
     font-weight: bolder;
     font-size: 30px;
-    /* background-color: rgba(254, 254, 255, 0.1); */
-    background: linear-gradient(180deg, #0b0b0b, #b6b7b7);
-    padding: 0px 10px;
-    box-sizing: border-box;
-    border-radius: 20px;
-    border: 5px groove black;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0px 5px 0px 0px;
+    border-radius: 2px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    /* border: 5px groove black; */
     /* right or left, down or up, blur radius, color, you can also add more than one shadow */
-    box-shadow: inset 1px 1px 20px #060606;
-    text-shadow: 2px 2px 3px rgb(8, 8, 8);
+    box-shadow: inset 1px 1px 3px #060606;
+    text-shadow: 0.5px 0.5px 3px rgb(8, 8, 8),
+                 0.5px 0.5px 3px rgb(8, 8, 8);
     /* place-items: center; */
     place-self: center;
     overflow:hidden;
+    position: relative;
+}
+
+.head-left::after {
+    content: '';
+    left: 0px;
+    top:0px;
+    height: 100%;
+    width: 0%;
+    position: absolute;
+    z-index: -1;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.4));
+    transition: 0.3s ease-in-out;
+}
+
+.head-left:hover::after {
+    width: 100%;
 }
 
 
 .head-left:hover {
-    filter: brightness(150%);
+    filter: brightness(120%);
     cursor: pointer;
+    color: orange;
+    box-shadow: black 0px 0px 10px, yellow -40px 0px 100px, rgb(0, 225, 255) 40px 0px 100px;
+}
+
+.head-left:hover img {
+    transform: rotate(360deg);
 }
 
 .head-left img{
     width: 69px;
-    /* height: 53px; */
     margin-right: 10px;
+    transition: 0.3s;
 }
 
 .head-left img:hover {
@@ -139,26 +161,21 @@ header {
     text-decoration: none;
     /* padding-left was originally 25px but I want to increase it to space out the text more */
     padding: 10px 40px 10px 40px;
-    /* padding-left: 40px; 
-    padding-right: 40px;
-    padding-top: 10px;
-    padding-bottom: 10px; */
     color: white;
     /* font-size was originally 15px but I might increase it */
     font-size: 30px;
     text-shadow: 2px 2px 1px rgb(8, 8, 8);
+    transition: 0.5s ease-in-out;
+
 }
 
 .head-right a:hover {
     /* Make the rounded box appear behind */
-    box-sizing: border-box;
-    border-radius: 30px 30px 30px 30px;
-    border-inline-width: 60px;
+    border-radius: 30px;
     border-color: #776fac;
     width: max(60%, 20px);
-    /* background-color: #776fac; */
-    background-color: rgba(255, 254, 254, 0.3);
-    box-shadow: inset 1px 1px 10px #060606;
+    background-color: rgba(255, 254, 254, 0.2);
+    box-shadow: white 0px 0px 10px;
     background-position-x: 50px;
 }
 
