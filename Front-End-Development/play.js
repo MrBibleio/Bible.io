@@ -3802,6 +3802,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice1').style.display = "flex";
         // document.getElementById('choice2').style.display = "flex";
         document.getElementById('go-button').style.display = "flex";
+        document.getElementById('race-go-button').style.display = "block";
         document.getElementById('choice3').style.display = "flex";
         document.getElementById('choice4').style.display = "flex";
         document.getElementById('under-construction-text').style.display = "flex";
@@ -3828,6 +3829,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice1').style.display = "none";
         // document.getElementById('choice2').style.display = "none";
         document.getElementById('go-button').style.display = "none";
+        document.getElementById('race-go-button').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
         document.getElementById('under-construction-text').style.display = "none";
@@ -3881,6 +3883,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice1').style.display = "none";
         // document.getElementById('choice2').style.display = "none";
         document.getElementById('go-button').style.display = "none";
+        document.getElementById('race-go-button').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
         document.getElementById('under-construction-text').style.display = "none";
@@ -3900,6 +3903,7 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('choice1').style.display = "none";
         // document.getElementById('choice2').style.display = "none";
         document.getElementById('go-button').style.display = "none";
+        document.getElementById('race-go-button').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
         document.getElementById('under-construction-text').style.display = "none";
@@ -3927,7 +3931,7 @@ var day_time = true;
 var global_date_display;
 function extra_info_and_images () {
     flag_size_x = 200;
-    ctx.drawImage(img_racing_flags, 625, 198, flag_size_x, (flag_size_x)/1.8);
+    // ctx.drawImage(img_racing_flags, 625, 198, flag_size_x, (flag_size_x)/1.8);
     
     const date = new Date();
     const month = date.getMonth();
