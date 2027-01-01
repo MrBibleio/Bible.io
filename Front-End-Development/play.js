@@ -12564,7 +12564,7 @@ function calculate_screen_fps () {
     // displaying the user's device fps whether they are a developer or not, it is sort of important information
     ctx.font = "18px Arial";
     ctx.fillStyle = 'rgb(0, 0, 0)';
-    ctx.fillText("Fps: " + average_out_fps, 1442, 728);
+    ctx.fillText("FPS: " + average_out_fps, 1442, 728);
 
     // black shadow remove
     ctx.shadowColor = "white";
