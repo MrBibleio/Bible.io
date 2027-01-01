@@ -3800,8 +3800,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "block";
         document.getElementById('modes_names').style.display = "block";
         document.getElementById('choice1').style.display = "flex";
-        // document.getElementById('choice2').style.display = "flex";
-        document.getElementById('go-button').style.display = "flex";
         document.getElementById('race-go-button').style.display = "block";
         document.getElementById('choice3').style.display = "flex";
         document.getElementById('choice4').style.display = "flex";
@@ -3827,8 +3825,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "none";
         document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
-        // document.getElementById('choice2').style.display = "none";
-        document.getElementById('go-button').style.display = "none";
         document.getElementById('race-go-button').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
@@ -3881,8 +3877,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "none";
         document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
-        // document.getElementById('choice2').style.display = "none";
-        document.getElementById('go-button').style.display = "none";
         document.getElementById('race-go-button').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";
@@ -3901,8 +3895,6 @@ function show_or_hide_html_elements (time_alloted_for_each_game) {
         document.getElementById('big-text').style.display = "none";
         document.getElementById('modes_names').style.display = "none";
         document.getElementById('choice1').style.display = "none";
-        // document.getElementById('choice2').style.display = "none";
-        document.getElementById('go-button').style.display = "none";
         document.getElementById('race-go-button').style.display = "none";
         document.getElementById('choice3').style.display = "none";
         document.getElementById('choice4').style.display = "none";

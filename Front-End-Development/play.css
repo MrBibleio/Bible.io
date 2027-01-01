@@ -625,13 +625,12 @@ because they are not theh same thing, at least the parameters aren't */
     position: fixed;
     z-index: 1;
     top: 280px;
-    left: 600px;
     transition: 0.3s;
+    left: 600px;
 }
 
 .racing-flags img {
     width: 250px;
-    /* height: 150px; */
 }
 
 .racing-flags:hover {
@@ -643,6 +642,12 @@ child element (racing-flags) as well */
 .race-go-button:has(.go-button:hover) .racing-flags {
     transform: rotate(360deg);
     filter: brightness(120%);
+    top: 270px;
+    left: 590px;
+}
+
+.race-go-button:has(.go-button:hover) .racing-flags img {
+    width: 270px;
 }
 
 .go-button {
@@ -704,6 +709,9 @@ child element (racing-flags) as well */
     height: 125px;
     font-size: 110px;
     transform: rotate(2160deg);
+
+    /* flahes of lights in opposite directions */
+    box-shadow: 40px 0px 100px rgba(255, 255, 255, 0.2), black 0px 0px 10px, -40px 0px 100px rgba(255, 225, 0, 0.2);
 }
 
 .under-construction-text #under-construction-1 {
