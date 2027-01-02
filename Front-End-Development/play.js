@@ -4192,7 +4192,11 @@ function connectPlayers () {
     
             ctx.font = "18px Arial";
             ctx.fillStyle = 'rgb(0, 0, 0)';
-            ctx.fillText("Online: " + online, online_display_x_pos + 10, online_display_y_pos + 17);
+            if (online > 0) {
+                ctx.fillText("Online: " + online, online_display_x_pos + 10, online_display_y_pos + 17);
+            } else {
+                ctx.fillText("OFFLINE", online_display_x_pos + 10, online_display_y_pos + 17);
+            }
         }
 
         function header_competition_display () {
