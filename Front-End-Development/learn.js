@@ -81,6 +81,7 @@ var i_am_a_developer = false;
 const big_text = document.getElementById('big-text');
 const small_text = document.getElementById('small-text');
 const text_to_read = document.getElementById('text-to-read');
+const text_to_read_title = document.getElementById('text-to-read-title');
 const top_border = 90;
 const side_border = 2;
 var mouseX = 0;
@@ -2153,7 +2154,7 @@ const third_john_book = JSON.parse(sessionStorage.getItem('book_of_3john'));
 const jude_book = JSON.parse(sessionStorage.getItem('book_of_jude'));
 const revelation_book = JSON.parse(sessionStorage.getItem('book_of_revelation'));
 // end of books from the Bible
-
+const caption_title = "Reading Mode | Text: ";
 function Bible_DataBase () {
     /** Instead of using the fetch api command in JavaScript to fetch Bible data from a server, I'm storing
      * it on this program, because rumor has it that some people are buying bible companies and others storing
@@ -2167,201 +2168,267 @@ function Bible_DataBase () {
 
     if (book_clicked == 1) {
         text_to_read.innerText = genesis_book;
+        text_to_read_title.innerText = caption_title + "Genesis";
     }
     if (book_clicked == 2) {
         text_to_read.innerText = exodus_book;
+        text_to_read_title.innerText = caption_title + "Exodus";
     }
     if (book_clicked == 3) {
         text_to_read.innerText = leviticus_book;
+        text_to_read_title.innerText = caption_title + "Leviticus";
     }
     if (book_clicked == 4) {
         text_to_read.innerText = numbers_book;
+        text_to_read_title.innerText = caption_title + "Numbers";
     }
     if (book_clicked == 5) {
         text_to_read.innerText = deuteronomy_book;
+        text_to_read_title.innerText = caption_title + "Deuteronomy";
     }
     if (book_clicked == 6) {
         text_to_read.innerText = joshua_book;
+        text_to_read_title.innerText = caption_title + "Joshua";
     }
     if (book_clicked == 7) {
         text_to_read.innerText = judges_book;
+        text_to_read_title.innerText = caption_title + "Judges";
     }
     if (book_clicked == 8) {
         text_to_read.innerText = ruth_book;
+        text_to_read_title.innerText = caption_title + "Ruth";
     }
     if (book_clicked == 9) {
         text_to_read.innerText = first_samuel_book;
+        text_to_read_title.innerText = caption_title + "1 Samuel";
     }
     if (book_clicked == 10) {
         text_to_read.innerText = second_samuel_book;
+        text_to_read_title.innerText = caption_title + "2 Samuel";
     }
     if (book_clicked == 11) {
         text_to_read.innerText = first_kings_book;
+        text_to_read_title.innerText = caption_title + "1 Kings";
     }
     if (book_clicked == 12) {
         text_to_read.innerText = second_kings_book;
+        text_to_read_title.innerText = caption_title + "2 Kings";
     }
     if (book_clicked == 13) {
         text_to_read.innerText = first_chronicles_book;
+        text_to_read_title.innerText = caption_title + "1 Chronicles";
     }
     if (book_clicked == 14) {
         text_to_read.innerText = second_chronicles_book;
+        text_to_read_title.innerText = caption_title + "2 Chronicles";
     }
     if (book_clicked == 15) {
         text_to_read.innerText = ezra_book;
+        text_to_read_title.innerText = caption_title + "Ezra";
     }
     if (book_clicked == 16) {
         text_to_read.innerText = nehemiah_book;
+        text_to_read_title.innerText = caption_title + "Nehemiah";
     }
     if (book_clicked == 17) {
         text_to_read.innerText = esther_book;
+        text_to_read_title.innerText = caption_title + "Esther";
     }
     if (book_clicked == 18) {
         text_to_read.innerText = job_book;
+        text_to_read_title.innerText = caption_title + "Job";
     }
     if (book_clicked == 19) {
         text_to_read.innerText = psalms_book;
+        text_to_read_title.innerText = caption_title + "Psalms";
     }
     if (book_clicked == 20) {
         text_to_read.innerText = proverbs_book;
+        text_to_read_title.innerText = caption_title + "Proverbs";
     }
     if (book_clicked == 21) {
         text_to_read.innerText = ecclesiastes_book;
+        text_to_read_title.innerText = caption_title + "Ecclesiastes";
     }
     if (book_clicked == 22) {
         text_to_read.innerText = song_of_solomon_book;
+        text_to_read_title.innerText = caption_title + "Song of Solomon";
     }
     if (book_clicked == 23) {
         text_to_read.innerText = isaiah_book;
+        text_to_read_title.innerText = caption_title + "Isaiah";
     }
     if (book_clicked == 24) {
         text_to_read.innerText = jeremiah_book;
+        text_to_read_title.innerText = caption_title + "Jeremiah";
     }
     if (book_clicked == 25) {
         text_to_read.innerText = lamentations_book;
+        text_to_read_title.innerText = caption_title + "Lamentations";
     }
     if (book_clicked == 26) {
         text_to_read.innerText = ezekiel_book;
+        text_to_read_title.innerText = caption_title + "Ezekiel";
     }
     if (book_clicked == 27) {
         text_to_read.innerText = daniel_book;
+        text_to_read_title.innerText = caption_title + "Daniel";
     }
     if (book_clicked == 28) {
         text_to_read.innerText = hosea_book;
+        text_to_read_title.innerText = caption_title + "Hosea";
     }
     if (book_clicked == 29) {
         text_to_read.innerText = joel_book;
+        text_to_read_title.innerText = caption_title + "Joel";
     }
     if (book_clicked == 30) {
         text_to_read.innerText = amos_book;
+        text_to_read_title.innerText = caption_title + "Amos";
     }
     if (book_clicked == 31) {
         text_to_read.innerText = obadiah_book;
+        text_to_read_title.innerText = caption_title + "Obadiah";
     }
     if (book_clicked == 32) {
         text_to_read.innerText = jonah_book;
+        text_to_read_title.innerText = caption_title + "Jonah";
     }
     if (book_clicked == 33) {
         text_to_read.innerText = micah_book;
+        text_to_read_title.innerText = caption_title + "Micah";
     }
     if (book_clicked == 34) {
         text_to_read.innerText = nahum_book;
+        text_to_read_title.innerText = caption_title + "Nahum";
     }
     if (book_clicked == 35) {
         text_to_read.innerText = habakkuk_book;
+        text_to_read_title.innerText = caption_title + "Habakkuk";
     }
     if (book_clicked == 36) {
         text_to_read.innerText = zephaniah_book;
+        text_to_read_title.innerText = caption_title + "Zephaniah";
     }
     if (book_clicked == 37) {
         text_to_read.innerText = haggai_book;
+        text_to_read_title.innerText = caption_title + "Haggai";
     }
     if (book_clicked == 38) {
         text_to_read.innerText = zechariah_book;
+        text_to_read_title.innerText = caption_title + "Zecheriah";
     }
     if (book_clicked == 39) {
         text_to_read.innerText = malachi_book;
+        text_to_read_title.innerText = caption_title + "Malachi";
     }
     if (book_clicked == 40) {
         text_to_read.innerText = matthew_book;
+        text_to_read_title.innerText = caption_title + "Matthew";
     }
     if (book_clicked == 41) {
         text_to_read.innerText = mark_book;
+        text_to_read_title.innerText = caption_title + "Mark";
     }
     if (book_clicked == 42) {
         text_to_read.innerText = luke_book;
+        text_to_read_title.innerText = caption_title + "Luke";
     }
     if (book_clicked == 43) {
         text_to_read.innerText = john_book;
+        text_to_read_title.innerText = caption_title + "John";
     }
     if (book_clicked == 44) {
         text_to_read.innerText = acts_book;
+        text_to_read_title.innerText = caption_title + "Acts";
     }
     if (book_clicked == 45) {
         text_to_read.innerText = romans_book;
+        text_to_read_title.innerText = caption_title + "Romans";
     }
     if (book_clicked == 46) {
         text_to_read.innerText = first_corinthians_book;
+        text_to_read_title.innerText = caption_title + "1 Corinthians";
     }
     if (book_clicked == 47) {
         text_to_read.innerText = second_corinthians_book;
+        text_to_read_title.innerText = caption_title + "2 Corinthians";
     }
     if (book_clicked == 48) {
         text_to_read.innerText = galatians_book;
+        text_to_read_title.innerText = caption_title + "Galatians";
     }
     if (book_clicked == 49) {
         text_to_read.innerText = ephesians_book;
+        text_to_read_title.innerText = caption_title + "Ephesians";
     }
     if (book_clicked == 50) {
         text_to_read.innerText = philippians_book;
+        text_to_read_title.innerText = caption_title + "Philippians";
     }
     if (book_clicked == 51) {
         text_to_read.innerText = colossians_book;
+        text_to_read_title.innerText = caption_title + "Colossians";
     }
     if (book_clicked == 52) {
         text_to_read.innerText = first_thessalonians_book;
+        text_to_read_title.innerText = caption_title + "1 Thessalonians";
     }
     if (book_clicked == 53) {
         text_to_read.innerText = second_thessalonians_book;
+        text_to_read_title.innerText = caption_title + "2 Thessalonians";
     }
     if (book_clicked == 54) {
         text_to_read.innerText = first_timothy_book;
+        text_to_read_title.innerText = caption_title + "1 Timothy";
     }
     if (book_clicked == 55) {
         text_to_read.innerText = second_timothy_book;
+        text_to_read_title.innerText = caption_title + "2 Timothy";
     }
     if (book_clicked == 56) {
         text_to_read.innerText = titus_book;
+        text_to_read_title.innerText = caption_title + "Titus";
     }
     if (book_clicked == 57) {
         text_to_read.innerText = philemon_book;
+        text_to_read_title.innerText = caption_title + "Philemon";
     }
     if (book_clicked == 58) {
         text_to_read.innerText = hebrews_book;
+        text_to_read_title.innerText = caption_title + "Hebrews";
     }
     if (book_clicked == 59) {
         text_to_read.innerText = james_book;
+        text_to_read_title.innerText = caption_title + "James";
     }
     if (book_clicked == 60) {
         text_to_read.innerText = first_peter_book;
+        text_to_read_title.innerText = caption_title + "1 Peter";
     }
     if (book_clicked == 61) {
         text_to_read.innerText = second_peter_book;
+        text_to_read_title.innerText = caption_title + "2 Peter";
     }
     if (book_clicked == 62) {
         text_to_read.innerText = first_john_book;
+        text_to_read_title.innerText = caption_title + "1 John";
     }
     if (book_clicked == 63) {
         text_to_read.innerText = second_john_book;
+        text_to_read_title.innerText = caption_title + "2 John";
     }
     if (book_clicked == 64) {
         text_to_read.innerText = third_john_book;
+        text_to_read_title.innerText = caption_title + "3 John";
     }
     if (book_clicked == 65) {
         text_to_read.innerText = jude_book;
+        text_to_read_title.innerText = caption_title + "Jude";
     }
     if (book_clicked == 66) {
         text_to_read.innerText = revelation_book;
+        text_to_read_title.innerText = caption_title + "Revelation";
     }
     
 
@@ -2387,23 +2454,28 @@ function Christians_From_History_DataBase () {
     if (book_clicked == 1) {
         // Billy Graham
         text_to_read.innerText = billy_graham_christians;
+        text_to_read_title.innerText = caption_title + "Billy Graham";
     }
     if (book_clicked == 2) {
         // John Wesley
         text_to_read.innerText = john_wesley_christians;
+        text_to_read_title.innerText = caption_title + "John Wesley";
     }
     if (book_clicked == 3) {
         // John Knox
         text_to_read.innerText = john_knox_christians;
+        text_to_read_title.innerText = caption_title + "John Knox";
     }
     if (book_clicked == 4) {
         // Enoch Adeboye
         text_to_read.innerText = adeboye_christians;
+        text_to_read_title.innerText = caption_title + "Adeboye";
         
     }
     if (book_clicked == 5) {
         // Mary Slessor
         text_to_read.innerText = mary_slessor_christians;
+        text_to_read_title.innerText = caption_title + "Mary Slessor";
     }
 }
 
@@ -2418,27 +2490,33 @@ function Christian_Articles_DataBase () {
     if (book_clicked == 1) {
         // Does Science Uphold the Bible
         text_to_read.innerText = does_science_uphold_the_bible_articles;
+        text_to_read_title.innerText = caption_title + "Does Science Uphold the Bible";
     }
     if (book_clicked == 2) {
         // Why Does God hate Divorce?
         text_to_read.innerText = why_God_hates_divorce_articles;
+        text_to_read_title.innerText = caption_title + "Why God Hates Divorce";
 
     }
     if (book_clicked == 3) {
         // Heaven and Hell
         text_to_read.innerText = heaven_and_hell_articles;
+        text_to_read_title.innerText = caption_title + "Heaven and Hell";
     }
     if (book_clicked == 4) {
         // The Most Important Thing
         text_to_read.innerText = the_most_important_thing_articles;
+        text_to_read_title.innerText = caption_title + "The Most Important Thing";
     }
     if (book_clicked == 5) {
         // The Abomination of Desolation
         text_to_read.innerText = the_abomination_of_desolation_articles;
+        text_to_read_title.innerText = caption_title + "The Abomination of Desolation";
     }
     if (book_clicked == 6) {
         // The Perils of Super Intelligence 
         text_to_read.textContent = the_perils_of_super_intelligence;
+        text_to_read_title.innerText = caption_title + "The Perils of Super Intelligence";
     }
 
 }
@@ -2450,9 +2528,11 @@ function Christian_Novels_Database () {
     // Novels and Short Short Stories Database
     if (book_clicked == 1) {
         text_to_read.innerText = lawless_one_is_comin_stories;
+        text_to_read_title.innerText = caption_title + "The Lawless One is Comin'";
     }
     if (book_clicked == 2) {
         text_to_read.innerText = pilgrims_progress_stories;
+        text_to_read_title.innerText = caption_title + "Pilgrim's Progress";
     }
 }
 
@@ -2467,24 +2547,31 @@ const loves_apotheosis_poems = JSON.parse(sessionStorage.getItem('poems_loves_ap
 function Christian_Poems_Database() {
     if (book_clicked == 1) {
         text_to_read.innerText = let_evil_cease_poems;
+        text_to_read_title.innerText = caption_title + "Let Evil Cease";
     }
     if (book_clicked == 2) {
         text_to_read.innerText = caedmons_hymn_poems;
+        text_to_read_title.innerText = caption_title + "Caedmon's Hymn";
     }
     if (book_clicked == 3) {
         text_to_read.innerText = the_temple_poems;
+        text_to_read_title.innerText = caption_title + "The Temple";
     }
     if (book_clicked == 4) {
         text_to_read.innerText = none_other_lamb_poems;
+        text_to_read_title.innerText = caption_title + "None Other Lamb";
     }
     if (book_clicked == 5) {
         text_to_read.innerText = my_light_with_yours_poems;
+        text_to_read_title.innerText = caption_title + "My Light with Yours";
     }
     if (book_clicked == 6) {
         text_to_read.innerText = love_poems;
+        text_to_read_title.innerText = caption_title + "Love";
     }
     if (book_clicked == 7) {
         text_to_read.innerText = loves_apotheosis_poems;
+        text_to_read_title.innerText = caption_title + "Love's Apotheosis";
     }
 }
 
