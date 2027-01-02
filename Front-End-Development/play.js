@@ -8079,7 +8079,7 @@ function choose_Random_Question () {
     const amount_of_question_in_level_1 = 111;
     const amount_of_question_in_level_2 = 250;
     const amount_of_question_in_level_3 = 96;
-    const amount_of_question_in_level_4 = 67;
+    const amount_of_question_in_level_4 = 71;
 
 
     if (level == 1) {
@@ -10987,6 +10987,22 @@ function level_2_Questions () {
         answer4.innerText += `he fell through the lattice of his upper room   `;
         correct_answer = 4;
     }
+    if (randomQuestion == 251) {
+        question.innerText = `But the Jews who were at _____________ assembled together on the thirteenth day  `;
+        answer1.innerText += `Aridatha   `;
+        answer2.innerText += `Parshandatha   `;
+        answer3.innerText += `Shushan    `;
+        answer4.innerText += `Vajezatha   `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 252) {
+        question.innerText = `Woe to those who devise iniquity, And work out evil on their ______  `;
+        answer1.innerText += `beds   `;
+        answer2.innerText += `feet   `;
+        answer3.innerText += `fields    `;
+        answer4.innerText += `way   `;
+        correct_answer = 1;
+    }
 
 }
 
@@ -12302,6 +12318,38 @@ function level_4_Questions () {
         answer3.innerText += `Proverbs 14:9  `;
         answer4.innerText += `Proverbs 15:3  `;
         correct_answer = 3;
+    }
+    if (randomQuestion == 68) {
+        question.innerText = `But pray ye that your flight be not in the winter, neither on the sabbath day: For then shall be great tribulation, such as was not since the beginning of the world to this time, no, nor ever shall be.   `;
+        answer1.innerText += `Matthew 24:20  `;
+        answer2.innerText += `Matthew 25:20  `;
+        answer3.innerText += `Mark 13:17  `;
+        answer4.innerText += `Mark 14:17  `;
+        correct_answer = 1;
+    }
+    if (randomQuestion == 69) {
+        question.innerText = `For false christs and false prophets will rise and show signs and wonders to deceive, if possible, even the elect.   `;
+        answer1.innerText += `Matthew 23:22  `;
+        answer2.innerText += `Matthew 24:22  `;
+        answer3.innerText += `Mark 12:22  `;
+        answer4.innerText += `Mark 13:22  `;
+        correct_answer = 4;
+    }
+    if (randomQuestion == 70) {
+        question.innerText = `And the gospel must first be preached to all the nations.   `;
+        answer1.innerText += `Matthew 23:13  `;
+        answer2.innerText += `Matthew 24:13  `;
+        answer3.innerText += `Mark 13:10  `;
+        answer4.innerText += `Mark 14:10  `;
+        correct_answer = 3;
+    }
+    if (randomQuestion == 71) {
+        question.innerText = `Hear ye now what the LORD saith; Arise, contend thou before the mountains, and let the hills hear thy voice   `;
+        answer1.innerText += `Micah 3:1  `;
+        answer2.innerText += `Micah 4:1  `;
+        answer3.innerText += `Micah 5:1  `;
+        answer4.innerText += `Micah 6:1  `;
+        correct_answer = 4;
     }
     
 }
